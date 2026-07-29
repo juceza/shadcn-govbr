@@ -212,7 +212,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       aria-current, prev/next em setas FA, ellipsis); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/pagination
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/pagination?ref_type=heads
-- [ ] **Radio**
+- [x] **Radio** — geração 1 (`radio-group`). Estende o RadioGroup do shadcn (Radix);
+      `.br-radio` (anel 24px, bolinha interna --selected, inválido, foco tracejado,
+      teclado); bolinha em CSS (sem FA); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/radio
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/radio?ref_type=heads
 - [ ] **Scrim**

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "title": "Radio Group gov.br",
+  "description": "Grupo de opções exclusivas do Design System gov.br (geração 1): anel 24px com bolinha interna (--selected) quando marcado, estado inválido, foco tracejado, navegação por teclado. Estende o RadioGroup do shadcn (Radix). Bolinha em CSS — sem Font Awesome.",
+  "dependencies": [
+    "@radix-ui/react-radio-group"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/radio-group.tsx",
+      "content": "// Radio Group — shadcn-govbr · geração 1\n// Estende o RadioGroup do shadcn/ui (Radix) com a anatomia do Design System\n// gov.br (.br-radio). Extraído do core.css; estilo lastreado em token. A bolinha\n// interna (bullet) é desenhada em CSS/SVG (o DS usa CSS, não ícone) → NÃO declara\n// Font Awesome. O rótulo é composto à parte pelo consumidor (item `label`).\n// Ver CHANGELOG.md (item \"radio-group\").\n\"use client\"\n\nimport * as React from \"react\"\nimport * as RadioGroupPrimitive from \"@radix-ui/react-radio-group\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction RadioGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {\n  return (\n    <RadioGroupPrimitive.Root\n      data-slot=\"radio-group\"\n      className={cn(\"grid gap-[var(--spacing-scale-base)]\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction RadioGroupItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {\n  return (\n    <RadioGroupPrimitive.Item\n      data-slot=\"radio-group-item\"\n      className={cn(\n        \"inline-flex shrink-0 items-center justify-center rounded-full\",\n        // Anel externo 24px (--spacing-scale-3x) — sempre --border-color\n        \"size-[var(--spacing-scale-3x)]\",\n        \"border [border-width:var(--surface-width-sm)] [border-color:var(--border-color)]\",\n        \"bg-[var(--background)] cursor-pointer\",\n        \"transition-[border-color] [transition-duration:var(--duration-fast)]\",\n        // Inválido → borda de perigo\n        \"aria-invalid:[border-color:var(--danger)]\",\n        // Foco visível: outline tracejado dourado\n        \"outline-none\",\n        \"focus-visible:outline focus-visible:[outline-style:var(--focus-style)]\",\n        \"focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]\",\n        \"focus-visible:[outline-color:var(--focus-color)]\",\n        // Desabilitado\n        \"disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]\",\n        className\n      )}\n      {...props}\n    >\n      <RadioGroupPrimitive.Indicator\n        data-slot=\"radio-group-indicator\"\n        className=\"flex items-center justify-center\"\n      >\n        {/* Bolinha interna preenchida (--selected), 16px (--spacing-scale-2x) */}\n        <span\n          aria-hidden=\"true\"\n          className=\"block size-[var(--spacing-scale-2x)] rounded-full bg-[var(--selected)]\"\n        />\n      </RadioGroupPrimitive.Indicator>\n    </RadioGroupPrimitive.Item>\n  )\n}\n\nexport { RadioGroup, RadioGroupItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

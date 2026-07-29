@@ -10,6 +10,17 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`radio-group` — Radio Group gov.br (geração 1).** Estende o RadioGroup do
+  shadcn/ui (Radix) com a anatomia do `.br-radio` (extraída do `core.css`).
+  - **Estrutura:** `RadioGroup` (Root) e `RadioGroupItem`.
+  - **Anatomia gov.br:** anel 24px (`--spacing-scale-3x`) com borda
+    `--border-color`; marcado exibe bolinha interna 16px preenchida com
+    `--selected`; borda `--danger` quando `aria-invalid`; foco tracejado dourado.
+  - **Bolinha em CSS** (o DS a desenha, não com ícone) → **não** declara Font
+    Awesome. Seleção exclusiva e teclado herdados do Radix; rótulo composto à
+    parte (item `label`). Testes de comportamento (exclusividade, teclado,
+    disabled) + axe em `registry/new-york/ui/radio-group.test.tsx`.
+
 - **`pagination` — Pagination gov.br (geração 1).** Estende o Pagination do
   shadcn/ui (nav/ul/li semânticos) com a anatomia do `.br-pagination`.
   - **Estrutura:** `Pagination`, `PaginationContent`, `PaginationItem`,

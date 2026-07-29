@@ -102,6 +102,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `modal` | `registry:ui`  | Modal/diálogo gov.br: overlay (scrim), foco preso, Escape; tamanhos `xsmall`–`large`/`auto`; cabeçalho/corpo/rodapé. Estende o Dialog do shadcn (Radix). |
 | `notification` | `registry:ui` | Painel de notificações gov.br: superfície (`role=region`) com cabeçalho e corpo roláveis, para ancorar a um gatilho. Compõe `tab`/`item`. |
 | `pagination` | `registry:ui` | Paginação gov.br: páginas circulares, ativa com `aria-current`, prev/next em setas (Font Awesome) e ellipsis. Estende o Pagination do shadcn. |
+| `radio-group` | `registry:ui` | Opções exclusivas gov.br: anel com bolinha interna, estado inválido, foco tracejado e teclado. Estende o RadioGroup do shadcn (Radix). |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um
