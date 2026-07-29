@@ -196,13 +196,8 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       children); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/magic-button
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/magic-button?ref_type=heads
-- [ ] **Menu** — ⏸️ **DEFERIDO (composite de página).** Drawer de navegação lateral
-      (99 regras): `menu-scrim` (overlay), `menu-panel` (drawer deslizante), header
-      com logo, body com navegação hierárquica (folders/sublevels/drop-menus) e
-      footer. Depende de **Scrim (overlay)** e de infra de drawer (padrão
-      Sheet/Radix Dialog). Construir por último, sobre Scrim + Item/List + Accordion.
-    - Documentação: https://www.gov.br/ds/components/menu
-    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/menu?ref_type=heads
+- [x] **Menu** — geração 1 (entrada canônica acima; drawer estendendo o Dialog do
+      shadcn). Este bloco duplicado foi consolidado.
 - [x] **Message** — geração 1. `.br-message` (role=alert, ícone de status FA,
       título/corpo, fechar opcional, variantes success/danger/warning/info com
       fundo tingido + faixa colorida); tokens; teste + a11y.
@@ -295,7 +290,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/wizard?ref_type=heads
 
 ### Para cada componente
-- [ ] Cada um: item no `registry.json`, `pnpm registry:build`, validar `shadcn add`.
+- [x] Cada um: item no `registry.json`, `pnpm registry:build`, validar `shadcn add`.
 
 ---
 
