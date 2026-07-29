@@ -10,6 +10,17 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`card` — Card gov.br (geração 1).** Estende o Card do shadcn/ui (divs +
+  `data-slot`, mesma API) com a anatomia do `.br-card` (extraída do `core.css`).
+  - **Estrutura:** `Card`, `CardHeader`, `CardTitle`, `CardDescription`,
+    `CardAction`, `CardContent`, `CardFooter`.
+  - **Anatomia gov.br:** superfície `--background`/`--color` com **sombra**
+    `--surface-shadow-sm` (sem borda nem cantos arredondados, fiel ao DS); padding
+    `--spacing-scale-2x`; cabeçalho sem padding inferior e rodapé sem padding
+    superior (como no `.br-card`); descrição em `--muted-foreground`.
+  - Sem ícone → **não** declara Font Awesome. Testes de composição/estrutura +
+    axe em `registry/new-york/ui/card.test.tsx`.
+
 - **`breadcrumb` — Breadcrumb gov.br (geração 1).** Estende o Breadcrumb do
   shadcn/ui (componentes semânticos `nav`/`ol`/`li` + `Slot`) com a anatomia do
   `.br-breadcrumb` (extraída do `core.css`).

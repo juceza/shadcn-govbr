@@ -111,7 +111,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       separadores chevron FA); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/breadcrumb
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/breadcrumb?ref_type=heads
-- [ ] **Card**
+- [x] **Card** — geração 1. Estende o Card do shadcn (mesma API); `.br-card`
+      (sombra, sem borda/arredondamento, padding 2x, header/footer assimétricos);
+      tokens; teste + a11y. Substituiu o card-template padrão.
     - Documentação: https://www.gov.br/ds/components/card
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/card?ref_type=heads
 - [ ] **Carousel**

@@ -1,3 +1,9 @@
+// Card — shadcn-govbr · geração 1
+// Estende o Card do shadcn/ui (divs + data-slot; mesma API) com a anatomia do
+// Design System gov.br (.br-card). Extraído do core.css; estilo lastreado em
+// token do @govbr-ds/core. O card gov.br usa sombra (--surface-shadow-sm), sem
+// borda nem cantos arredondados, com padding --spacing-scale-2x. Não embute
+// ícone — não declara Font Awesome. Ver CHANGELOG.md (item "card").
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -7,7 +13,10 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm",
+        "flex flex-col",
+        "bg-[var(--background)] text-[var(--color)]",
+        "[box-shadow:var(--surface-shadow-sm)]",
+        "mb-[var(--spacing-scale-2x)]",
         className
       )}
       {...props}
@@ -19,8 +28,11 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
+      // Cabeçalho do DS: padding em cima/laterais, sem padding embaixo.
       className={cn(
-        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-1.5 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
+        "grid auto-rows-min items-start gap-[var(--spacing-scale-half)]",
+        "px-[var(--spacing-scale-2x)] pt-[var(--spacing-scale-2x)]",
+        "has-data-[slot=card-action]:grid-cols-[1fr_auto]",
         className
       )}
       {...props}
@@ -32,7 +44,10 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("leading-none font-semibold", className)}
+      className={cn(
+        "leading-none [font-weight:var(--font-weight-semi-bold)]",
+        className
+      )}
       {...props}
     />
   )
@@ -42,7 +57,10 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn(
+        "text-[var(--muted-foreground)] [font-size:var(--font-size-scale-down-01)]",
+        className
+      )}
       {...props}
     />
   )
@@ -65,7 +83,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-6", className)}
+      className={cn("p-[var(--spacing-scale-2x)]", className)}
       {...props}
     />
   )
@@ -75,7 +93,12 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
-      className={cn("flex items-center px-6 [.border-t]:pt-6", className)}
+      // Rodapé do DS: padding embaixo/laterais, sem padding em cima.
+      className={cn(
+        "flex items-center",
+        "px-[var(--spacing-scale-2x)] pb-[var(--spacing-scale-2x)]",
+        className
+      )}
       {...props}
     />
   )

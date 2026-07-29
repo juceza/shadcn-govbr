@@ -82,6 +82,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card gov.br",
+      "description": "Cartão do Design System gov.br (geração 1): superfície com sombra (--surface-shadow-sm), sem borda nem cantos arredondados, padding --spacing-scale-2x. Subcomponentes Header/Title/Description/Action/Content/Footer. Estende o Card do shadcn (mesma API).",
+      "files": [
+        {
+          "path": "registry/new-york/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
