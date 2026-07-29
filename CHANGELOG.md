@@ -155,10 +155,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - **`textarea` — Textarea gov.br (geração 1).** Substitui o textarea-template
   padrão do shadcn pela versão do `.br-textarea` (extraída do `core.css`),
-  preservando a API. Espelha o Input: fundo `--background-light`, borda
-  `--border-color-alternative`, **foco** com borda `--focus-color` e anel por
-  `box-shadow`, **inválido** com borda `--danger` via `aria-invalid`. Padding por
-  tamanho `small`/`medium`/`large`. Sem ícone → **não** declara Font Awesome.
+  preservando a API. Geometria e estados conferidos contra o UIKIT no Figma (nó
+  `72:9`). Espelha o Input: fundo `--background-light`, borda
+  `--border-color-alternative` com raio de 6px, **placeholder** itálico em
+  `base`/regular, **hover** por sobreposição (`--color-rgb` a 16%), **foco** com
+  borda `--focus` e anel por `box-shadow` (em `:focus`, como o DS),
+  **feedback** pela prop `status` (`success`/`danger`/`warning`/`info`) e
+  **inválido** com borda `--danger` via `aria-invalid`. Padding por tamanho
+  `small`/`medium`/`large` — o UIKIT mostra um único exemplar (16px na
+  horizontal, 8px na vertical) e não define a escala, então ela segue o
+  `core.css`, que é uniforme. Sem ícone → **não** declara Font Awesome.
   Testes de comportamento (digitação multilinha, tamanhos, invalid, disabled) +
   axe em `registry/new-york/ui/textarea.test.tsx`.
 

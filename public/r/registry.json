@@ -508,7 +508,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea gov.br",
-      "description": "Área de texto do Design System gov.br (geração 1): espelha o Input (fundo, borda, foco com anel dourado, inválido via aria-invalid) com padding por tamanho small/medium/large. Estende o Textarea do shadcn (mesma API). Sem Font Awesome.",
+      "description": "Área de texto do Design System gov.br (geração 1): espelha o Input (fundo, borda, placeholder itálico, hover por sobreposição, foco com anel dourado, bordas de feedback success/danger/warning/info e inválido via aria-invalid) com padding por tamanho small/medium/large. Estende o Textarea do shadcn (mesma API). Sem Font Awesome.",
       "dependencies": [
         "class-variance-authority"
       ],

@@ -135,6 +135,15 @@ function TextareaDemo() {
         <Label htmlFor="ta-invalid">Descrição (inválida)</Label>
         <Textarea id="ta-invalid" rows={2} aria-invalid defaultValue="" />
       </div>
+      <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+        <Label htmlFor="ta-success">Descrição (correta)</Label>
+        <Textarea
+          id="ta-success"
+          rows={2}
+          status="success"
+          defaultValue="Relato registrado."
+        />
+      </div>
     </div>
   )
 }

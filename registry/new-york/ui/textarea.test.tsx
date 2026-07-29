@@ -23,6 +23,21 @@ describe("Textarea (shadcn-govbr)", () => {
     expect(ta).toHaveValue("linha 1\nlinha 2")
   })
 
+  it.each(
+    [
+      ["success", "var(--success)"],
+      ["danger", "var(--danger)"],
+      ["warning", "var(--warning)"],
+      ["info", "var(--info)"],
+    ] as const
+  )("aplica a borda de feedback %s", (status, cor) => {
+    render(<Textarea aria-label="Campo" status={status} />)
+    const ta = screen.getByRole("textbox", { name: "Campo" })
+    expect(ta).toHaveAttribute("data-status", status)
+    expect(ta.className).toContain(`[border-color:${cor}]`)
+    expect(ta.className).toContain("[border-width:var(--surface-width-md)]")
+  })
+
   it("aplica o tamanho medium por padrão", () => {
     render(<Textarea aria-label="Campo" />)
     expect(screen.getByRole("textbox", { name: "Campo" }).className).toContain(
