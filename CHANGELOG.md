@@ -10,6 +10,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`list` — List gov.br (geração 1).** Container de lista (`.br-list`, extraído
+  do `core.css`) que agrupa itens.
+  - **Estrutura:** `List` (semântico `<ul>` por padrão, com `asChild` para
+    `<ol>`/`<nav>`) e `ListHeader` (título do grupo, `--font-weight-bold`).
+  - **Orientação:** vertical (padrão) e `horizontal`.
+  - Compõe com os itens **`item`** (linhas) e **`divider`** (separadores) —
+    declara `item` como `registryDependencies`. Sem ícone → **não** declara Font
+    Awesome. Testes de semântica/composição + axe em
+    `registry/new-york/ui/list.test.tsx`.
+
 - **`item` — Item gov.br (geração 1).** Primitivo de linha de lista (`.br-item`,
   extraído do `core.css`) — a unidade base reutilizada por List, Menu e afins.
   - **Composável:** `asChild` (renderize como `<li>`, `<a>` ou `<button>`).

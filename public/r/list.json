@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "list",
+  "title": "List gov.br",
+  "description": "Lista do Design System gov.br (geração 1): container semântico (.br-list, <ul> por padrão) que agrupa itens, com cabeçalho opcional (ListHeader) e orientação horizontal. Compõe com os itens `item` e `divider`.",
+  "dependencies": [
+    "@radix-ui/react-slot"
+  ],
+  "registryDependencies": [
+    "https://juceza.github.io/shadcn-govbr/r/item.json"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/list.tsx",
+      "content": "// List — shadcn-govbr · geração 1\n// Primitivo de lista do Design System gov.br (.br-list). Extraído do core.css;\n// estilo lastreado em token. Container semântico (<ul> por padrão) que agrupa\n// itens (use o item `item`), com cabeçalho opcional (ListHeader) e suporte a\n// orientação horizontal. Divisores entre itens: use o item `divider`.\n// Sem ícone → sem Font Awesome. Ver CHANGELOG.md (item \"list\").\n\"use client\"\n\nimport * as React from \"react\"\nimport { Slot } from \"@radix-ui/react-slot\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype ListProps = React.ComponentProps<\"ul\"> & {\n  asChild?: boolean\n  horizontal?: boolean\n}\n\nfunction List({\n  className,\n  asChild = false,\n  horizontal = false,\n  ...props\n}: ListProps) {\n  const Comp = asChild ? Slot : \"ul\"\n  return (\n    <Comp\n      data-slot=\"list\"\n      data-orientation={horizontal ? \"horizontal\" : \"vertical\"}\n      className={cn(\n        \"m-0 list-none p-0 bg-[var(--background)]\",\n        horizontal && \"flex flex-wrap items-stretch\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ListHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"list-header\"\n      className={cn(\n        \"flex items-center justify-between\",\n        \"[font-size:var(--font-size-scale-base)] [font-weight:var(--font-weight-bold)]\",\n        \"px-[var(--spacing-scale-2x)] py-[var(--spacing-scale-base)]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { List, ListHeader }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -174,6 +174,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List gov.br",
+      "description": "Lista do Design System gov.br (geração 1): container semântico (.br-list, <ul> por padrão) que agrupa itens, com cabeçalho opcional (ListHeader) e orientação horizontal. Compõe com os itens `item` e `divider`.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/item.json"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/list.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

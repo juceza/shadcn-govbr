@@ -169,7 +169,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       List/Menu/Footer.
     - Documentação: https://www.gov.br/ds/components/item
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/item?ref_type=heads
-- [ ] **List**
+- [x] **List** — geração 1. Container `.br-list` (`<ul>` semântico + ListHeader,
+      orientação horizontal); compõe Item/Divider; tokens; teste + a11y. Desbloqueia
+      parte do Footer/Cookiebar.
     - Documentação: https://www.gov.br/ds/components/list
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/list?ref_type=heads
 - [ ] **Loading**
