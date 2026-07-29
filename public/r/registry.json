@@ -20,7 +20,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button gov.br",
-      "description": "Botão do Design System gov.br (geração 1): variantes primary, secondary, tertiary, danger, success, warning, info; densidades xsmall/small/medium/large; formas block e circle; estados hover, focus-visible (outline tracejado), disabled e loading. Estende o Button do shadcn.",
+      "description": "Botão do Design System gov.br (geração 1): variantes primary, secondary, tertiary, danger, success, warning, info; densidades xsmall/small/medium/large; formas block e circle; estados hover/pressed por sobreposição (nas opacidades do UIKIT), actived (--active), focus-visible (outline tracejado), disabled e loading com o anel de 24px do DS. Estende o Button do shadcn.",
       "dependencies": [
         "@radix-ui/react-slot",
         "class-variance-authority"

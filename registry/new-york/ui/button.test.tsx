@@ -30,6 +30,25 @@ describe("Button (shadcn-govbr)", () => {
     expect(onClick).not.toHaveBeenCalled()
   })
 
+  it("aplica o fundo --active no estado 'actived' do UIKIT", () => {
+    render(<Button active>Filtro</Button>)
+    expect(
+      screen.getByRole("button", { name: "Filtro" }).className
+    ).toContain("bg-[var(--active)]")
+  })
+
+  it("mantém hover quando renderizado como link (asChild)", () => {
+    render(
+      <Button asChild>
+        <a href="/servicos">Serviços</a>
+      </Button>
+    )
+    // `:enabled` não casa com <a>; o seletor precisa ser :not(:disabled).
+    const link = screen.getByRole("link", { name: "Serviços" })
+    expect(link.className).toContain("[&:not(:disabled):hover]")
+    expect(link.className).not.toContain("enabled:hover")
+  })
+
   describe("estado loading", () => {
     it("marca aria-busy, desabilita e bloqueia clique, mantendo o nome acessível", async () => {
       const onClick = vi.fn()

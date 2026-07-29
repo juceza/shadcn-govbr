@@ -499,10 +499,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Densidades:** `xsmall` (24px), `small` (32px), `medium` (40px, padrão),
     `large` (48px) — alturas via `--spacing-scale-3x/4x/5x/6x`.
   - **Formas:** `block` (largura total) e `circle`.
-  - **Estados:** hover/active por sobreposição `linear-gradient` de
-    `--interactive-rgb`; `focus-visible` com outline tracejado dourado
-    (`--focus-*`); `disabled`; `loading` (spinner decorativo `aria-hidden`,
-    `aria-busy`, interação bloqueada).
+  - **Estados:** hover/pressed por sobreposição `linear-gradient` de
+    `--interactive-rgb` — nas ênfases de fundo sólido escuro (primary, danger,
+    success, info) a sobreposição branca usa as opacidades **dark** (30% e 65%),
+    como o UIKIT desenha; `active` (o "actived" do UIKIT: fundo `--active` e
+    conteúdo claro); `focus-visible` com outline tracejado dourado (`--focus-*`);
+    `disabled`; `loading` (anel de 24px/2px com uma volta a cada 1,3s, como o
+    `.loading::before` do DS — decorativo, `aria-hidden`, com `aria-busy` e
+    interação bloqueada, mantendo a **cor cheia** do botão, já que no UIKIT quem
+    esmaece é o `disabled`).
+  - A sobreposição de hover/pressed usa o seletor `:not(:disabled)`, e não
+    `:enabled` — que só casa com controles de formulário e deixava o botão sem
+    hover quando renderizado como link (`asChild` sobre `<a>`).
+  - Geometria e estados conferidos contra o UIKIT no Figma (nó `15:17`).
   - **Padrão de variante:** `primary` (ajuste de DX; o DS trata primary como
     modificador sobre a base terciária).
   - **Acessibilidade:** nome acessível via conteúdo ou `aria-label` (obrigatório

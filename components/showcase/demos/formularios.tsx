@@ -44,10 +44,12 @@ function ButtonDemo() {
       </DemoRow>
       <DemoRow titulo="Estados">
         <Button loading>Carregando</Button>
+        <Button active>Ativado</Button>
         <Button disabled>Desabilitado</Button>
         <Button circle aria-label="Adicionar">
           +
         </Button>
+        <Button variant="secondary" circle loading aria-label="Processando" />
       </DemoRow>
       <DemoRow titulo="Bloco" className="w-full max-w-[420px]">
         <Button block>Ocupa a largura toda</Button>
