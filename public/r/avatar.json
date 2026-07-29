@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "title": "Avatar gov.br",
+  "description": "Avatar do Design System gov.br (geração 1): círculo com imagem, iniciais ou ícone; tamanhos small (40px), medium (100px) e large (160px); cores e tipografia via token. Estende o Avatar do shadcn (Radix). Icon-agnóstico — não força o Font Awesome.",
+  "dependencies": [
+    "@radix-ui/react-avatar"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/avatar.tsx",
+      "content": "// Avatar — shadcn-govbr · geração 1\n// Estende o Avatar do shadcn/ui (Radix + data-slot) com a anatomia do Design\n// System gov.br (.br-avatar). Extraído do core.css, não da documentação; estilo\n// lastreado em token do @govbr-ds/core. O avatar é icon-agnóstico: o fallback\n// aceita iniciais (padrão) ou um ícone passado pelo consumidor — por isso NÃO\n// declara o Font Awesome como dependência. Ver CHANGELOG.md (item \"avatar\").\n\"use client\"\n\nimport * as React from \"react\"\nimport * as AvatarPrimitive from \"@radix-ui/react-avatar\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Diâmetros do DS: small = 40px (--spacing-scale-5x). medium (100px) e large\n// (160px) NÃO possuem token semântico no @govbr-ds/core — são literais definidos\n// no próprio componente do DS; transcritos aqui verbatim (fidelidade ao DS).\nconst avatarVariants = cva(\n  [\n    \"relative inline-flex shrink-0 items-center justify-center overflow-hidden\",\n    \"rounded-full align-middle uppercase\",\n    \"bg-[var(--blue-10)] text-[var(--blue-warm-20)] [font-weight:var(--font-weight-bold)]\",\n  ].join(\" \"),\n  {\n    variants: {\n      size: {\n        small:\n          \"size-[var(--spacing-scale-5x)] [font-size:var(--font-size-scale-up-03)]\",\n        medium: \"size-[100px] [font-size:var(--font-size-scale-up-07)]\",\n        large: \"size-[160px] [font-size:var(--font-size-scale-up-11)]\",\n      },\n    },\n    defaultVariants: {\n      // O DS trata \"small\" como o tamanho padrão do avatar.\n      size: \"small\",\n    },\n  }\n)\n\nfunction Avatar({\n  className,\n  size,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Root> &\n  VariantProps<typeof avatarVariants>) {\n  return (\n    <AvatarPrimitive.Root\n      data-slot=\"avatar\"\n      className={cn(avatarVariants({ size, className }))}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarImage({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Image>) {\n  return (\n    <AvatarPrimitive.Image\n      data-slot=\"avatar-image\"\n      className={cn(\"aspect-square size-full object-cover\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarFallback({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {\n  return (\n    <AvatarPrimitive.Fallback\n      data-slot=\"avatar-fallback\"\n      // Herda cor de fundo, texto e caixa-alta do Root (.content do DS).\n      className={cn(\n        \"flex size-full items-center justify-center rounded-full\",\n        // Ícone (Font Awesome) opcional no fallback é dimensionado por 1em.\n        \"[&_.svg-inline--fa]:size-[0.6em]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Avatar, AvatarImage, AvatarFallback, avatarVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

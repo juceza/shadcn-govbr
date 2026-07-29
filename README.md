@@ -87,6 +87,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `theme`  | `registry:theme`| Tokens do `@govbr-ds/core@3.7.0` como tema shadcn (camada canônica + ponte semântica + utilitários Tailwind v4) e 18 `@font-face` da Rawline. |
 | `button` | `registry:ui`   | Botão gov.br: variantes `primary`/`secondary`/`tertiary`/`danger`/`success`/`warning`/`info`; densidades `xsmall`–`large`; formas `block`/`circle`; estados `loading`, `disabled` e foco tracejado. |
 | `accordion` | `registry:ui` | Sanfona gov.br: itens expansíveis (`single`/`multiple`, `collapsible`) com seta que gira ao abrir, título semibold quando ativo e foco tracejado. Estende o Accordion do shadcn (Radix). Traz o Font Awesome (SVG) como dependência. |
+| `avatar` | `registry:ui`  | Avatar gov.br: imagem, iniciais ou ícone em círculo; tamanhos `small`/`medium`/`large`; cores e tipografia via token. Estende o Avatar do shadcn (Radix). |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

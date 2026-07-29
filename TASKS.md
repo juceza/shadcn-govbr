@@ -101,7 +101,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       integrou o Font Awesome (v7).**
     - Documentação: https://www.gov.br/ds/components/accordion
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/accordion?ref_type=heads
-- [ ] **Avatar**
+- [x] **Avatar** — geração 1. Estende o Avatar do shadcn (Radix); `.br-avatar`
+      (círculo, tamanhos small/medium/large, iniciais/imagem/ícone); tokens;
+      teste + a11y. Icon-agnóstico (não força FA).
     - Documentação: https://www.gov.br/ds/components/avatar
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/avatar?ref_type=heads
 - [ ] **Breadcrumb**

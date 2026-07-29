@@ -10,6 +10,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`avatar` — Avatar gov.br (geração 1).** Estende o Avatar do shadcn/ui
+  (Radix + `data-slot`) com a anatomia do `.br-avatar` (extraída do `core.css`).
+  - **Estrutura:** `Avatar` (Root), `AvatarImage`, `AvatarFallback`. Fallback
+    aparece quando a imagem não carrega (comportamento do Radix).
+  - **Tamanhos:** `small` (40px, padrão via `--spacing-scale-5x`), `medium`
+    (100px) e `large` (160px). Os diâmetros medium/large são literais do próprio
+    DS — não há token semântico de tamanho de avatar no `@govbr-ds/core`.
+  - **Cores/tipografia:** fundo `--blue-10`, texto `--blue-warm-20`, iniciais em
+    caixa-alta e `--font-weight-bold`; escala tipográfica por tamanho.
+  - **Icon-agnóstico:** o fallback aceita iniciais (padrão) **ou** um ícone
+    passado pelo consumidor — por isso o item **não** declara o Font Awesome como
+    dependência. Testes de comportamento (fallback, tamanhos) + axe em
+    `registry/new-york/ui/avatar.test.tsx`.
+
 - **`accordion` — Accordion gov.br (geração 1).** Estende o Accordion do shadcn/ui
   (Radix + `data-slot`) com a anatomia e o comportamento do `.br-accordion`
   (extraídos do `core.css`, não da documentação). Todo estilo é lastreado em token.

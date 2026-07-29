@@ -49,6 +49,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar gov.br",
+      "description": "Avatar do Design System gov.br (geração 1): círculo com imagem, iniciais ou ícone; tamanhos small (40px), medium (100px) e large (160px); cores e tipografia via token. Estende o Avatar do shadcn (Radix). Icon-agnóstico — não força o Font Awesome.",
+      "dependencies": [
+        "@radix-ui/react-avatar"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
