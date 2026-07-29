@@ -26,7 +26,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
 
 ---
 
-## ✅ Concluído
+## Tasks
 
 ### Tarefa 1 — Entender o template
 - [x] Template `registry-template` mapeado (Next 15, `shadcn` 3.0, Tailwind v4).
@@ -51,8 +51,6 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens resolvidos no CSS final.
 
 ---
-
-## ⏳ A fazer
 
 ### Tarefa 4 — Publicar o build (GitHub Actions + Pages) — **prioridade**
 > Enquanto isto não existe, o registry não é instalável de verdade fora daqui.
@@ -291,6 +289,19 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
 - [x] Cada um: item no `registry.json`, `pnpm registry:build`, validar `shadcn add`.
 
 ---
+
+### Visualização dos componentes
+- [x] Vitrine em página única (`app/page.tsx` + `components/showcase/`): 37 itens
+      (tema + 36 componentes) em 5 categorias, cada seção com nome, descrição
+      (lida do `registry.json` — fonte única) e link para a doc do DS. Todas as
+      amostras usam o componente do registry → é também teste visual. A casca da
+      página usa Header/Menu/Footer/SkipLink do próprio DS. `app/globals.css`
+      passou a importar `registry/new-york/theme/theme.css`.
+- [x] Hospedagem no Pages: `next.config.ts` com `output: "export"` +
+      `basePath` (`NEXT_PUBLIC_BASE_PATH`), e o workflow agora roda `pnpm build`
+      e publica `out/` (que já contém `public/` — `r/*.json` e as fontes). A
+      vitrine fica na raiz do Pages e o registry segue em `/r/*.json`.
+      Ainda depende da ação manual do dono (Settings → Pages = GitHub Actions).
 
 ## Regras não negociáveis (checklist por componente)
 - [ ] Token decide estilo — **nenhum valor literal** de cor/medida (nem cor derivada

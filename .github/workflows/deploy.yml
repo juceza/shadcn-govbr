@@ -1,8 +1,10 @@
 name: Deploy registry to GitHub Pages
 
-# Publica a pasta public/ (registry buildado + fontes Rawline) no GitHub Pages.
-# Isso torna o registry instalável de fora via:
-#   shadcn add https://juceza.github.io/shadcn-govbr/r/button.json
+# Publica no GitHub Pages a pasta out/ — o export estático do Next (vitrine de
+# componentes) já com public/ dentro dele (registry buildado + fontes Rawline).
+# Isso serve, na mesma origem:
+#   - a vitrine em https://juceza.github.io/shadcn-govbr/
+#   - o registry em https://juceza.github.io/shadcn-govbr/r/button.json
 #
 # A URL das fontes (@font-face) é fixada em build via RAWLINE_BASE_URL, para bater
 # com o caminho servido pelo Pages (project page: /shadcn-govbr/fonts/rawline/...).
@@ -26,6 +28,10 @@ concurrency:
 env:
   # Precisa casar com a base pública do Pages (project page do repo juceza/shadcn-govbr).
   RAWLINE_BASE_URL: https://juceza.github.io/shadcn-govbr/fonts/rawline
+  # Project page: o site fica sob /shadcn-govbr, então os assets do Next precisam
+  # do mesmo prefixo.
+  NEXT_PUBLIC_BASE_PATH: /shadcn-govbr
+  NEXT_PUBLIC_REGISTRY_URL: https://juceza.github.io/shadcn-govbr
 
 jobs:
   build:
@@ -55,13 +61,16 @@ jobs:
       - name: Testes (comportamento + a11y)
         run: pnpm test
 
+      - name: Buildar a vitrine (export estático → out/, com public/ dentro)
+        run: pnpm build
+
       - name: Configurar Pages
         uses: actions/configure-pages@v5
 
-      - name: Subir artefato (public/)
+      - name: Subir artefato (out/)
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: out
 
   deploy:
     needs: build

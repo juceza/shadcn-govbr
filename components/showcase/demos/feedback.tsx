@@ -1,0 +1,282 @@
+"use client"
+
+import * as React from "react"
+
+import { DemoRow } from "@/components/showcase/demo-section"
+import type { Categoria } from "@/components/showcase/tipos"
+import { Button } from "@/registry/new-york/ui/button"
+import {
+  Cookiebar,
+  CookiebarActions,
+  CookiebarBody,
+  CookiebarTitle,
+} from "@/registry/new-york/ui/cookiebar"
+import { Item } from "@/registry/new-york/ui/item"
+import { Loading } from "@/registry/new-york/ui/loading"
+import {
+  Message,
+  MessageBody,
+  MessageTitle,
+} from "@/registry/new-york/ui/message"
+import {
+  Modal,
+  ModalBody,
+  ModalClose,
+  ModalContent,
+  ModalDescription,
+  ModalFooter,
+  ModalHeader,
+  ModalTitle,
+  ModalTrigger,
+} from "@/registry/new-york/ui/modal"
+import {
+  Notification,
+  NotificationBody,
+  NotificationHeader,
+} from "@/registry/new-york/ui/notification"
+import { Tag } from "@/registry/new-york/ui/tag"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/registry/new-york/ui/tooltip"
+
+function MessageDemo() {
+  const [visivel, setVisivel] = React.useState(true)
+
+  return (
+    <div className="flex flex-col gap-[var(--spacing-scale-2x)]">
+      <Message variant="success">
+        <MessageTitle>Sucesso</MessageTitle>
+        <MessageBody>Seu cadastro foi enviado.</MessageBody>
+      </Message>
+      <Message variant="danger">
+        <MessageTitle>Erro</MessageTitle>
+        <MessageBody>Não foi possível concluir a operação.</MessageBody>
+      </Message>
+      <Message variant="warning">
+        <MessageTitle>Atenção</MessageTitle>
+        <MessageBody>Confira os dados antes de enviar.</MessageBody>
+      </Message>
+      <Message variant="info">
+        <MessageTitle>Informação</MessageTitle>
+        <MessageBody>O prazo de análise é de até 30 dias.</MessageBody>
+      </Message>
+      {visivel ? (
+        <Message variant="info" onClose={() => setVisivel(false)}>
+          <MessageTitle>Dispensável</MessageTitle>
+          <MessageBody>Esta mensagem pode ser fechada.</MessageBody>
+        </Message>
+      ) : (
+        <Button variant="secondary" onClick={() => setVisivel(true)}>
+          Mostrar a mensagem fechada
+        </Button>
+      )}
+    </div>
+  )
+}
+
+function LoadingDemo() {
+  return (
+    <>
+      <DemoRow titulo="Indeterminado">
+        <Loading size="sm" />
+        <Loading size="md" />
+      </DemoRow>
+      <DemoRow titulo="Determinado (progresso)">
+        <Loading value={35} label="Enviando arquivo" />
+        <Loading value={80} label="Processando" />
+      </DemoRow>
+    </>
+  )
+}
+
+function ModalDemo() {
+  return (
+    <Modal>
+      <ModalTrigger asChild>
+        <Button>Abrir o modal</Button>
+      </ModalTrigger>
+      <ModalContent size="medium">
+        <ModalHeader>
+          <ModalTitle>Confirmar envio</ModalTitle>
+          <ModalDescription>Esta ação não pode ser desfeita.</ModalDescription>
+        </ModalHeader>
+        <ModalBody>
+          Ao confirmar, o formulário será enviado para análise do órgão
+          responsável.
+        </ModalBody>
+        <ModalFooter className="gap-[var(--spacing-scale-base)]">
+          <ModalClose asChild>
+            <Button variant="secondary">Cancelar</Button>
+          </ModalClose>
+          <ModalClose asChild>
+            <Button>Confirmar</Button>
+          </ModalClose>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
+  )
+}
+
+function TooltipDemo() {
+  return (
+    <DemoRow titulo="Variantes (passe o mouse ou dê foco)">
+      {(["info", "success", "warning", "danger"] as const).map((variante) => (
+        <Tooltip key={variante}>
+          <TooltipTrigger asChild>
+            <Button variant="secondary">{variante}</Button>
+          </TooltipTrigger>
+          <TooltipContent variant={variante}>
+            Dica na variante {variante}.
+          </TooltipContent>
+        </Tooltip>
+      ))}
+    </DemoRow>
+  )
+}
+
+function NotificationDemo() {
+  return (
+    <Notification className="max-w-[360px]" label="Suas notificações">
+      <NotificationHeader>
+        <strong>Notificações</strong>
+      </NotificationHeader>
+      <NotificationBody className="p-0">
+        <ul className="m-0 list-none p-0">
+          <Item asChild interactive>
+            <li>Sua solicitação foi recebida.</li>
+          </Item>
+          <Item asChild interactive>
+            <li>Documento pendente de assinatura.</li>
+          </Item>
+          <Item asChild interactive>
+            <li>Análise concluída.</li>
+          </Item>
+        </ul>
+      </NotificationBody>
+    </Notification>
+  )
+}
+
+function CookiebarDemo() {
+  const [aberta, setAberta] = React.useState(false)
+
+  return (
+    <>
+      <Button variant="secondary" onClick={() => setAberta(true)}>
+        Mostrar o aviso de cookies
+      </Button>
+      <p className="m-0 [font-size:var(--font-size-scale-down-01)]">
+        A barra é fixa no rodapé da janela — role a tela se necessário.
+      </p>
+      <Cookiebar open={aberta}>
+        <CookiebarTitle>Este site usa cookies</CookiebarTitle>
+        <CookiebarBody>
+          Utilizamos cookies para melhorar a sua experiência. Você pode escolher
+          quais grupos aceitar.
+        </CookiebarBody>
+        <CookiebarActions className="flex flex-wrap gap-[var(--spacing-scale-base)] pt-[var(--spacing-scale-2x)]">
+          <Button variant="secondary" onClick={() => setAberta(false)}>
+            Configurar
+          </Button>
+          <Button onClick={() => setAberta(false)}>Aceitar todos</Button>
+        </CookiebarActions>
+      </Cookiebar>
+    </>
+  )
+}
+
+function TagDemo() {
+  const [etiquetas, setEtiquetas] = React.useState([
+    "Educação",
+    "Saúde",
+    "Trabalho",
+  ])
+
+  return (
+    <>
+      <DemoRow titulo="Variantes">
+        <Tag>Padrão</Tag>
+        <Tag variant="interactive">Interativa</Tag>
+        <Tag variant="count">12</Tag>
+      </DemoRow>
+      <DemoRow titulo="Tamanhos">
+        <Tag size="small">Small</Tag>
+        <Tag size="medium">Medium</Tag>
+        <Tag size="large">Large</Tag>
+      </DemoRow>
+      <DemoRow titulo="Removíveis">
+        {etiquetas.map((etiqueta) => (
+          <Tag
+            key={etiqueta}
+            variant="interactive"
+            onRemove={() =>
+              setEtiquetas((atual) => atual.filter((e) => e !== etiqueta))
+            }
+            removeLabel={`Remover ${etiqueta}`}
+          >
+            {etiqueta}
+          </Tag>
+        ))}
+        {etiquetas.length === 0 && (
+          <Button
+            variant="secondary"
+            onClick={() => setEtiquetas(["Educação", "Saúde", "Trabalho"])}
+          >
+            Restaurar etiquetas
+          </Button>
+        )}
+      </DemoRow>
+    </>
+  )
+}
+
+export const FEEDBACK: Categoria = {
+  id: "feedback",
+  titulo: "Feedback e sobreposições",
+  demos: [
+    {
+      id: "message",
+      nome: "Message",
+      doc: "https://www.gov.br/ds/components/message",
+      demo: <MessageDemo />,
+    },
+    {
+      id: "loading",
+      nome: "Loading",
+      doc: "https://www.gov.br/ds/components/loading",
+      demo: <LoadingDemo />,
+    },
+    {
+      id: "modal",
+      nome: "Modal",
+      doc: "https://www.gov.br/ds/components/modal",
+      demo: <ModalDemo />,
+    },
+    {
+      id: "tooltip",
+      nome: "Tooltip",
+      doc: "https://www.gov.br/ds/components/tooltip",
+      demo: <TooltipDemo />,
+    },
+    {
+      id: "notification",
+      nome: "Notification",
+      doc: "https://www.gov.br/ds/components/notification",
+      demo: <NotificationDemo />,
+    },
+    {
+      id: "cookiebar",
+      nome: "Cookiebar",
+      doc: "https://www.gov.br/ds/components/cookiebar",
+      demo: <CookiebarDemo />,
+    },
+    {
+      id: "tag",
+      nome: "Tag",
+      doc: "https://www.gov.br/ds/components/tag",
+      demo: <TagDemo />,
+    },
+  ],
+}

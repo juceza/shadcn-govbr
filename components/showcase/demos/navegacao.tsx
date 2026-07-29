@@ -1,0 +1,424 @@
+"use client"
+
+import * as React from "react"
+import {
+  faBars,
+  faChevronUp,
+  faFileLines,
+  faHouse,
+} from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+
+import { DemoRow } from "@/components/showcase/demo-section"
+import type { Categoria } from "@/components/showcase/tipos"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/registry/new-york/ui/breadcrumb"
+import { Button } from "@/registry/new-york/ui/button"
+import {
+  Footer,
+  FooterAssigns,
+  FooterColumn,
+  FooterColumns,
+  FooterInfo,
+  FooterLink,
+  FooterLogo,
+  FooterSocial,
+} from "@/registry/new-york/ui/footer"
+import {
+  Header,
+  HeaderActions,
+  HeaderBottom,
+  HeaderInfo,
+  HeaderLogo,
+  HeaderMenu,
+  HeaderSearch,
+  HeaderSign,
+  HeaderSubtitle,
+  HeaderTitle,
+  HeaderTop,
+} from "@/registry/new-york/ui/header"
+import { Input } from "@/registry/new-york/ui/input"
+import { MagicButton } from "@/registry/new-york/ui/magic-button"
+import {
+  Menu,
+  MenuBody,
+  MenuContent,
+  MenuFolder,
+  MenuFooter,
+  MenuItem,
+  MenuTrigger,
+} from "@/registry/new-york/ui/menu"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/registry/new-york/ui/pagination"
+import { SignIn } from "@/registry/new-york/ui/sign-in"
+import { SkipLink } from "@/registry/new-york/ui/skip-link"
+import { Step, Steps } from "@/registry/new-york/ui/step"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/registry/new-york/ui/tabs"
+import {
+  Wizard,
+  WizardActions,
+  WizardPanel,
+  WizardPanels,
+  WizardProgress,
+} from "@/registry/new-york/ui/wizard"
+
+function HeaderDemo() {
+  return (
+    <div className="bg-[var(--background)]">
+      <Header>
+        <HeaderTop>
+          <HeaderActions>
+            <SignIn size="small">Entrar</SignIn>
+          </HeaderActions>
+        </HeaderTop>
+        <HeaderBottom>
+          <HeaderLogo>
+            <HeaderSign>Ministério de Exemplo</HeaderSign>
+          </HeaderLogo>
+          <HeaderSearch aria-label="Buscar no portal">
+            <Input
+              inputSize="small"
+              aria-label="Buscar"
+              placeholder="O que você procura?"
+            />
+          </HeaderSearch>
+        </HeaderBottom>
+        <HeaderMenu>
+          <Menu>
+            <MenuTrigger aria-label="Abrir menu de navegação">
+              <FontAwesomeIcon icon={faBars} aria-hidden="true" />
+            </MenuTrigger>
+            <MenuContent title="Navegação">
+              <MenuBody>
+                <MenuItem href="#header">Início</MenuItem>
+              </MenuBody>
+            </MenuContent>
+          </Menu>
+          <HeaderInfo>
+            <HeaderTitle>Portal de Exemplo</HeaderTitle>
+            <HeaderSubtitle>Serviços digitais do cidadão</HeaderSubtitle>
+          </HeaderInfo>
+        </HeaderMenu>
+      </Header>
+    </div>
+  )
+}
+
+function MenuDemo() {
+  return (
+    <Menu>
+      <MenuTrigger asChild>
+        <Button variant="secondary">
+          <FontAwesomeIcon icon={faBars} aria-hidden="true" />
+          Abrir o menu
+        </Button>
+      </MenuTrigger>
+      <MenuContent title="Navegação">
+        <MenuBody>
+          <MenuItem
+            href="#menu"
+            icon={<FontAwesomeIcon icon={faHouse} aria-hidden="true" />}
+          >
+            Início
+          </MenuItem>
+          <MenuFolder
+            title="Serviços"
+            icon={<FontAwesomeIcon icon={faFileLines} aria-hidden="true" />}
+          >
+            <MenuItem href="#menu">Emitir certidão</MenuItem>
+            <MenuItem href="#menu">Consultar processo</MenuItem>
+          </MenuFolder>
+        </MenuBody>
+        <MenuFooter>
+          <p className="m-0 [font-size:var(--font-size-scale-down-01)]">
+            Rodapé do menu
+          </p>
+        </MenuFooter>
+      </MenuContent>
+    </Menu>
+  )
+}
+
+function FooterDemo() {
+  return (
+    <Footer>
+      <FooterLogo>
+        <strong>gov.br</strong>
+      </FooterLogo>
+      <FooterColumns>
+        <FooterColumn title="Serviços">
+          <FooterLink href="#footer">Emitir certidão</FooterLink>
+          <FooterLink href="#footer">Consultar processo</FooterLink>
+        </FooterColumn>
+        <FooterColumn title="Institucional">
+          <FooterLink href="#footer">Quem somos</FooterLink>
+          <FooterLink href="#footer">Transparência</FooterLink>
+        </FooterColumn>
+      </FooterColumns>
+      <FooterSocial>
+        <a href="#footer" aria-label="Perfil no Facebook">
+          <span aria-hidden="true">f</span>
+        </a>
+        <a href="#footer" aria-label="Perfil no X">
+          <span aria-hidden="true">X</span>
+        </a>
+      </FooterSocial>
+      <FooterAssigns>
+        <span>Assinatura do órgão</span>
+      </FooterAssigns>
+      <FooterInfo>
+        Todo o conteúdo deste site está publicado sob licença Creative Commons.
+      </FooterInfo>
+    </Footer>
+  )
+}
+
+function BreadcrumbDemo() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#breadcrumb">Início</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#breadcrumb">Serviços</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Consulta de processo</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+
+function PaginationDemo() {
+  const [pagina, setPagina] = React.useState(2)
+
+  function irPara(n: number) {
+    return (evento: React.MouseEvent) => {
+      evento.preventDefault()
+      setPagina(n)
+    }
+  }
+
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious
+            href="#pagination"
+            onClick={irPara(Math.max(1, pagina - 1))}
+          />
+        </PaginationItem>
+        {[1, 2, 3].map((n) => (
+          <PaginationItem key={n}>
+            <PaginationLink
+              href="#pagination"
+              isActive={pagina === n}
+              onClick={irPara(n)}
+            >
+              {n}
+            </PaginationLink>
+          </PaginationItem>
+        ))}
+        <PaginationItem>
+          <PaginationEllipsis />
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink href="#pagination" onClick={irPara(12)}>
+            12
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationNext
+            href="#pagination"
+            onClick={irPara(Math.min(12, pagina + 1))}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  )
+}
+
+function TabsDemo() {
+  return (
+    <Tabs defaultValue="dados" className="w-full max-w-[520px]">
+      <TabsList aria-label="Seções do cadastro">
+        <TabsTrigger value="dados">Dados pessoais</TabsTrigger>
+        <TabsTrigger value="endereco">Endereço</TabsTrigger>
+        <TabsTrigger value="revisao" disabled>
+          Revisão
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="dados">Nome, CPF e data de nascimento.</TabsContent>
+      <TabsContent value="endereco">CEP, logradouro e município.</TabsContent>
+      <TabsContent value="revisao">Confira antes de enviar.</TabsContent>
+    </Tabs>
+  )
+}
+
+function StepDemo() {
+  const [atual, setAtual] = React.useState(1)
+
+  return (
+    <>
+      <DemoRow titulo="Horizontal (clique em uma etapa)" className="w-full">
+        <Steps
+          aria-label="Cadastro"
+          currentStep={atual}
+          className="w-full max-w-[520px]"
+        >
+          <Step onSelect={setAtual}>Dados</Step>
+          <Step onSelect={setAtual}>Endereço</Step>
+          <Step onSelect={setAtual}>Revisão</Step>
+        </Steps>
+      </DemoRow>
+      <DemoRow titulo="Vertical">
+        <Steps aria-label="Etapas do pedido" currentStep={1} orientation="vertical">
+          <Step>Recebido</Step>
+          <Step>Em análise</Step>
+          <Step>Concluído</Step>
+        </Steps>
+      </DemoRow>
+    </>
+  )
+}
+
+function WizardDemo() {
+  return (
+    <Wizard
+      steps={["Dados", "Endereço", "Revisão"]}
+      className="w-full max-w-[560px]"
+    >
+      <WizardProgress />
+      <WizardPanels>
+        <WizardPanel>Informe nome e CPF.</WizardPanel>
+        <WizardPanel>Informe CEP e logradouro.</WizardPanel>
+        <WizardPanel>Confira os dados e conclua.</WizardPanel>
+      </WizardPanels>
+      <WizardActions />
+    </Wizard>
+  )
+}
+
+function SkipLinkDemo() {
+  const ref = React.useRef<HTMLAnchorElement>(null)
+
+  return (
+    <>
+      <SkipLink ref={ref} href="#conteudo">
+        Ir para o conteúdo principal
+      </SkipLink>
+      <p className="m-0 [font-size:var(--font-size-scale-down-01)]">
+        O link fica fora da tela até receber foco. Acione o botão abaixo (ou
+        pressione Tab a partir do topo da página) para vê-lo deslizar do topo.
+      </p>
+      <Button variant="secondary" onClick={() => ref.current?.focus()}>
+        Focar o skip link
+      </Button>
+    </>
+  )
+}
+
+function MagicButtonDemo() {
+  return (
+    <DemoRow titulo="Tamanhos">
+      <MagicButton size="small" aria-label="Voltar ao topo">
+        <FontAwesomeIcon icon={faChevronUp} aria-hidden="true" />
+      </MagicButton>
+      <MagicButton aria-label="Voltar ao topo">
+        <FontAwesomeIcon icon={faChevronUp} aria-hidden="true" />
+      </MagicButton>
+      <MagicButton size="large" aria-label="Voltar ao topo">
+        <FontAwesomeIcon icon={faChevronUp} aria-hidden="true" />
+      </MagicButton>
+    </DemoRow>
+  )
+}
+
+export const NAVEGACAO: Categoria = {
+  id: "navegacao",
+  titulo: "Navegação e estrutura",
+  demos: [
+    {
+      id: "header",
+      nome: "Header",
+      doc: "https://www.gov.br/ds/components/header",
+      demo: <HeaderDemo />,
+    },
+    {
+      id: "menu",
+      nome: "Menu",
+      doc: "https://www.gov.br/ds/components/menu",
+      demo: <MenuDemo />,
+    },
+    {
+      id: "footer",
+      nome: "Footer",
+      doc: "https://www.gov.br/ds/components/footer",
+      demo: <FooterDemo />,
+    },
+    {
+      id: "breadcrumb",
+      nome: "Breadcrumb",
+      doc: "https://www.gov.br/ds/components/breadcrumb",
+      demo: <BreadcrumbDemo />,
+    },
+    {
+      id: "pagination",
+      nome: "Pagination",
+      doc: "https://www.gov.br/ds/components/pagination",
+      demo: <PaginationDemo />,
+    },
+    {
+      id: "tabs",
+      nome: "Tab",
+      doc: "https://www.gov.br/ds/components/tab",
+      demo: <TabsDemo />,
+    },
+    {
+      id: "step",
+      nome: "Step",
+      doc: "https://www.gov.br/ds/components/step",
+      demo: <StepDemo />,
+    },
+    {
+      id: "wizard",
+      nome: "Wizard",
+      doc: "https://www.gov.br/ds/components/wizard",
+      demo: <WizardDemo />,
+    },
+    {
+      id: "skip-link",
+      nome: "Skip-Link",
+      doc: "https://www.gov.br/ds/components/skip-link",
+      demo: <SkipLinkDemo />,
+    },
+    {
+      id: "magic-button",
+      nome: "Magic Button",
+      doc: "https://www.gov.br/ds/components/magic-button",
+      demo: <MagicButtonDemo />,
+    },
+  ],
+}

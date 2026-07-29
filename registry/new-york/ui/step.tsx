@@ -74,7 +74,8 @@ function Steps({
   )
 }
 
-type StepProps = React.ComponentProps<"li"> & {
+// Omite o onSelect do DOM: aqui ele recebe o índice da etapa, não um evento.
+type StepProps = Omit<React.ComponentProps<"li">, "onSelect"> & {
   index?: number
   isLast?: boolean
   /** Torna o marcador clicável (navegação entre etapas). */

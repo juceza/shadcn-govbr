@@ -1,0 +1,337 @@
+"use client"
+
+import * as React from "react"
+import { faRightToBracket } from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+
+import { DemoRow } from "@/components/showcase/demo-section"
+import type { Categoria } from "@/components/showcase/tipos"
+import { Button } from "@/registry/new-york/ui/button"
+import { Checkbox } from "@/registry/new-york/ui/checkbox"
+import { DateTimePicker } from "@/registry/new-york/ui/datetimepicker"
+import { Input } from "@/registry/new-york/ui/input"
+import { Label } from "@/registry/new-york/ui/label"
+import { RadioGroup, RadioGroupItem } from "@/registry/new-york/ui/radio-group"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/new-york/ui/select"
+import { SignIn } from "@/registry/new-york/ui/sign-in"
+import { Switch } from "@/registry/new-york/ui/switch"
+import { Textarea } from "@/registry/new-york/ui/textarea"
+import { Upload } from "@/registry/new-york/ui/upload"
+
+function ButtonDemo() {
+  return (
+    <>
+      <DemoRow titulo="Variantes">
+        <Button variant="primary">Primário</Button>
+        <Button variant="secondary">Secundário</Button>
+        <Button variant="tertiary">Terciário</Button>
+        <Button variant="success">Sucesso</Button>
+        <Button variant="danger">Perigo</Button>
+        <Button variant="warning">Atenção</Button>
+        <Button variant="info">Informação</Button>
+      </DemoRow>
+      <DemoRow titulo="Densidades">
+        <Button size="xsmall">Extra pequeno</Button>
+        <Button size="small">Pequeno</Button>
+        <Button size="medium">Médio</Button>
+        <Button size="large">Grande</Button>
+      </DemoRow>
+      <DemoRow titulo="Estados">
+        <Button loading>Carregando</Button>
+        <Button disabled>Desabilitado</Button>
+        <Button circle aria-label="Adicionar">
+          +
+        </Button>
+      </DemoRow>
+      <DemoRow titulo="Bloco" className="w-full max-w-[420px]">
+        <Button block>Ocupa a largura toda</Button>
+      </DemoRow>
+    </>
+  )
+}
+
+function InputDemo() {
+  return (
+    <>
+      <DemoRow titulo="Tamanhos" className="grid gap-[var(--spacing-scale-2x)] max-w-[420px]">
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-small">Pequeno</Label>
+          <Input id="in-small" inputSize="small" placeholder="Nome" />
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-medium">Médio (padrão)</Label>
+          <Input id="in-medium" placeholder="Nome" />
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-large">Grande</Label>
+          <Input id="in-large" inputSize="large" placeholder="Nome" />
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-highlight">Destaque</Label>
+          <Input id="in-highlight" inputSize="highlight" placeholder="Buscar" />
+        </div>
+      </DemoRow>
+      <DemoRow titulo="Estados" className="grid gap-[var(--spacing-scale-2x)] max-w-[420px]">
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-invalid">Inválido</Label>
+          <Input
+            id="in-invalid"
+            aria-invalid
+            defaultValue="email-invalido"
+            aria-describedby="in-invalid-erro"
+          />
+          <span
+            id="in-invalid-erro"
+            className="text-[var(--danger)] [font-size:var(--font-size-scale-down-01)]"
+          >
+            Informe um e-mail válido.
+          </span>
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-disabled">Desabilitado</Label>
+          <Input id="in-disabled" disabled defaultValue="Somente leitura" />
+        </div>
+      </DemoRow>
+    </>
+  )
+}
+
+function TextareaDemo() {
+  return (
+    <div className="grid gap-[var(--spacing-scale-2x)] max-w-[520px]">
+      <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+        <Label htmlFor="ta-medium">Descrição</Label>
+        <Textarea id="ta-medium" rows={3} placeholder="Conte o que aconteceu" />
+      </div>
+      <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+        <Label htmlFor="ta-invalid">Descrição (inválida)</Label>
+        <Textarea id="ta-invalid" rows={2} aria-invalid defaultValue="" />
+      </div>
+    </div>
+  )
+}
+
+function CheckboxDemo() {
+  const [indeterminado, setIndeterminado] = React.useState<
+    boolean | "indeterminate"
+  >("indeterminate")
+
+  return (
+    <>
+      <DemoRow titulo="Estados">
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox id="cb-1" defaultChecked />
+          <Label htmlFor="cb-1">Marcado</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox id="cb-2" />
+          <Label htmlFor="cb-2">Desmarcado</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox
+            id="cb-3"
+            checked={indeterminado}
+            onCheckedChange={setIndeterminado}
+          />
+          <Label htmlFor="cb-3">Indeterminado</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox id="cb-4" aria-invalid />
+          <Label htmlFor="cb-4">Inválido</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox id="cb-5" disabled />
+          <Label htmlFor="cb-5">Desabilitado</Label>
+        </div>
+      </DemoRow>
+      <DemoRow titulo="Tamanhos">
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox id="cb-sm" size="small" defaultChecked />
+          <Label htmlFor="cb-sm">Small</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox id="cb-md" defaultChecked />
+          <Label htmlFor="cb-md">Medium</Label>
+        </div>
+      </DemoRow>
+    </>
+  )
+}
+
+function RadioDemo() {
+  return (
+    <RadioGroup
+      defaultValue="manha"
+      aria-label="Turno de atendimento"
+      className="flex flex-col gap-[var(--spacing-scale-base)]"
+    >
+      {[
+        ["manha", "Manhã"],
+        ["tarde", "Tarde"],
+        ["noite", "Noite"],
+      ].map(([valor, rotulo]) => (
+        <label
+          key={valor}
+          className="flex items-center gap-[var(--spacing-scale-base)]"
+        >
+          <RadioGroupItem value={valor} /> {rotulo}
+        </label>
+      ))}
+    </RadioGroup>
+  )
+}
+
+function SwitchDemo() {
+  return (
+    <DemoRow titulo="Tamanhos">
+      <div className="flex items-center gap-[var(--spacing-scale-base)]">
+        <Switch id="sw-sm" size="small" defaultChecked />
+        <Label htmlFor="sw-sm">Small</Label>
+      </div>
+      <div className="flex items-center gap-[var(--spacing-scale-base)]">
+        <Switch id="sw-md" defaultChecked />
+        <Label htmlFor="sw-md">Medium</Label>
+      </div>
+      <div className="flex items-center gap-[var(--spacing-scale-base)]">
+        <Switch id="sw-lg" size="large" />
+        <Label htmlFor="sw-lg">Large</Label>
+      </div>
+      <div className="flex items-center gap-[var(--spacing-scale-base)]">
+        <Switch id="sw-off" disabled />
+        <Label htmlFor="sw-off">Desabilitado</Label>
+      </div>
+    </DemoRow>
+  )
+}
+
+function SelectDemo() {
+  return (
+    <div className="max-w-[320px]">
+      <Select defaultValue="df">
+        <SelectTrigger aria-label="Unidade da federação">
+          <SelectValue placeholder="Selecione" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="df">Distrito Federal</SelectItem>
+          <SelectItem value="sp">São Paulo</SelectItem>
+          <SelectItem value="rj">Rio de Janeiro</SelectItem>
+          <SelectItem value="mg">Minas Gerais</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+
+function DateTimePickerDemo() {
+  return (
+    <DemoRow titulo="Modos" className="flex flex-wrap gap-[var(--spacing-scale-3x)]">
+      <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+        <Label htmlFor="dtp-data">Data</Label>
+        <DateTimePicker id="dtp-data" defaultValue={new Date(2026, 6, 29)} />
+      </div>
+      <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+        <Label htmlFor="dtp-datahora">Data e hora</Label>
+        <DateTimePicker
+          id="dtp-datahora"
+          mode="datetime"
+          defaultValue={new Date(2026, 6, 29, 14, 30)}
+        />
+      </div>
+    </DemoRow>
+  )
+}
+
+function UploadDemo() {
+  return <Upload label="Envie seus documentos" multiple />
+}
+
+function SignInDemo() {
+  return (
+    <DemoRow titulo="Tamanhos">
+      <SignIn size="small">
+        <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+        Entrar
+      </SignIn>
+      <SignIn>
+        <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+        Entrar com gov.br
+      </SignIn>
+      <SignIn size="large" disabled>
+        Entrar (desabilitado)
+      </SignIn>
+    </DemoRow>
+  )
+}
+
+export const FORMULARIOS: Categoria = {
+  id: "formularios",
+  titulo: "Formulários e entrada de dados",
+  demos: [
+    {
+      id: "button",
+      nome: "Button",
+      doc: "https://www.gov.br/ds/components/button",
+      demo: <ButtonDemo />,
+    },
+    {
+      id: "input",
+      nome: "Input",
+      doc: "https://www.gov.br/ds/components/input",
+      demo: <InputDemo />,
+    },
+    {
+      id: "textarea",
+      nome: "Textarea",
+      doc: "https://www.gov.br/ds/components/textarea",
+      demo: <TextareaDemo />,
+    },
+    {
+      id: "checkbox",
+      nome: "Checkbox",
+      doc: "https://www.gov.br/ds/components/checkbox",
+      demo: <CheckboxDemo />,
+    },
+    {
+      id: "radio-group",
+      nome: "Radio",
+      doc: "https://www.gov.br/ds/components/radio",
+      demo: <RadioDemo />,
+    },
+    {
+      id: "switch",
+      nome: "Switch",
+      doc: "https://www.gov.br/ds/components/switch",
+      demo: <SwitchDemo />,
+    },
+    {
+      id: "select",
+      nome: "Select",
+      doc: "https://www.gov.br/ds/components/select",
+      demo: <SelectDemo />,
+    },
+    {
+      id: "datetimepicker",
+      nome: "DateTimePicker",
+      doc: "https://www.gov.br/ds/components/datetimepicker",
+      demo: <DateTimePickerDemo />,
+    },
+    {
+      id: "upload",
+      nome: "Upload",
+      doc: "https://www.gov.br/ds/components/upload",
+      demo: <UploadDemo />,
+    },
+    {
+      id: "sign-in",
+      nome: "Sign-in",
+      doc: "https://www.gov.br/ds/components/sign-in",
+      demo: <SignInDemo />,
+    },
+  ],
+}

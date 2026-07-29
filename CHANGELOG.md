@@ -10,6 +10,33 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **Vitrine de componentes (site do registry).** Página única em `app/page.tsx` +
+  `components/showcase/` com os 37 itens (tema + 36 componentes) agrupados em
+  cinco categorias; cada seção mostra nome, a descrição lida do `registry.json`
+  (fonte única) e o link para a documentação do DS. Todas as amostras usam o
+  componente publicado no registry — a página é documentação **e** teste visual.
+  A casca do site usa Header/Menu/Footer/SkipLink do próprio DS, e o
+  `app/globals.css` passou a importar `registry/new-york/theme/theme.css`.
+  - **Publicação:** `next.config.ts` com `output: "export"` e `basePath`
+    (`NEXT_PUBLIC_BASE_PATH`); o workflow do Pages agora roda `pnpm build` e
+    envia `out/` — que inclui `public/`, então a vitrine fica na raiz e o
+    registry segue em `/r/*.json`, na mesma origem.
+
+### Alterado
+
+- **`step`:** `StepProps` passa a omitir o `onSelect` do DOM (`<li>`), que
+  conflitava com o `onSelect(index)` do componente. Só tipagem — sem mudança de
+  comportamento.
+
+### Removido
+
+- **Restos do `registry-template`:** os blocos de exemplo
+  (`registry/new-york/blocks/`: `hello-world`, `example-form`,
+  `example-with-css`, `complex-component`) e o `components/open-in-v0-button.tsx`.
+  Nunca foram itens do `registry.json`, ficaram órfãos quando a vitrine
+  substituiu a página do template e carregavam classes `dark:`, proibidas pelas
+  regras do projeto.
+
 - **`datetimepicker` — DateTimePicker gov.br (geração 1).** Seletor de data/hora
   do DS (`.br-datetimepicker`). O DS oficial o constrói sobre a lib **flatpickr**;
   esta versão React usa a fundação idiomática do shadcn — **Popover (Radix) +

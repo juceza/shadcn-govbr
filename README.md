@@ -10,6 +10,12 @@ entra no seu projeto — sem virar dependência de runtime.
 > Governo Federal. É um empacotamento comunitário do DS gov.br para o ecossistema
 > shadcn/ui. Para o material oficial, consulte [gov.br/ds](https://www.gov.br/ds).
 
+## Vitrine
+
+Todos os itens renderizados numa página só, com nome, descrição e link para a
+documentação do DS: **<https://juceza.github.io/shadcn-govbr/>**. As amostras usam
+o componente publicado no registry, então a vitrine também serve de teste visual.
+
 ## Créditos e licenças
 
 Todo o valor de design vem do trabalho do **SERPRO** e da comunidade gov.br:
@@ -152,8 +158,17 @@ corepack pnpm install
 corepack pnpm theme:build      # regenera o tema a partir do @govbr-ds/core
 corepack pnpm registry:build   # gera public/r/*.json
 corepack pnpm test             # Vitest (comportamento + axe)
+corepack pnpm dev              # vitrine em http://localhost:3000
+corepack pnpm build            # export estático da vitrine em out/ (inclui public/)
 ```
 
-O build do registry é publicado no GitHub Pages via
+A vitrine vive em [`app/page.tsx`](./app/page.tsx) +
+[`components/showcase/`](./components/showcase/): as amostras ficam em
+`components/showcase/demos/*.tsx` (uma categoria por arquivo) e as descrições vêm
+do `registry.json`, para não haver duas fontes de verdade. Ao adicionar um
+componente ao registry, acrescente também a amostra dele na categoria adequada.
+
+Vitrine e registry são publicados juntos no GitHub Pages via
 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) a cada push na
-`main`.
+`main`: o workflow roda `theme:build` → `registry:build` → `test` → `build` e
+envia `out/` (que já contém `public/`, ou seja, `r/*.json` e as fontes).
