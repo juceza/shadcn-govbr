@@ -10,6 +10,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`sign-in` — Sign In gov.br (geração 1).** Botão de login (`.br-sign-in` /
+  `.br-button.sign-in`, extraído do `core.css`): botão especializado transparente
+  com cor `--interactive`, raio pill e `--font-weight-semi-bold` para a ação
+  "Entrar".
+  - **Tamanhos:** `xsmall`/`small`/`medium`/`large`; modificador `block`.
+  - **Estados:** hover por sobreposição, foco tracejado dourado, disabled.
+  - Slot de ícone/marca via `children` (icon-agnóstico → **não** declara Font
+    Awesome); suporta `asChild`. Testes de comportamento + axe em
+    `registry/new-york/ui/sign-in.test.tsx`.
+
 - **`select` — Select gov.br (geração 1).** Estende o Select do shadcn/ui (Radix
   Select) com a anatomia do `.br-select` (extraída do `core.css`).
   - **Estrutura:** `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`,

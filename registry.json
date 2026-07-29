@@ -327,6 +327,22 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "sign-in",
+      "type": "registry:ui",
+      "title": "Sign In gov.br",
+      "description": "Botão de login do Design System gov.br (geração 1): botão especializado (transparente, cor interativa, pill, semibold) para a ação Entrar, com tamanhos e slot de ícone/marca. Icon-agnóstico — sem Font Awesome. Suporta asChild e block.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/sign-in.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

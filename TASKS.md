@@ -227,7 +227,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       FA, teclado); tokens; teste + a11y. Setup ganhou stubs de pointer/scroll.
     - Documentação: https://www.gov.br/ds/components/select
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/select?ref_type=heads
-- [ ] **Sign-in**
+- [x] **Sign-in** — geração 1. Botão de login `.br-sign-in` (transparente, pill,
+      semibold, tamanhos xsmall–large, block, asChild, slot de ícone); tokens;
+      teste + a11y.
     - Documentação: https://www.gov.br/ds/components/sign-in
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/sign-in?ref_type=heads
 - [ ] **Skip-Link**

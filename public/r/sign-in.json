@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sign-in",
+  "title": "Sign In gov.br",
+  "description": "Botão de login do Design System gov.br (geração 1): botão especializado (transparente, cor interativa, pill, semibold) para a ação Entrar, com tamanhos e slot de ícone/marca. Icon-agnóstico — sem Font Awesome. Suporta asChild e block.",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/sign-in.tsx",
+      "content": "// Sign In — shadcn-govbr · geração 1\n// Botão de login do Design System gov.br (.br-sign-in / .br-button.sign-in).\n// Extraído do core.css; estilo lastreado em token. É um botão especializado\n// (transparente, cor interativa, pill, semibold) para a ação \"Entrar\", com um\n// slot de ícone/marca (children). Icon-agnóstico → não declara Font Awesome.\n// Ver CHANGELOG.md (item \"sign-in\").\n\"use client\"\n\nimport * as React from \"react\"\nimport { Slot } from \"@radix-ui/react-slot\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst signInVariants = cva(\n  [\n    \"relative inline-flex items-center justify-center overflow-hidden align-middle\",\n    \"whitespace-nowrap cursor-pointer select-none border-0 bg-transparent\",\n    \"rounded-[var(--surface-rounder-pill)]\",\n    \"text-[var(--interactive)] [font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-semi-bold)]\",\n    \"px-[var(--spacing-scale-3x)] gap-[var(--spacing-scale-base)]\",\n    \"transition-[background-image] [transition-duration:var(--duration-fast)]\",\n    // Hover por sobreposição (rgba de --interactive-rgb)\n    \"enabled:hover:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]\",\n    // Foco visível: outline tracejado dourado\n    \"outline-none\",\n    \"focus-visible:outline focus-visible:[outline-style:var(--focus-style)]\",\n    \"focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]\",\n    \"focus-visible:[outline-color:var(--focus-color)]\",\n    // Desabilitado\n    \"disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]\",\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_.svg-inline--fa]:pointer-events-none\",\n  ].join(\" \"),\n  {\n    variants: {\n      size: {\n        xsmall: \"h-[var(--spacing-scale-3x)]\",\n        small: \"h-[var(--spacing-scale-4x)]\",\n        medium: \"h-[var(--spacing-scale-5x)]\",\n        large: \"h-[var(--spacing-scale-6x)]\",\n      },\n      block: { true: \"w-full\" },\n    },\n    defaultVariants: {\n      size: \"medium\",\n    },\n  }\n)\n\ntype SignInProps = React.ComponentProps<\"button\"> &\n  VariantProps<typeof signInVariants> & {\n    asChild?: boolean\n  }\n\nfunction SignIn({\n  className,\n  size,\n  block,\n  asChild = false,\n  children,\n  ...props\n}: SignInProps) {\n  const Comp = asChild ? Slot : \"button\"\n  return (\n    <Comp\n      data-slot=\"sign-in\"\n      className={cn(signInVariants({ size, block, className }))}\n      {...(asChild ? {} : { type: \"button\" })}\n      {...props}\n    >\n      {children}\n    </Comp>\n  )\n}\n\nexport { SignIn, signInVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
