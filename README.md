@@ -1,23 +1,120 @@
-# registry-template
+# shadcn-govbr
 
-You can use the `shadcn` CLI to run your own component registry. Running your own
-component registry allows you to distribute your custom components, hooks, pages, and
-other files to any React project.
+Registry do [shadcn/ui](https://ui.shadcn.com/docs/registry) que distribui os
+componentes do **Design System gov.br** como **código copiável** para qualquer
+projeto React (Next.js, Vite, etc.). Você instala pela CLI do `shadcn` e o código
+entra no seu projeto — sem virar dependência de runtime.
 
-> [!IMPORTANT]  
-> This template uses Tailwind v4. For Tailwind v3, see [registry-template-v3](https://github.com/shadcn-ui/registry-template-v3).
+> [!WARNING]
+> **Projeto não oficial.** Não é mantido, endossado ou afiliado ao SERPRO nem ao
+> Governo Federal. É um empacotamento comunitário do DS gov.br para o ecossistema
+> shadcn/ui. Para o material oficial, consulte [gov.br/ds](https://www.gov.br/ds).
 
-## Getting Started
+## Créditos e licenças
 
-This is a template for creating a custom registry using Next.js.
+Todo o valor de design vem do trabalho do **SERPRO** e da comunidade gov.br:
 
-- The template uses a `registry.json` file to define components and their files.
-- The `shadcn build` command is used to build the registry.
-- The registry items are served as static files under `public/r/[name].json`.
-- The template also includes a route handler for serving registry items.
-- Every registry item are compatible with the `shadcn` CLI.
-- We have also added v0 integration using the `Open in v0` api.
+- **[@govbr-ds/core](https://gitlab.com/govbr-ds/bibliotecas/css/govbr-ds-core)**
+  (tokens) e os **webcomponents** do gov.br — licença **MIT**. É a fonte de verdade
+  dos tokens e do comportamento reproduzidos aqui.
+- **Fonte Rawline** — licença **SIL Open Font License (OFL)**, que permite o
+  self-host feito neste registry (arquivo `OFL.txt` incluído em
+  `public/fonts/rawline/`).
+- O código deste registry (componentes, gerador de tema, scripts) é
+  disponibilizado sob a licença deste repositório.
 
-## Documentation
+## Instalação
 
-Visit the [shadcn documentation](https://ui.shadcn.com/docs/registry) to view the full documentation.
+Os itens são servidos pelo GitHub Pages do projeto:
+`https://juceza.github.io/shadcn-govbr/r/`.
+
+### 1. Tema (obrigatório primeiro)
+
+O tema traz os tokens do gov.br e os `@font-face` da Rawline. Todos os componentes
+dependem dele.
+
+```bash
+pnpm dlx shadcn@latest add https://juceza.github.io/shadcn-govbr/r/theme.json
+```
+
+Isso cria `app/theme-govbr.css`. **É preciso ligar o import manualmente** — o
+`shadcn` copia o arquivo, mas não adiciona o `@import` no seu CSS global. No topo
+do seu `app/globals.css` (logo após o `@import "tailwindcss";`), adicione:
+
+```css
+@import "./theme-govbr.css";
+```
+
+> Sem esse passo, os tokens (`--primary`, `--interactive`, fontes…) não são
+> aplicados e os componentes ficam sem estilo. É uma lacuna conhecida do
+> `registry:file` — ele não religa imports sozinho.
+
+### 2. Componentes
+
+Depois do tema, adicione os componentes que quiser:
+
+```bash
+pnpm dlx shadcn@latest add https://juceza.github.io/shadcn-govbr/r/button.json
+```
+
+### Via namespace (opcional)
+
+Se preferir o formato curto `@shadcn-govbr/button`, registre o namespace no seu
+`components.json`:
+
+```json
+{
+  "registries": {
+    "@shadcn-govbr": "https://juceza.github.io/shadcn-govbr/r/{name}.json"
+  }
+}
+```
+
+E então:
+
+```bash
+pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
+```
+
+## Itens disponíveis
+
+| Item     | Tipo            | Descrição                                                                 |
+| -------- | --------------- | ------------------------------------------------------------------------- |
+| `theme`  | `registry:theme`| Tokens do `@govbr-ds/core@3.7.0` como tema shadcn (camada canônica + ponte semântica + utilitários Tailwind v4) e 18 `@font-face` da Rawline. |
+| `button` | `registry:ui`   | Botão gov.br: variantes `primary`/`secondary`/`tertiary`/`danger`/`success`/`warning`/`info`; densidades `xsmall`–`large`; formas `block`/`circle`; estados `loading`, `disabled` e foco tracejado. |
+
+Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
+no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um
+projeto consumidor possui.
+
+Roadmap da 1ª leva: **Input** e **Checkbox** (ver [TASKS.md](./TASKS.md)).
+
+## Contribuindo
+
+Regras não negociáveis para qualquer novo componente (checklist completo em
+[TASKS.md](./TASKS.md)):
+
+- **Token decide estilo** — nenhum valor literal de cor/medida; tudo via
+  `var(--token-govbr)`.
+- **Geometria, ARIA, ordem de foco e breakpoints** vêm do DS gov.br oficial
+  (documentação + código fonte dos webcomponents), não de aproximação visual.
+- **Estender** o componente shadcn correspondente, nunca reimplementar do zero.
+- **Sem classes `dark:`** enquanto o DS não definir a paleta escura.
+- **Acessibilidade:** rótulo associado, nome acessível por controle, foco visível,
+  ícone decorativo com `aria-hidden`.
+- Nasce com **teste** de comportamento + a11y (Vitest + vitest-axe), não snapshot
+  de markup.
+- Marcador de geração no cabeçalho + entrada no `CHANGELOG.md`.
+
+## Desenvolvimento
+
+```bash
+corepack pnpm install
+corepack pnpm theme:build      # regenera o tema a partir do @govbr-ds/core
+corepack pnpm registry:build   # gera public/r/*.json
+corepack pnpm test             # Vitest (comportamento + axe)
+```
+
+O build do registry é publicado no GitHub Pages via
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) a cada push na
+`main`.
