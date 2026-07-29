@@ -172,7 +172,12 @@
       "name": "footer",
       "type": "registry:ui",
       "title": "Footer gov.br",
-      "description": "Rodapé de página do Design System gov.br (geração 1): logo, colunas de links colapsáveis no mobile (<details> nativo, acessível), redes sociais (icon-agnóstico via children), faixa de assinaturas e info central; divisor superior embutido e paleta invertida opcional. Sem Font Awesome.",
+      "description": "Rodapé de página do Design System gov.br (geração 1): logo, seis colunas de links no desktop que viram sanfona no mobile (<details> nativo, acessível, com chevron do Font Awesome), redes sociais em alvo circular (icon-agnóstico via children) ao lado das assinaturas e barra de licença ao pé; divisor superior embutido e paleta invertida opcional.",
+      "dependencies": [
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/footer.tsx",

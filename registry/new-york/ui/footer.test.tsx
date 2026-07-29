@@ -9,6 +9,7 @@ import {
   FooterColumns,
   FooterColumn,
   FooterLink,
+  FooterBottom,
   FooterSocial,
   FooterAssigns,
   FooterInfo,
@@ -29,14 +30,16 @@ function Sample() {
           <FooterLink href="/b1">Link B1</FooterLink>
         </FooterColumn>
       </FooterColumns>
-      <FooterSocial>
-        <a href="https://example.com/facebook" aria-label="Facebook">
-          <span aria-hidden="true">f</span>
-        </a>
-      </FooterSocial>
-      <FooterAssigns>
-        <img src="/assinatura.svg" alt="Assinatura" />
-      </FooterAssigns>
+      <FooterBottom>
+        <FooterSocial>
+          <a href="https://example.com/facebook" aria-label="Facebook">
+            <span aria-hidden="true">f</span>
+          </a>
+        </FooterSocial>
+        <FooterAssigns>
+          <img src="/assinatura.svg" alt="Assinatura" />
+        </FooterAssigns>
+      </FooterBottom>
       <FooterInfo>Todo conteúdo deste site está sob licença.</FooterInfo>
     </Footer>
   )
@@ -68,6 +71,12 @@ describe("Footer (shadcn-govbr)", () => {
     // Clicar no título (summary) fecha o grupo.
     await userEvent.click(screen.getByText("Categoria A"))
     expect(group).not.toHaveAttribute("open")
+  })
+
+  it("a coluna traz o indicador de estado (chevron) como decorativo", () => {
+    render(<Sample />)
+    const summary = screen.getByText("Categoria A").closest("summary")
+    expect(summary?.querySelector("svg[aria-hidden='true']")).toBeInTheDocument()
   })
 
   it("expõe redes sociais com nome acessível", () => {

@@ -23,6 +23,7 @@ import { Button } from "@/registry/new-york/ui/button"
 import {
   Footer,
   FooterAssigns,
+  FooterBottom,
   FooterColumn,
   FooterColumns,
   FooterInfo,
@@ -173,17 +174,19 @@ function FooterDemo() {
           <FooterLink href="#footer">Transparência</FooterLink>
         </FooterColumn>
       </FooterColumns>
-      <FooterSocial>
-        <a href="#footer" aria-label="Perfil no Facebook">
-          <span aria-hidden="true">f</span>
-        </a>
-        <a href="#footer" aria-label="Perfil no X">
-          <span aria-hidden="true">X</span>
-        </a>
-      </FooterSocial>
-      <FooterAssigns>
-        <span>Assinatura do órgão</span>
-      </FooterAssigns>
+      <FooterBottom>
+        <FooterSocial title="Título">
+          <a href="#footer" aria-label="Perfil no Facebook">
+            <span aria-hidden="true">f</span>
+          </a>
+          <a href="#footer" aria-label="Perfil no X">
+            <span aria-hidden="true">X</span>
+          </a>
+        </FooterSocial>
+        <FooterAssigns>
+          <span>Assinatura do órgão</span>
+        </FooterAssigns>
+      </FooterBottom>
       <FooterInfo>
         Todo o conteúdo deste site está publicado sob licença Creative Commons.
       </FooterInfo>
