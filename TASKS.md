@@ -1,0 +1,262 @@
+# TASKS — shadcn-govbr
+
+Roadmap de implementação do registry. Ordem segue a `CLAUDE.md`. Marque os itens
+conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
+
+> **Contexto rápido:** registry do shadcn/ui que distribui os componentes do
+> Design System **gov.br** como código copiável. Projeto **não oficial**.
+> Fonte de verdade: `@govbr-ds/core` (tokens) → gov.br/ds (geometria/a11y) →
+> código dos webcomponents (comportamento).
+
+---
+
+## Decisões travadas (não reabrir sem motivo)
+
+- **Idioma dos artefatos públicos:** Português Brasileiro.
+- **Namespace:** `@shadcn-govbr` (ex.: `shadcn add @shadcn-govbr/button`).
+- **Ícones:** Font Awesome 5 Free Solid, **modo SVG via npm**
+  (`@fortawesome/react-fontawesome`) como `dependencies` do item — **sem CDN**.
+  Ativado só no 1º componente que **embute** ícone; o Button usa
+  `.svg-inline--fa` genérico e não bundla FA. Detalhes:
+  [`docs/decisoes/icones-font-awesome.md`](docs/decisoes/icones-font-awesome.md).
+- **Tipografia:** Rawline via `@font-face` **self-hosted** (OFL permite). Arquivos
+  em `public/fonts/rawline/`.
+- **Escopo da 1ª leva:** Button → Input → Checkbox.
+- **Sem paleta escura / sem classes `dark:`** enquanto o DS não definir.
+
+---
+
+## ✅ Concluído
+
+### Tarefa 1 — Entender o template
+- [x] Template `registry-template` mapeado (Next 15, `shadcn` 3.0, Tailwind v4).
+      Build = `shadcn build` → `public/r/*.json`. Itens em `registry/new-york/`.
+
+### Tarefa 2 — Item de tema
+- [x] `@govbr-ds/core` adicionado como devDependency.
+- [x] Gerador versionado `scripts/generate-theme.mjs` (core-tokens → `theme.css`
+      + upsert em `registry.json`).
+- [x] `registry/new-york/theme/theme.css`: 1253 tokens gov.br verbatim + ponte
+      semântica curada (só `var()`) + `@theme inline` + 18 `@font-face` Rawline.
+- [x] Rawline: `.ttf` → `.woff2` (`scripts/convert-fonts.py`) em
+      `public/fonts/rawline/` + `OFL.txt`.
+- [x] Build → `public/r/theme.json`.
+
+### Tarefa 3 — Button + prova do ciclo
+- [x] `registry/new-york/ui/button.tsx` (estende shadcn; 7 variantes, 4 densidades,
+      `block`/`circle`, `loading`, foco tracejado; 100% token).
+- [x] Testes de comportamento + a11y (`button.test.tsx`, Vitest + vitest-axe).
+- [x] Item `button` no `registry.json` → `public/r/button.json`.
+- [x] **Ciclo validado** num Next.js limpo: `shadcn add` → `tsc` → `next build` OK,
+      tokens resolvidos no CSS final.
+
+---
+
+## ⏳ A fazer
+
+### Tarefa 4 — Publicar o build (GitHub Actions + Pages) — **prioridade**
+> Enquanto isto não existe, o registry não é instalável de verdade fora daqui.
+- [x] Domínio do Pages definido: project page `https://juceza.github.io/shadcn-govbr/`
+      (remote real = `juceza`). `juliodiniz` corrigido em todos os artefatos.
+- [x] Tema regerado com `RAWLINE_BASE_URL=https://juceza.github.io/shadcn-govbr/fonts/rawline`
+      → `@font-face` (19 refs) e `public/r/*.json` apontam para o Pages.
+- [x] Workflow `.github/workflows/deploy.yml`: `pnpm install --frozen-lockfile` →
+      `theme:build` → `registry:build` → `test` → `upload-pages-artifact(public/)` →
+      `deploy-pages`. pnpm fixado via `packageManager` no `package.json`.
+- [x] Confirmado: 3 JSONs válidos em `public/r/` + 18 `.woff2` em `public/fonts/rawline/`
+      entram no artefato do Pages.
+- [ ] **Ação manual do dono:** em Settings → Pages, definir Source = **GitHub Actions**;
+      dar push na `main` para disparar o deploy.
+- [ ] Após o 1º deploy: testar `shadcn add https://juceza.github.io/shadcn-govbr/r/button.json`
+      de fora.
+
+### Tarefa 5 — README ✅
+- [x] Aviso de projeto **não oficial** + atribuição ao SERPRO (core/webcomponents MIT;
+      Rawline OFL).
+- [x] Bloco de instalação via CLI (URL do Pages + namespace `@shadcn-govbr` opcional).
+- [x] **Instrução obrigatória:** após `shadcn add .../theme`, adicionar
+      `@import "./theme-govbr.css";` no `globals.css` (o `registry:file` não liga
+      o import sozinho — lacuna conhecida).
+- [x] Lista do que já existe (theme, button) + regra de contribuição.
+
+### Font Awesome (quando 1º componente embutir ícone)
+- [x] **Entrega decidida:** Font Awesome Free Solid **v7** em **modo SVG via npm**
+      (`@fortawesome/react-fontawesome`), declarado como `dependencies` do item que
+      embutir ícone — **sem CDN/webfont**. Casa com o `.svg-inline--fa` que o
+      `@govbr-ds/core` já referencia (o core não empacota FA). O pin inicial em FA5
+      foi revisto para v7 (v5 deprecada; `.fa-w-*` não é necessária no modo SVG).
+      Decisão, evidência e receita: [`docs/decisoes/icones-font-awesome.md`](docs/decisoes/icones-font-awesome.md).
+- [x] `components.json` `iconLibrary` **fica `lucide`**: o campo só afeta os
+      componentes first-party do shadcn (não consumimos) e não aceita
+      `"font-awesome"`. Nossos ícones vêm por import de `@fortawesome/*`.
+- [x] **Implementado** no **Accordion** (geração 1): deps FA adicionadas ao item,
+      `<FontAwesomeIcon icon={faAngleDown}>` na seta e crédito FA Free (ícones CC BY
+      4.0, código MIT) acrescentado ao `README.md`. **Família revista para FA7**
+      (v5 estava deprecada; `.fa-w-*` não é necessária no modo SVG) — ver o ADR.
+
+### Completar os outros componentes
+- [x] **Accordion** — geração 1. Estende o Accordion do shadcn (Radix); anatomia
+      `.br-accordion` (seta FA à esquerda que gira, título semibold quando ativo,
+      mostra/esconde sem slide); tokens; teste + a11y. **1º componente com ícone →
+      integrou o Font Awesome (v7).**
+    - Documentação: https://www.gov.br/ds/components/accordion
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/accordion?ref_type=heads
+- [ ] **Avatar**
+    - Documentação: https://www.gov.br/ds/components/avatar
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/avatar?ref_type=heads
+- [ ] **Breadcrumb**
+    - Documentação: https://www.gov.br/ds/components/breadcrumb
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/breadcrumb?ref_type=heads
+- [ ] **Card**
+    - Documentação: https://www.gov.br/ds/components/card
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/card?ref_type=heads
+- [ ] **Carousel**
+    - Documentação: https://www.gov.br/ds/components/carousel
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/carousel?ref_type=heads
+- [ ] **Checkbox** — extrair `.br-checkbox`; nome acessível, estado indeterminado;
+      teste + a11y.
+      - Documentação: https://www.gov.br/ds/components/checkbox
+      - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/checkbox?ref_type=heads
+- [ ] **Cookiebar**
+    - Documentação: https://www.gov.br/ds/components/cookiebar
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/cookiebar?ref_type=heads
+- [ ] **DateTimePicker**
+    - Documentação: https://www.gov.br/ds/components/datetimepicker
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/datetimepicker?ref_type=heads
+- [ ] **Divider**
+    - Documentação: https://www.gov.br/ds/components/divider
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/divider?ref_type=heads
+- [ ] **Footer**
+    - Documentação: https://www.gov.br/ds/components/footer
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/footer?ref_type=heads
+- [ ] **Header**
+    - Documentação: https://www.gov.br/ds/components/header
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/header?ref_type=heads
+- [ ] **Input** (`registry/new-york/ui/input.tsx`) — extrair `.br-input` do
+      `core.min.css`; rótulo associado, estados, densidades; teste + a11y.
+      - Documentação: https://www.gov.br/ds/components/input
+      - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/input
+- [ ] **Item**
+    - Documentação: https://www.gov.br/ds/components/item
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/item?ref_type=heads
+- [ ] **List**
+    - Documentação: https://www.gov.br/ds/components/list
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/list?ref_type=heads
+- [ ] **Loading**
+    - Documentação: https://www.gov.br/ds/components/loading
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/loading?ref_type=heads
+- [ ] **Magic Button**
+    - Documentação: https://www.gov.br/ds/components/magic-button
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/magic-button?ref_type=heads
+- [ ] **Menu**
+    - Documentação: https://www.gov.br/ds/components/menu
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/menu?ref_type=heads
+- [ ] **Message**
+    - Documentação: https://www.gov.br/ds/components/message
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/message?ref_type=heads
+- [ ] **Modal**
+    - Documentação: https://www.gov.br/ds/components/modal
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/modal?ref_type=heads
+- [ ] **Notification**
+    - Documentação: https://www.gov.br/ds/components/notification
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/notification?ref_type=heads
+- [ ] **Pagination**
+    - Documentação: https://www.gov.br/ds/components/pagination
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/pagination?ref_type=heads
+- [ ] **Radio**
+    - Documentação: https://www.gov.br/ds/components/radio
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/radio?ref_type=heads
+- [ ] **Scrim**
+    - Documentação: https://www.gov.br/ds/components/scrim
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/scrim?ref_type=heads
+- [ ] **Select**
+    - Documentação: https://www.gov.br/ds/components/select
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/select?ref_type=heads
+- [ ] **Sign-in**
+    - Documentação: https://www.gov.br/ds/components/sign-in
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/sign-in?ref_type=heads
+- [ ] **Skip-Link**
+    - Documentação: https://www.gov.br/ds/components/skip-link
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/skip-link?ref_type=heads
+- [ ] **Step**
+    - Documentação: https://www.gov.br/ds/components/step
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/step?ref_type=heads
+- [ ] **Switch**
+    - Documentação: https://www.gov.br/ds/components/switch
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/switch?ref_type=heads
+- [ ] **Tab**
+    - Documentação: https://www.gov.br/ds/components/tab
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tab?ref_type=heads
+- [ ] **Table**
+    - Documentação: https://www.gov.br/ds/components/table
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/table?ref_type=heads
+- [ ] **Tag**
+    - Documentação: https://www.gov.br/ds/components/tag
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tag?ref_type=heads
+- [ ] **Textarea**
+    - Documentação: https://www.gov.br/ds/components/textarea
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/textarea?ref_type=heads
+- [ ] **Tooltip**
+    - Documentação: https://www.gov.br/ds/components/tooltip
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tooltip?ref_type=heads
+- [ ] **Upload**
+    - Documentação: https://www.gov.br/ds/components/upload
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/upload?ref_type=heads
+- [ ] **Wizard**
+    - Documentação: https://www.gov.br/ds/components/wizard
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/wizard?ref_type=heads
+
+### Para cada componente
+- [ ] Cada um: item no `registry.json`, `pnpm registry:build`, validar `shadcn add`.
+
+---
+
+## Regras não negociáveis (checklist por componente)
+- [ ] Token decide estilo — **nenhum valor literal** de cor/medida (nem cor derivada
+      por opacidade sobre a paleta).
+- [ ] Geometria/ARIA/ordem de foco/breakpoints vêm do **DS gov.br oficial**.
+- [ ] **Estender** o componente shadcn correspondente, nunca reimplementar.
+- [ ] Sem classes `dark:`.
+- [ ] Acessibilidade: rótulo associado, nome acessível por controle, foco visível,
+      ícone decorativo com `aria-hidden`.
+- [ ] Nasce com **teste** (comportamento + a11y, não snapshot de markup).
+- [ ] Marcador de geração no cabeçalho do componente + entrada no `CHANGELOG.md`.
+
+---
+
+## Comandos úteis
+
+```bash
+# pnpm não está no PATH direto — use corepack (ou habilite o shim uma vez):
+corepack enable --install-directory "$(dirname "$(which corepack)")"
+
+corepack pnpm install
+corepack pnpm approve-builds --all      # evita exit 1 do preflight (builds ignorados)
+
+corepack pnpm theme:build               # regenera o tema a partir do core-tokens
+corepack pnpm fonts:build <dir-ttf>     # ttf -> woff2 (requer fonttools+brotli)
+corepack pnpm registry:build            # gera public/r/*.json
+corepack pnpm test                      # Vitest (comportamento + axe)
+
+# regerar tema fixando a URL das fontes (tarefa 4):
+RAWLINE_BASE_URL=https://<pages>/fonts/rawline corepack pnpm theme:build
+```
+
+## Gotchas do ambiente (já resolvidos, anote se reaparecerem)
+- `shadcn build` **pula item sem `files`** → o tema é entregue como arquivo CSS,
+  não `cssVars`.
+- Fontes **não** passam pelo `files` do registry (o build inlina UTF-8 e
+  corromperia binário) → hospedadas por nós, `@font-face` por URL absoluta.
+- `pnpm`/`shadcn`/`create-next-app` fazem `spawn pnpm` → precisa do shim no PATH
+  (ver comando acima).
+- Um hook reinsere um bloco `allowBuilds` inválido no `pnpm-workspace.yaml` — o que
+  vale é `onlyBuiltDependencies`.
+
+## Como testar o ciclo de instalação localmente
+```bash
+# servir o registry:
+cd public && python3 -m http.server 8377   # /r/theme.json, /r/button.json, /fonts/...
+# num projeto Next limpo com shadcn init:
+pnpm dlx shadcn@latest add http://localhost:8377/r/theme.json http://localhost:8377/r/button.json -y
+# depois: adicionar @import "./theme-govbr.css" no globals.css, tsc e next build.
+```

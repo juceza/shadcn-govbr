@@ -20,6 +20,10 @@ Todo o valor de design vem do trabalho do **SERPRO** e da comunidade gov.br:
 - **Fonte Rawline** — licença **SIL Open Font License (OFL)**, que permite o
   self-host feito neste registry (arquivo `OFL.txt` incluído em
   `public/fonts/rawline/`).
+- **[Font Awesome Free](https://fontawesome.com/)** — ícones sob **CC BY 4.0**,
+  código sob **MIT**. Distribuído no modo SVG via npm (`@fortawesome/react-fontawesome`)
+  como dependência dos itens que embutem ícone (ex.: `accordion`). Ver
+  [`docs/decisoes/icones-font-awesome.md`](./docs/decisoes/icones-font-awesome.md).
 - O código deste registry (componentes, gerador de tema, scripts) é
   disponibilizado sob a licença deste repositório.
 
@@ -82,6 +86,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | -------- | --------------- | ------------------------------------------------------------------------- |
 | `theme`  | `registry:theme`| Tokens do `@govbr-ds/core@3.7.0` como tema shadcn (camada canônica + ponte semântica + utilitários Tailwind v4) e 18 `@font-face` da Rawline. |
 | `button` | `registry:ui`   | Botão gov.br: variantes `primary`/`secondary`/`tertiary`/`danger`/`success`/`warning`/`info`; densidades `xsmall`–`large`; formas `block`/`circle`; estados `loading`, `disabled` e foco tracejado. |
+| `accordion` | `registry:ui` | Sanfona gov.br: itens expansíveis (`single`/`multiple`, `collapsible`) com seta que gira ao abrir, título semibold quando ativo e foco tracejado. Estende o Accordion do shadcn (Radix). Traz o Font Awesome (SVG) como dependência. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

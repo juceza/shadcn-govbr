@@ -31,6 +31,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion gov.br",
+      "description": "Sanfona do Design System gov.br (geração 1): lista de itens expansíveis com seta (Font Awesome) que gira ao abrir, título em semibold quando ativo, foco tracejado e mostra/esconde sem animação (fiel ao .br-accordion). Estende o Accordion do shadcn (Radix). Primeiro componente a embutir ícone — traz o Font Awesome como dependência.",
+      "dependencies": [
+        "@radix-ui/react-accordion",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

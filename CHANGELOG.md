@@ -10,6 +10,29 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`accordion` — Accordion gov.br (geração 1).** Estende o Accordion do shadcn/ui
+  (Radix + `data-slot`) com a anatomia e o comportamento do `.br-accordion`
+  (extraídos do `core.css`, não da documentação). Todo estilo é lastreado em token.
+  - **Estrutura:** `Accordion` (Root), `AccordionItem`, `AccordionTrigger`,
+    `AccordionContent`. Modos `single`/`multiple` e `collapsible` herdados do Radix.
+  - **Anatomia gov.br:** seta (Font Awesome `faAngleDown`) à **esquerda** do título,
+    que **gira 180°** ao abrir; título em `--font-weight-semi-bold` quando ativo;
+    bordas em `--color-secondary-04`; cores/tamanhos via `--interactive`,
+    `--font-size-scale-up-01`, `--spacing-scale-*`.
+  - **Comportamento:** mostra/esconde **sem animação de slide** — fiel ao DS, que usa
+    `display: none/block` (não replicamos o slide do shadcn).
+  - **Estados:** hover por sobreposição `linear-gradient` de `--interactive-rgb`;
+    `focus-visible` com outline tracejado dourado; `disabled`.
+  - **Acessibilidade:** o gatilho é `<button>` com `aria-expanded`/`region`
+    associada (Radix); a seta é decorativa (`aria-hidden`), sem virar nome
+    acessível. Testes de comportamento (single/collapsible/teclado) + axe em
+    `registry/new-york/ui/accordion.test.tsx`.
+  - **Font Awesome integrado aqui:** é o 1º componente a embutir ícone. Traz
+    `@fortawesome/{fontawesome-svg-core,free-solid-svg-icons,react-fontawesome}`
+    (v7, modo SVG) como `dependencies` do item. Ver
+    [`docs/decisoes/icones-font-awesome.md`](docs/decisoes/icones-font-awesome.md)
+    (inclui a revisão v5 → v7).
+
 - **`button` — Button gov.br (geração 1).** Estende o Button do shadcn/ui
   (cva + Slot + `data-slot`) com a anatomia e o comportamento do `.br-button`
   (extraídos do `core.min.css`, não da documentação). Todo estilo é lastreado em

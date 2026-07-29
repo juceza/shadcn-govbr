@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
-  "type": "registry:theme",
   "title": "Tema gov.br",
   "description": "Tokens do Design System gov.br (@govbr-ds/core@3.7.0) como tema shadcn/ui: camada canônica completa + ponte semântica + utilitários Tailwind v4. Geração 1. Gerado por scripts/generate-theme.mjs.",
   "files": [
@@ -11,5 +10,6 @@
       "type": "registry:file",
       "target": "app/theme-govbr.css"
     }
-  ]
+  ],
+  "type": "registry:theme"
 }
