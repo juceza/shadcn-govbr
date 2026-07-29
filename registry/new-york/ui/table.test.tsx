@@ -4,6 +4,11 @@ import { axe } from "vitest-axe"
 
 import {
   Table,
+  TableContainer,
+  TableTopBar,
+  TableTitle,
+  TableActions,
+  TableBottomBar,
   TableHeader,
   TableBody,
   TableRow,
@@ -70,6 +75,61 @@ describe("Table (shadcn-govbr)", () => {
     const container = screen.getByRole("table").parentElement as HTMLElement
     expect(container).toHaveAttribute("data-slot", "table-container")
     expect(container.className).toContain("overflow-x-auto")
+  })
+
+  it("marca a coluna ordenável", () => {
+    render(
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead sortable>Nome</TableHead>
+            <TableHead>Órgão</TableHead>
+          </TableRow>
+        </TableHeader>
+      </Table>
+    )
+    expect(screen.getByRole("columnheader", { name: "Nome" })).toHaveAttribute(
+      "data-sortable",
+      "true"
+    )
+    expect(
+      screen.getByRole("columnheader", { name: "Órgão" })
+    ).not.toHaveAttribute("data-sortable")
+  })
+
+  it("aplica a densidade das linhas", () => {
+    render(
+      <Table size="large">
+        <TableBody>
+          <TableRow>
+            <TableCell>Ana</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+    expect(screen.getByRole("table").className).toContain(
+      "[--table-row-size:var(--spacing-scale-3x)]"
+    )
+  })
+
+  it("compõe a casca com barra de topo e de rodapé", () => {
+    render(
+      <TableContainer>
+        <TableTopBar>
+          <TableTitle>Solicitações</TableTitle>
+          <TableActions>
+            <button type="button" aria-label="Buscar">
+              buscar
+            </button>
+          </TableActions>
+        </TableTopBar>
+        <Sample />
+        <TableBottomBar>1-2 de 2 itens</TableBottomBar>
+      </TableContainer>
+    )
+    expect(screen.getByText("Solicitações")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Buscar" })).toBeInTheDocument()
+    expect(screen.getByText("1-2 de 2 itens")).toBeInTheDocument()
   })
 
   it("não tem violações de acessibilidade", async () => {

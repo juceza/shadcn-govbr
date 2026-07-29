@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { faUser } from "@fortawesome/free-solid-svg-icons"
+import {
+  faEllipsisVertical,
+  faMagnifyingGlass,
+  faSort,
+  faUser,
+} from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 import { DemoRow } from "@/components/showcase/demo-section"
@@ -36,12 +41,17 @@ import { List, ListHeader } from "@/registry/new-york/ui/list"
 import { Scrim } from "@/registry/new-york/ui/scrim"
 import {
   Table,
+  TableActions,
   TableBody,
+  TableBottomBar,
   TableCaption,
   TableCell,
+  TableContainer,
   TableHead,
   TableHeader,
   TableRow,
+  TableTitle,
+  TableTopBar,
 } from "@/registry/new-york/ui/table"
 
 function AccordionDemo() {
@@ -158,33 +168,53 @@ function CarouselDemo() {
 
 function TableDemo() {
   return (
-    <Table>
-      <TableCaption>Solicitações recentes</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Protocolo</TableHead>
-          <TableHead>Serviço</TableHead>
-          <TableHead>Situação</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow>
-          <TableCell>2026-000123</TableCell>
-          <TableCell>Certidão negativa</TableCell>
-          <TableCell>Concluído</TableCell>
-        </TableRow>
-        <TableRow data-state="selected">
-          <TableCell>2026-000124</TableCell>
-          <TableCell>Consulta de processo</TableCell>
-          <TableCell>Em análise</TableCell>
-        </TableRow>
-        <TableRow>
-          <TableCell>2026-000125</TableCell>
-          <TableCell>Atualização cadastral</TableCell>
-          <TableCell>Aguardando documento</TableCell>
-        </TableRow>
-      </TableBody>
-    </Table>
+    // Anatomia completa do UIKIT: barra de topo, tabela e barra de rodapé.
+    <TableContainer>
+      <TableTopBar>
+        <TableTitle>Solicitações recentes</TableTitle>
+        <TableActions>
+          <button type="button" aria-label="Buscar na tabela">
+            <FontAwesomeIcon icon={faMagnifyingGlass} aria-hidden="true" />
+          </button>
+          <button type="button" aria-label="Mais ações">
+            <FontAwesomeIcon icon={faEllipsisVertical} aria-hidden="true" />
+          </button>
+        </TableActions>
+      </TableTopBar>
+      <Table>
+        <TableCaption>Solicitações recentes</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Protocolo</TableHead>
+            <TableHead sortable>
+              Serviço{" "}
+              <FontAwesomeIcon icon={faSort} aria-hidden="true" />
+            </TableHead>
+            <TableHead>Situação</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>2026-000123</TableCell>
+            <TableCell>Certidão negativa</TableCell>
+            <TableCell>Concluído</TableCell>
+          </TableRow>
+          <TableRow data-state="selected">
+            <TableCell>2026-000124</TableCell>
+            <TableCell>Consulta de processo</TableCell>
+            <TableCell>Em análise</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>2026-000125</TableCell>
+            <TableCell>Atualização cadastral</TableCell>
+            <TableCell>Aguardando documento</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+      <TableBottomBar>
+        <span>1-3 de 3 itens</span>
+      </TableBottomBar>
+    </TableContainer>
   )
 }
 

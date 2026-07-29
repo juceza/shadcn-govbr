@@ -481,7 +481,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table gov.br",
-      "description": "Tabela do Design System gov.br (geração 1): elementos semânticos (thead/tbody/tr/th/td) com cabeçalho de fundo alternativo, hover por sobreposição, linha selecionada (--selected) e container com rolagem horizontal. Estende o Table do shadcn. Sem Font Awesome.",
+      "description": "Tabela do Design System gov.br (geração 1): elementos semânticos (thead/tbody/tr/th/td) com cabeçalho em fundo alternativo e rótulos no azul interativo, coluna ordenável com hover/pressed, hover por sobreposição, linha selecionada (--selected) com paleta clara, densidades small/medium/large e container com rolagem horizontal; casca opcional com barra de topo (título + ações) e barra de rodapé para a paginação. Estende o Table do shadcn. Sem Font Awesome.",
       "files": [
         {
           "path": "registry/new-york/ui/table.tsx",

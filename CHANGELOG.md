@@ -173,12 +173,21 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - **`table` — Table gov.br (geração 1).** Estende o Table do shadcn/ui (elementos
   semânticos de tabela) com a anatomia do `.br-table` (extraída do `core.css`).
-  - **Estrutura:** `Table` (com container de rolagem), `TableHeader`, `TableBody`,
-    `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.
+  Geometria conferida contra o UIKIT no Figma (nós `106:767`, a tabela completa,
+  e `91:218`, os estados do cabeçalho de coluna).
+  - **Estrutura:** `Table` (com container de rolagem e densidades
+    `small`/`medium`/`large`), `TableHeader`, `TableBody`, `TableFooter`,
+    `TableRow`, `TableHead` (com `sortable`), `TableCell`, `TableCaption`; e a
+    casca opcional `TableContainer` + `TableTopBar`/`TableTitle`/`TableActions`
+    e `TableBottomBar`, onde entram título, ações e paginação.
   - **Anatomia gov.br:** cabeçalhos com fundo `--background-alternative` e
-    semibold; células com borda inferior `--gray-20`; **hover** por sobreposição
-    (`--color-rgb`); **linha selecionada** (`data-state="selected"`) com fundo
-    `--selected`. Entrega a tabela base (busca/barra de topo são composições).
+    rótulo **semibold no azul interativo**; coluna ordenável com os fundos de
+    hover (16%) e pressed (45%) do UIKIT; divisor `--gray-20` entre as linhas do
+    **tbody** (não no `tfoot`); **hover** por sobreposição (`--color-rgb`);
+    **linha selecionada** (`data-state="selected"`) com fundo `--selected` e
+    paleta clara, para o conteúdo continuar legível sobre o azul vivo; `caption`
+    fora da tela, como no DS — o título visível é o `TableTitle`. O recuo
+    horizontal das células segue o UIKIT (12px), não os 24px do `core.css`.
   - Sem ícone → **não** declara Font Awesome. Testes de estrutura/semântica +
     axe em `registry/new-york/ui/table.test.tsx`.
 
