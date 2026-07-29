@@ -457,6 +457,23 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "upload",
+      "type": "registry:ui",
+      "title": "Upload gov.br",
+      "description": "Campo de envio de arquivos do Design System gov.br (geração 1): área tracejada clicável e com arrastar-e-soltar aciona um input de arquivo oculto; lista os arquivos com botão de remover. Embute ícone (Font Awesome). Suporta multiple e disabled.",
+      "dependencies": [
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/upload.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

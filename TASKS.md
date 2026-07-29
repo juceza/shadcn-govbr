@@ -271,7 +271,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       Escape); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/tooltip
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tooltip?ref_type=heads
-- [ ] **Upload**
+- [x] **Upload** — geração 1. `.br-upload` (área tracejada com clique + drag-drop,
+      input oculto, lista de arquivos com remover, multiple/disabled, ícones FA);
+      tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/upload
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/upload?ref_type=heads
 - [ ] **Wizard**

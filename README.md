@@ -114,6 +114,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `tag` | `registry:ui`  | Etiqueta/chip gov.br: variantes `default`/`interactive` (removível)/`count`; tamanhos `small`/`medium`/`large`. |
 | `textarea` | `registry:ui` | Área de texto gov.br: espelha o Input (foco com anel dourado, inválido), padding por tamanho. Estende o Textarea do shadcn. |
 | `tooltip` | `registry:ui` | Dica gov.br: balão colorido com seta e variantes `info`/`success`/`warning`/`danger`; hover/foco/Escape. Estende o Tooltip do shadcn (Radix). |
+| `upload` | `registry:ui` | Envio de arquivos gov.br: área tracejada com clique e arrastar-e-soltar + lista com remover; `multiple`/`disabled`. Embute ícones (Font Awesome). |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

@@ -10,6 +10,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`upload` — Upload gov.br (geração 1).** Campo de envio de arquivos
+  (`.br-upload`, extraído do `core.css`).
+  - **Área tracejada** (borda `dashed --interactive`, itálico) clicável e com
+    **arrastar-e-soltar** que aciona um `<input type="file">` oculto; realce no
+    drag-over por sobreposição.
+  - **Lista de arquivos** com nome truncado e botão de **remover** por item
+    (nome acessível). Suporta `multiple` (acumula) e `disabled`; callback
+    `onFilesChange`.
+  - **Font Awesome:** ícones de upload (`faUpload`) e remover (`faTrash`) → traz o
+    FA (SVG) como dependência. Testes de seleção/remoção/multiple + axe em
+    `registry/new-york/ui/upload.test.tsx`.
+
 - **`tooltip` — Tooltip gov.br (geração 1).** Estende o Tooltip do shadcn/ui
   (Radix Tooltip) com a anatomia do `.br-tooltip` (extraída do `core.css`).
   - **Estrutura:** `TooltipProvider`, `Tooltip`, `TooltipTrigger`,
