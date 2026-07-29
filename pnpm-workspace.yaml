@@ -1,0 +1,15 @@
+allowBuilds:
+  '@tailwindcss/oxide': true
+  msw: true
+  sharp: true
+  unrs-resolver: true
+onlyBuiltDependencies:
+  - "@tailwindcss/oxide"
+  - msw
+  - sharp
+  - unrs-resolver
+# Migrado de package.json "pnpm.overrides" (pnpm 11 não lê mais aquele campo).
+# Pina os tipos do React para casar com react/react-dom 19.1.
+overrides:
+  "@types/react": "19.1.2"
+  "@types/react-dom": "19.1.2"

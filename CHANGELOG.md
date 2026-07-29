@@ -1,0 +1,67 @@
+# Changelog
+
+Registro de mudanças dos itens do registry **shadcn-govbr**. Cada item carrega um
+marcador de geração para responder "qual geração deste item um projeto consumidor
+possui?".
+
+O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## [Não lançado]
+
+### Adicionado
+
+- **`button` — Button gov.br (geração 1).** Estende o Button do shadcn/ui
+  (cva + Slot + `data-slot`) com a anatomia e o comportamento do `.br-button`
+  (extraídos do `core.min.css`, não da documentação). Todo estilo é lastreado em
+  token — nenhum valor literal de cor/medida.
+  - **Variantes:** `primary`, `secondary` (branco + borda azul), `tertiary`
+    (botão de texto), `danger`, `success`, `warning`, `info`.
+  - **Densidades:** `xsmall` (24px), `small` (32px), `medium` (40px, padrão),
+    `large` (48px) — alturas via `--spacing-scale-3x/4x/5x/6x`.
+  - **Formas:** `block` (largura total) e `circle`.
+  - **Estados:** hover/active por sobreposição `linear-gradient` de
+    `--interactive-rgb`; `focus-visible` com outline tracejado dourado
+    (`--focus-*`); `disabled`; `loading` (spinner decorativo `aria-hidden`,
+    `aria-busy`, interação bloqueada).
+  - **Padrão de variante:** `primary` (ajuste de DX; o DS trata primary como
+    modificador sobre a base terciária).
+  - **Acessibilidade:** nome acessível via conteúdo ou `aria-label` (obrigatório
+    em botão só-ícone); spinner decorativo; suporte a `asChild`. Testes de
+    comportamento + axe em `registry/new-york/ui/button.test.tsx`.
+  - **Ciclo de instalação validado** num projeto Next.js limpo:
+    `shadcn add @shadcn-govbr/button` → `tsc` + `next build` OK, com os tokens
+    gov.br resolvidos no CSS final.
+
+
+- **`theme` — Tema gov.br (geração 1).** Item de tema gerado a partir de
+  `@govbr-ds/core@3.7.0` (`dist/core-tokens.min.css`) pelo script versionado
+  `scripts/generate-theme.mjs`. Entrega um CSS autossuficiente
+  (`app/theme-govbr.css`) com:
+  - a **camada canônica completa** de tokens do gov.br em `:root` (1253 tokens,
+    copiados verbatim — nenhum valor transcrito à mão);
+  - uma **ponte semântica curada** shadcn ← gov.br, usando apenas referências
+    `var(--token-govbr)` (ajuste, não reinterpretação). Mapeamentos de design
+    adotados nesta geração:
+    - `--radius` → `--surface-rounder-sm` (4px)
+    - `--foreground` → `--color` (gray-80); `--background` e `--color` do gov.br
+      são reaproveitados sem redefinição
+    - `--primary` → `--interactive` (blue-warm-vivid-70, #1351b4);
+      `--primary-foreground` → `--background` (branco)
+    - `--secondary`/`--accent` → `--gray-10`; `--muted` → `--gray-5`;
+      `--muted-foreground` → `--gray-60` (neutros de apoio)
+    - `--destructive` → `--danger` (red-vivid-50)
+    - `--border`/`--input` → `--border-color` (gray-20)
+    - `--ring` → `--focus-color` (gold-vivid-40, foco dourado do gov.br)
+  - um bloco `@theme inline` expondo esses tokens como utilitários Tailwind v4
+    (`bg-primary`, `text-foreground`, `rounded-*`, `font-sans`…);
+  - **18 `@font-face` da fonte Rawline** (pesos 100–900, normal + itálico),
+    convertida de `.ttf` para `.woff2` (`scripts/convert-fonts.py`) e hospedada
+    em `public/fonts/rawline/` (self-host, permitido pelo OFL — `OFL.txt` incluído).
+    As URLs apontam para o GitHub Pages do projeto e são finalizadas no deploy
+    (tarefa 4); sobrescrevíveis via `RAWLINE_BASE_URL` ao gerar.
+
+### Observações
+
+- A URL base das fontes (`https://juceza.github.io/shadcn-govbr/fonts/rawline`)
+  aponta para o GitHub Pages do projeto (tarefa 4). Sobrescrevível via
+  `RAWLINE_BASE_URL` ao gerar, caso o domínio final difira.
