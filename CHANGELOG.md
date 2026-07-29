@@ -10,6 +10,17 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`table` — Table gov.br (geração 1).** Estende o Table do shadcn/ui (elementos
+  semânticos de tabela) com a anatomia do `.br-table` (extraída do `core.css`).
+  - **Estrutura:** `Table` (com container de rolagem), `TableHeader`, `TableBody`,
+    `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`.
+  - **Anatomia gov.br:** cabeçalhos com fundo `--background-alternative` e
+    semibold; células com borda inferior `--gray-20`; **hover** por sobreposição
+    (`--color-rgb`); **linha selecionada** (`data-state="selected"`) com fundo
+    `--selected`. Entrega a tabela base (busca/barra de topo são composições).
+  - Sem ícone → **não** declara Font Awesome. Testes de estrutura/semântica +
+    axe em `registry/new-york/ui/table.test.tsx`.
+
 - **`tabs` — Tabs gov.br (geração 1).** Estende o Tabs do shadcn/ui (Radix Tabs)
   com a anatomia do `.br-tab` (extraída do `core.css`).
   - **Estrutura:** `Tabs` (Root, com `size`), `TabsList`, `TabsTrigger`,

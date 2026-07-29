@@ -399,6 +399,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table gov.br",
+      "description": "Tabela do Design System gov.br (geração 1): elementos semânticos (thead/tbody/tr/th/td) com cabeçalho de fundo alternativo, hover por sobreposição, linha selecionada (--selected) e container com rolagem horizontal. Estende o Table do shadcn. Sem Font Awesome.",
+      "files": [
+        {
+          "path": "registry/new-york/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

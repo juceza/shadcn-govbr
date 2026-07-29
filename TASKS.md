@@ -251,7 +251,10 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       teclado); tokens; teste + a11y. Compõe o painel do Notification.
     - Documentação: https://www.gov.br/ds/components/tab
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tab?ref_type=heads
-- [ ] **Table**
+- [x] **Table** — geração 1. Estende o Table do shadcn (semântico); `.br-table`
+      (cabeçalho com fundo alternativo, hover por sobreposição, linha selecionada
+      --selected, rolagem horizontal); tokens; teste + a11y. Base entregue;
+      busca/top-bar ficam como composição.
     - Documentação: https://www.gov.br/ds/components/table
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/table?ref_type=heads
 - [ ] **Tag**
