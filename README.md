@@ -92,6 +92,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `card` | `registry:ui`  | Cartão gov.br: superfície com sombra, sem borda; `Header`/`Title`/`Description`/`Action`/`Content`/`Footer`. Estende o Card do shadcn. |
 | `carousel` | `registry:ui` | Carrossel gov.br: slideshow com fade, setas laterais (Font Awesome), dots de passo e navegação por teclado. Estende o Carousel do shadcn (embla). |
 | `checkbox` | `registry:ui` | Caixa de seleção gov.br: tamanhos `medium`/`small`, estados marcado/indeterminado/inválido, marca em SVG, foco tracejado. Estende o Checkbox do shadcn (Radix). |
+| `datetimepicker` | `registry:ui` | Seletor de data/hora gov.br: campo + calendário em popover, modos `date`/`datetime`, locale pt-BR. Fundação react-day-picker + Popover (Radix) com tokens do DS. Embute ícone (Font Awesome). |
 | `divider` | `registry:ui` | Divisor gov.br: horizontal/vertical, espessuras `sm`/`md`/`lg`, sólido ou tracejado, e variante com rótulo central. Estende o Separator do shadcn (Radix). |
 | `header` | `registry:ui`  | Cabeçalho de página gov.br: shell estrutural (banner) com header-top (ações), header-bottom (logo/assinatura + menu + título) e busca. Compõe `menu`/`input`/`sign-in`/`avatar`. |
 | `input` | `registry:ui`  | Campo de entrada gov.br: tamanhos `small`/`medium`/`large`/`highlight`, foco com anel dourado e estado inválido via `aria-invalid`. Estende o Input do shadcn. |

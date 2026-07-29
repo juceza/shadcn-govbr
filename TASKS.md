@@ -133,12 +133,12 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       modal/switch/list. Tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/cookiebar
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/cookiebar?ref_type=heads
-- [ ] **DateTimePicker** — ⏸️ **DEFERIDO (decisão/infra).** O DS o constrói sobre a
-      lib **flatpickr** (todo o CSS do flatpickr está no `core.css`). Uma versão
-      React fiel exige fundação de **Calendar (react-day-picker) + Popover** —
-      infra ainda inexistente e fora da lista de componentes do DS. Requer decisão
-      (flatpickr React vs. react-day-picker) e um turno dedicado. Reavaliar depois
-      dos primitivos, idealmente com input do dono.
+- [x] **DateTimePicker** — geração 1. **Decisão do dono (2026-07-29): react-day-picker
+      + Popover** (fundação idiomática shadcn) no lugar do flatpickr do DS — ver
+      `docs/decisoes/datetimepicker-calendario.md`. Campo (Input) + calendário em
+      Popover estilizado com os tokens que o DS aplica ao flatpickr; modos
+      `date`/`datetime` (campo de hora), locale pt-BR, digitação manual. Embute
+      ícone → FA. Tokens; teste + a11y. **Último item da lista.**
     - Documentação: https://www.gov.br/ds/components/datetimepicker
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/datetimepicker?ref_type=heads
 - [x] **Divider** — geração 1. Estende o Separator do shadcn (Radix); `.br-divider`

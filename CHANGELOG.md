@@ -10,6 +10,23 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`datetimepicker` — DateTimePicker gov.br (geração 1).** Seletor de data/hora
+  do DS (`.br-datetimepicker`). O DS oficial o constrói sobre a lib **flatpickr**;
+  esta versão React usa a fundação idiomática do shadcn — **Popover (Radix) +
+  Calendar (react-day-picker)** — estilizada com os **mesmos tokens** que o gov.br
+  aplica ao calendário do flatpickr no `core.css` (dia `--interactive`, hoje
+  `--orange-vivid-5`/`--red-warm-vivid-50`, selecionado `--selected`, foco
+  `--focus`). Ver [`docs/decisoes/datetimepicker-calendario.md`](./docs/decisoes/datetimepicker-calendario.md).
+  - **API:** `value`/`defaultValue`/`onChange` (controlado ou não), `mode`
+    (`date`/`datetime`, este com campo de hora que preserva a hora ao trocar o
+    dia), `disabled`, `placeholder`, `aria-label`. Locale **pt-BR**; formatos
+    `dd/MM/yyyy` e `dd/MM/yyyy HH:mm`; digitação manual reinterpretada no blur.
+  - **Composição:** campo `input` (`registryDependencies`) + botão de calendário
+    → **declara Font Awesome**. Deps npm: `react-day-picker`, `date-fns`,
+    `@radix-ui/react-popover`. Testes de comportamento (abrir/selecionar/digitar/
+    hora/disabled) + axe em `registry/new-york/ui/datetimepicker.test.tsx`.
+  - **Encerra a lista** "Completar os outros componentes" da 1ª leva.
+
 - **`header` — Header gov.br (geração 1).** Cabeçalho de página do DS
   (`.br-header`, extraído do `core.css`) como **shell estrutural** — o maior
   "chrome de página".

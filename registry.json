@@ -131,6 +131,29 @@
       ]
     },
     {
+      "name": "datetimepicker",
+      "type": "registry:ui",
+      "title": "DateTimePicker gov.br",
+      "description": "Seletor de data/hora do Design System gov.br (geração 1): Popover (Radix) + Calendar (react-day-picker) estilizado com os tokens que o DS aplica ao flatpickr; campo (Input) + botão de calendário (Font Awesome), locale pt-BR e modos date/datetime. Fundação idiomática shadcn no lugar do flatpickr do DS.",
+      "dependencies": [
+        "react-day-picker",
+        "date-fns",
+        "@radix-ui/react-popover",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/datetimepicker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "divider",
       "type": "registry:ui",
       "title": "Divider gov.br",
