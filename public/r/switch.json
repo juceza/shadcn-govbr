@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch gov.br",
+  "description": "Interruptor (on/off) do Design System gov.br (geração 1): trilha clara com borda e thumb que desliza mudando de cor (--off cinza → --on azul); tamanhos small/medium/large, foco tracejado, teclado. Estende o Switch do shadcn (Radix). Sem Font Awesome.",
+  "dependencies": [
+    "@radix-ui/react-switch",
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/switch.tsx",
+      "content": "// Switch — shadcn-govbr · geração 1\n// Estende o Switch do shadcn/ui (Radix) com a anatomia do Design System gov.br\n// (.br-switch). Extraído do core.css; estilo lastreado em token. A trilha\n// permanece clara com borda; o thumb desliza e muda de cor (--off cinza → --on\n// azul) — fiel ao DS (a trilha não é preenchida). Tamanhos small/medium/large.\n// Sem ícone → sem Font Awesome. O rótulo é composto à parte (item `label`).\n// Ver CHANGELOG.md (item \"switch\").\n\"use client\"\n\nimport * as React from \"react\"\nimport * as SwitchPrimitive from \"@radix-ui/react-switch\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Dimensões do DS (component-local, sem token semântico):\n// small 40x24 (thumb 16), medium 52x30 (thumb 22), large 64x36 (thumb 28).\nconst switchTrack = cva(\n  [\n    \"peer relative inline-flex shrink-0 items-center rounded-full px-[4px] cursor-pointer\",\n    \"bg-[var(--background-light)]\",\n    \"border [border-width:var(--surface-width-sm)] [border-color:var(--border-color)]\",\n    \"transition-colors [transition-duration:var(--duration-fast)]\",\n    \"outline-none\",\n    \"focus-visible:outline focus-visible:[outline-style:var(--focus-style)]\",\n    \"focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]\",\n    \"focus-visible:[outline-color:var(--focus-color)]\",\n    \"disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]\",\n  ].join(\" \"),\n  {\n    variants: {\n      size: {\n        small: \"h-[24px] w-[40px]\",\n        medium: \"h-[30px] w-[52px]\",\n        large: \"h-[36px] w-[64px]\",\n      },\n    },\n    defaultVariants: { size: \"medium\" },\n  }\n)\n\nconst switchThumb = cva(\n  [\n    \"pointer-events-none block rounded-full\",\n    \"bg-[var(--off)] data-[state=checked]:bg-[var(--on)]\",\n    \"transition-transform duration-300 ease-in-out\",\n    \"data-[state=unchecked]:translate-x-0\",\n  ].join(\" \"),\n  {\n    variants: {\n      size: {\n        small: \"size-[16px] data-[state=checked]:translate-x-[16px]\",\n        medium: \"size-[22px] data-[state=checked]:translate-x-[22px]\",\n        large: \"size-[28px] data-[state=checked]:translate-x-[28px]\",\n      },\n    },\n    defaultVariants: { size: \"medium\" },\n  }\n)\n\nfunction Switch({\n  className,\n  size,\n  ...props\n}: React.ComponentProps<typeof SwitchPrimitive.Root> &\n  VariantProps<typeof switchTrack>) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      className={cn(switchTrack({ size, className }))}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className={cn(switchThumb({ size }))}\n      />\n    </SwitchPrimitive.Root>\n  )\n}\n\nexport { Switch }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -241,7 +241,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tamanhos, onSelect navegável); números (sem FA); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/step
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/step?ref_type=heads
-- [ ] **Switch**
+- [x] **Switch** — geração 1. Estende o Switch do shadcn (Radix); `.br-switch`
+      (trilha clara + thumb que desliza off→on, tamanhos small/medium/large, foco,
+      teclado); CSS (sem FA); tokens; teste + a11y. **Desbloqueia o Cookiebar.**
     - Documentação: https://www.gov.br/ds/components/switch
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/switch?ref_type=heads
 - [ ] **Tab**

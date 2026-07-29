@@ -10,6 +10,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`switch` — Switch gov.br (geração 1).** Estende o Switch do shadcn/ui (Radix)
+  com a anatomia do `.br-switch` (extraída do `core.css`).
+  - **Anatomia gov.br:** trilha clara (`--background-light`) com borda
+    `--border-color`; o **thumb** desliza e muda de cor (`--off` cinza →
+    `--on` azul) — a trilha **não** é preenchida (fiel ao DS). Tamanhos
+    `small`/`medium`/`large`.
+  - **Acessibilidade:** `role="switch"` com `aria-checked`, teclado e foco
+    tracejado dourado. Bolinha/trilha em CSS → **não** declara Font Awesome;
+    rótulo composto à parte (item `label`). Testes de comportamento (toggle,
+    teclado, controlado, disabled, tamanho) + axe em
+    `registry/new-york/ui/switch.test.tsx`.
+
 - **`step` — Step gov.br (geração 1).** Indicador de etapas (stepper, `.br-step`,
   extraído do `core.css`).
   - **Estrutura:** `Steps` (Root controlado por `currentStep`) e `Step`.
