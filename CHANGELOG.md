@@ -10,6 +10,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`divider` — Divider gov.br (geração 1).** Estende o Separator do shadcn/ui
+  (Radix) com a anatomia do `.br-divider` (extraída do `core.css`).
+  - **Orientação:** `horizontal` (padrão) e `vertical`.
+  - **Espessura:** `sm`/`md`/`lg` → `--surface-width-sm/md/lg`; cor
+    `--border-color`; traço `solid` ou `dashed` (prop `dashed`).
+  - **Variante com rótulo:** passando `children`, vira uma linha com conteúdo
+    central (`.br-divider.content`), com as linhas em `::before`/`::after`.
+  - Sem ícone → **não** declara Font Awesome. Testes de orientação/espessura/
+    rótulo + axe em `registry/new-york/ui/divider.test.tsx`.
+
 - **`checkbox` — Checkbox gov.br (geração 1).** Estende o Checkbox do shadcn/ui
   (Radix + `data-slot`) com a anatomia do `.br-checkbox` (extraída do `core.css`).
   - **Tamanhos:** `medium` (24px, `--spacing-scale-3x`) e `small` (20px,

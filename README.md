@@ -92,6 +92,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `card` | `registry:ui`  | Cartão gov.br: superfície com sombra, sem borda; `Header`/`Title`/`Description`/`Action`/`Content`/`Footer`. Estende o Card do shadcn. |
 | `carousel` | `registry:ui` | Carrossel gov.br: slideshow com fade, setas laterais (Font Awesome), dots de passo e navegação por teclado. Estende o Carousel do shadcn (embla). |
 | `checkbox` | `registry:ui` | Caixa de seleção gov.br: tamanhos `medium`/`small`, estados marcado/indeterminado/inválido, marca em SVG, foco tracejado. Estende o Checkbox do shadcn (Radix). |
+| `divider` | `registry:ui` | Divisor gov.br: horizontal/vertical, espessuras `sm`/`md`/`lg`, sólido ou tracejado, e variante com rótulo central. Estende o Separator do shadcn (Radix). |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

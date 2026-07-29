@@ -129,6 +129,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider gov.br",
+      "description": "Divisor do Design System gov.br (geração 1): linha horizontal/vertical com espessuras sm/md/lg, traço sólido ou tracejado e variante com rótulo central. Estende o Separator do shadcn (Radix).",
+      "dependencies": [
+        "@radix-ui/react-separator"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/divider.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

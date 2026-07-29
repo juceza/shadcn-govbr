@@ -127,13 +127,24 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y (incl. aria-checked=mixed).
       - Documentação: https://www.gov.br/ds/components/checkbox
       - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/checkbox?ref_type=heads
-- [ ] **Cookiebar**
+- [ ] **Cookiebar** — ⏸️ **DEFERIDO (bloqueado).** É um gerenciador de consentimento
+      de alto nível que compõe **Modal + Switch + List + Card + Button**. Card e
+      Button já existem; falta **Modal, Switch e List**. Reavaliar e construir
+      depois que esses primitivos estiverem prontos, para não entregar uma versão
+      parcial. (A variante `.default` é só uma barra fixa com texto + ações.)
     - Documentação: https://www.gov.br/ds/components/cookiebar
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/cookiebar?ref_type=heads
-- [ ] **DateTimePicker**
+- [ ] **DateTimePicker** — ⏸️ **DEFERIDO (decisão/infra).** O DS o constrói sobre a
+      lib **flatpickr** (todo o CSS do flatpickr está no `core.css`). Uma versão
+      React fiel exige fundação de **Calendar (react-day-picker) + Popover** —
+      infra ainda inexistente e fora da lista de componentes do DS. Requer decisão
+      (flatpickr React vs. react-day-picker) e um turno dedicado. Reavaliar depois
+      dos primitivos, idealmente com input do dono.
     - Documentação: https://www.gov.br/ds/components/datetimepicker
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/datetimepicker?ref_type=heads
-- [ ] **Divider**
+- [x] **Divider** — geração 1. Estende o Separator do shadcn (Radix); `.br-divider`
+      (horizontal/vertical, espessuras sm/md/lg, sólido/tracejado, variante com
+      rótulo central); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/divider
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/divider?ref_type=heads
 - [ ] **Footer**
