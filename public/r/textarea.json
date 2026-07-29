@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea gov.br",
+  "description": "Área de texto do Design System gov.br (geração 1): espelha o Input (fundo, borda, foco com anel dourado, inválido via aria-invalid) com padding por tamanho small/medium/large. Estende o Textarea do shadcn (mesma API). Sem Font Awesome.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/textarea.tsx",
+      "content": "// Textarea — shadcn-govbr · geração 1\n// Substitui o textarea-template padrão do shadcn pela versão do Design System\n// gov.br (.br-textarea), preservando a API. Extraído do core.css; estilo lastreado\n// em token. Espelha o Input (fundo, borda, foco com anel dourado, inválido) com\n// padding por tamanho. Sem ícone → sem Font Awesome. Ver CHANGELOG (item \"textarea\").\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst textareaVariants = cva(\n  [\n    \"block w-full min-h-16 field-sizing-content\",\n    \"bg-[var(--background-light)] text-[var(--color-light)]\",\n    \"[font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-medium)]\",\n    // O DS usa raio 6px (sem token exato entre sm=4px e md=8px).\n    \"rounded-[6px]\",\n    \"[border-style:var(--border-style)] [border-width:var(--border-width)] [border-color:var(--border-color-alternative)]\",\n    \"placeholder:text-[var(--gray-60)]\",\n    \"transition-[border-color,box-shadow] [transition-duration:var(--duration-fast)]\",\n    // Foco: borda dourada + anel por box-shadow (padrão gov.br)\n    \"outline-none\",\n    \"focus-visible:[border-color:var(--focus-color)]\",\n    \"focus-visible:[box-shadow:0_0_0_var(--surface-width-md)_var(--focus-color)]\",\n    // Inválido: borda de perigo mais grossa\n    \"aria-invalid:[border-color:var(--danger)] aria-invalid:[border-width:var(--surface-width-md)]\",\n    // Desabilitado\n    \"disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]\",\n  ].join(\" \"),\n  {\n    variants: {\n      textareaSize: {\n        small: \"p-[var(--spacing-scale-base)]\",\n        medium: \"p-[var(--spacing-scale-baseh)]\",\n        large: \"p-[var(--spacing-scale-2x)]\",\n      },\n    },\n    defaultVariants: {\n      textareaSize: \"medium\",\n    },\n  }\n)\n\nfunction Textarea({\n  className,\n  textareaSize,\n  ...props\n}: React.ComponentProps<\"textarea\"> & VariantProps<typeof textareaVariants>) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(textareaVariants({ textareaSize, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea, textareaVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

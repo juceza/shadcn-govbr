@@ -10,6 +10,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`textarea` — Textarea gov.br (geração 1).** Substitui o textarea-template
+  padrão do shadcn pela versão do `.br-textarea` (extraída do `core.css`),
+  preservando a API. Espelha o Input: fundo `--background-light`, borda
+  `--border-color-alternative`, **foco** com borda `--focus-color` e anel por
+  `box-shadow`, **inválido** com borda `--danger` via `aria-invalid`. Padding por
+  tamanho `small`/`medium`/`large`. Sem ícone → **não** declara Font Awesome.
+  Testes de comportamento (digitação multilinha, tamanhos, invalid, disabled) +
+  axe em `registry/new-york/ui/textarea.test.tsx`.
+
 - **`tag` — Tag gov.br (geração 1).** Etiqueta/chip (`.br-tag`, extraída do
   `core.css`).
   - **Variantes:** `default` (cinza `--background-dark`), `interactive` (azul

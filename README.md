@@ -112,6 +112,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `tabs` | `registry:ui`  | Abas gov.br: navegação com borda inferior e aba ativa em `--active` (borda 4px); tamanhos e teclado. Estende o Tabs do shadcn (Radix). |
 | `table` | `registry:ui` | Tabela gov.br: cabeçalho com fundo alternativo, hover por sobreposição, linha selecionada e rolagem horizontal. Estende o Table do shadcn. |
 | `tag` | `registry:ui`  | Etiqueta/chip gov.br: variantes `default`/`interactive` (removível)/`count`; tamanhos `small`/`medium`/`large`. |
+| `textarea` | `registry:ui` | Área de texto gov.br: espelha o Input (foco com anel dourado, inválido), padding por tamanho. Estende o Textarea do shadcn. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

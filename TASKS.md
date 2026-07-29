@@ -261,7 +261,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tamanhos small/medium/large, removível com × em SVG); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/tag
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tag?ref_type=heads
-- [ ] **Textarea**
+- [x] **Textarea** — geração 1. Substituiu o textarea-template; `.br-textarea`
+      (espelha o Input: foco com anel dourado, inválido; padding small/medium/large);
+      tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/textarea
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/textarea?ref_type=heads
 - [ ] **Tooltip**
