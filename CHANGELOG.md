@@ -10,6 +10,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`tabs` — Tabs gov.br (geração 1).** Estende o Tabs do shadcn/ui (Radix Tabs)
+  com a anatomia do `.br-tab` (extraída do `core.css`).
+  - **Estrutura:** `Tabs` (Root, com `size`), `TabsList`, `TabsTrigger`,
+    `TabsContent`.
+  - **Anatomia gov.br:** navegação com borda inferior (`--border-color`); aba
+    **ativa** com borda inferior de 4px e cor `--active`; hover por sobreposição;
+    foco tracejado dourado interno; tamanhos `small`/`medium`/`large`.
+  - **Acessibilidade herdada do Radix:** `tablist`/`tab`/`tabpanel`,
+    `aria-selected` e navegação por teclado. Sem ícone → **não** declara Font
+    Awesome. Testes de troca/teclado/disabled + axe em
+    `registry/new-york/ui/tabs.test.tsx`.
+
 - **`switch` — Switch gov.br (geração 1).** Estende o Switch do shadcn/ui (Radix)
   com a anatomia do `.br-switch` (extraída do `core.css`).
   - **Anatomia gov.br:** trilha clara (`--background-light`) com borda

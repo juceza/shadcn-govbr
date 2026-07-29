@@ -246,7 +246,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       teclado); CSS (sem FA); tokens; teste + a11y. **Desbloqueia o Cookiebar.**
     - Documentação: https://www.gov.br/ds/components/switch
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/switch?ref_type=heads
-- [ ] **Tab**
+- [x] **Tab** — geração 1 (`tabs`). Estende o Tabs do shadcn (Radix); `.br-tab`
+      (nav com borda inferior, aba ativa com borda 4px + --active, tamanhos,
+      teclado); tokens; teste + a11y. Compõe o painel do Notification.
     - Documentação: https://www.gov.br/ds/components/tab
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tab?ref_type=heads
 - [ ] **Table**

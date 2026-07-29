@@ -383,6 +383,22 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs gov.br",
+      "description": "Abas do Design System gov.br (geração 1): navegação com borda inferior e aba ativa com borda de 4px e cor --active; tamanhos small/medium/large, teclado. Estende o Tabs do shadcn (Radix). Sem Font Awesome.",
+      "dependencies": [
+        "@radix-ui/react-tabs",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
