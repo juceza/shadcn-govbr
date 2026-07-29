@@ -10,6 +10,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`cookiebar` — Cookiebar gov.br (geração 1).** Aviso de cookies (`.br-cookiebar`,
+  extraído do `core.css`) na forma de **barra fixa** (`.default`): banner ancorado
+  no rodapé (`role="region"`) com `CookiebarTitle`, `CookiebarBody` (links em
+  negrito) e `CookiebarActions` (aceitar/configurar). Controlável por `open`.
+  - O **gerenciador completo de grupos** (com Switch/List num Modal) é composto
+    pelo consumidor com os itens `modal`, `switch` e `list` (agora disponíveis).
+    Sem ícone → **não** declara Font Awesome. Testes de composição/visibilidade +
+    axe em `registry/new-york/ui/cookiebar.test.tsx`.
+
 - **`wizard` — Wizard gov.br (geração 1).** Fluxo multi-etapas (`.br-wizard`,
   extraído do `core.css`).
   - **Estrutura:** `Wizard` (Root controlado por `step`/`defaultStep`),

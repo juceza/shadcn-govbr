@@ -127,11 +127,10 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y (incl. aria-checked=mixed).
       - Documentação: https://www.gov.br/ds/components/checkbox
       - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/checkbox?ref_type=heads
-- [ ] **Cookiebar** — ⏸️ **DEFERIDO (bloqueado).** É um gerenciador de consentimento
-      de alto nível que compõe **Modal + Switch + List + Card + Button**. Card e
-      Button já existem; falta **Modal, Switch e List**. Reavaliar e construir
-      depois que esses primitivos estiverem prontos, para não entregar uma versão
-      parcial. (A variante `.default` é só uma barra fixa com texto + ações.)
+- [x] **Cookiebar** — geração 1 (**desbloqueado**: Modal/Switch/List prontos).
+      Barra fixa `.default` (`.br-cookiebar`): region no rodapé com título, corpo e
+      ações; controlável por `open`. Gerenciador de grupos é composição com
+      modal/switch/list. Tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/cookiebar
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/cookiebar?ref_type=heads
 - [ ] **DateTimePicker** — ⏸️ **DEFERIDO (decisão/infra).** O DS o constrói sobre a
