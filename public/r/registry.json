@@ -474,6 +474,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "wizard",
+      "type": "registry:ui",
+      "title": "Wizard gov.br",
+      "description": "Fluxo multi-etapas do Design System gov.br (geração 1): indicador de progresso (marcadores numerados navegáveis), painéis (apenas o ativo visível) e navegação Voltar/Avançar/Concluir. Números e botões de texto (sem Font Awesome); controlado ou não.",
+      "files": [
+        {
+          "path": "registry/new-york/ui/wizard.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

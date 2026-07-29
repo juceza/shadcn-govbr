@@ -276,7 +276,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/upload
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/upload?ref_type=heads
-- [ ] **Wizard**
+- [x] **Wizard** — geração 1. `.br-wizard` (progresso navegável, painéis role=tabpanel
+      com só o ativo visível, navegação Voltar/Avançar/Concluir com onFinish);
+      controlado/não; tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/wizard
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/wizard?ref_type=heads
 

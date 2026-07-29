@@ -10,6 +10,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`wizard` — Wizard gov.br (geração 1).** Fluxo multi-etapas (`.br-wizard`,
+  extraído do `core.css`).
+  - **Estrutura:** `Wizard` (Root controlado por `step`/`defaultStep`),
+    `WizardProgress`, `WizardPanels`, `WizardPanel`, `WizardActions`.
+  - **Progresso:** marcadores numerados navegáveis (ativa `--active`, concluídas
+    `--interactive`, futuras só borda) sobre `--background-alternative`; **painéis**
+    (`role="tabpanel"`, apenas o ativo visível); **navegação** Voltar/Avançar/
+    Concluir (chama `onFinish` na última etapa).
+  - **Acessibilidade:** `aria-current="step"` na etapa atual, painéis rotulados,
+    ações com estados. Números e botões de texto → **não** declara Font Awesome.
+    Testes de navegação/conclusão/pular etapa + axe em
+    `registry/new-york/ui/wizard.test.tsx`.
+
 - **`upload` — Upload gov.br (geração 1).** Campo de envio de arquivos
   (`.br-upload`, extraído do `core.css`).
   - **Área tracejada** (borda `dashed --interactive`, itálico) clicável e com
