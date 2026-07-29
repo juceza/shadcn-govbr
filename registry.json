@@ -216,6 +216,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message gov.br",
+      "description": "Mensagem de feedback (alerta) do Design System gov.br (geração 1): role=alert com ícone de status (Font Awesome), título, corpo e fechar opcional; variantes success/danger/warning/info com fundo tingido e faixa colorida. Embute ícone — traz o Font Awesome.",
+      "dependencies": [
+        "class-variance-authority",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

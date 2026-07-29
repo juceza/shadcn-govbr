@@ -98,6 +98,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `list` | `registry:ui`  | Lista gov.br: container semântico (`<ul>`) com cabeçalho opcional e orientação horizontal. Compõe `item` e `divider`. |
 | `loading` | `registry:ui` | Indicador de carregamento gov.br: spinner indeterminado (`sm`/`md`) e progresso circular determinado (0–100%). `role=status`/`progressbar`. |
 | `magic-button` | `registry:ui` | Botão de ação flutuante (FAB) gov.br: anel de suporte + botão circular com ícone; tamanhos `small`/`medium`/`large`. |
+| `message` | `registry:ui` | Mensagem de feedback gov.br: `role=alert` com ícone de status, título, corpo e fechar; variantes `success`/`danger`/`warning`/`info`. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

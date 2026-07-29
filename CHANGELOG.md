@@ -10,6 +10,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`message` — Message gov.br (geração 1).** Mensagem de feedback (alerta) do
+  `.br-message` (extraída do `core.css`); estende a ideia do Alert do shadcn.
+  - **Estrutura:** `Message` (`role="alert"`), `MessageTitle`, `MessageBody`,
+    com ícone de status automático e botão de fechar opcional (`onClose`).
+  - **Variantes:** `default`, `success`, `danger`, `warning`, `info` — fundo
+    tingido (`*-alternative`), faixa colorida à esquerda e ícone na cor do estado.
+  - **Font Awesome:** ícones de status (`faCheckCircle`/`faTimesCircle`/
+    `faExclamationTriangle`/`faInfoCircle`) e fechar (`faXmark`) → traz o FA (SVG)
+    como dependência. Ícones decorativos (`aria-hidden`); fechar com nome
+    acessível. Testes de variantes/fechar + axe em
+    `registry/new-york/ui/message.test.tsx`.
+
 - **`magic-button` — Magic Button gov.br (geração 1).** Botão de ação flutuante
   (FAB) do `.br-magic-button` (extraído do `core.css`): anel de suporte
   (`--gray-5`, `--surface-shadow-md`, pill) envolvendo um botão circular

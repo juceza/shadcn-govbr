@@ -184,10 +184,16 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       children); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/magic-button
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/magic-button?ref_type=heads
-- [ ] **Menu**
+- [ ] **Menu** — ⏸️ **DEFERIDO (composite de página).** Drawer de navegação lateral
+      (99 regras): `menu-scrim` (overlay), `menu-panel` (drawer deslizante), header
+      com logo, body com navegação hierárquica (folders/sublevels/drop-menus) e
+      footer. Depende de **Scrim (overlay)** e de infra de drawer (padrão
+      Sheet/Radix Dialog). Construir por último, sobre Scrim + Item/List + Accordion.
     - Documentação: https://www.gov.br/ds/components/menu
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/menu?ref_type=heads
-- [ ] **Message**
+- [x] **Message** — geração 1. `.br-message` (role=alert, ícone de status FA,
+      título/corpo, fechar opcional, variantes success/danger/warning/info com
+      fundo tingido + faixa colorida); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/message
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/message?ref_type=heads
 - [ ] **Modal**
