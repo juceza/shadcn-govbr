@@ -3,24 +3,146 @@
 // constrói este componente sobre a lib flatpickr; esta versão React fiel usa a
 // fundação idiomática do shadcn — Popover (Radix) + Calendar (react-day-picker) —
 // estilizada com os MESMOS tokens que o gov.br aplica ao calendário do flatpickr
-// (extraídos do core.css). Compõe o Input (campo) + botão de calendário (Font
-// Awesome). Locale pt-BR. Modos `date` e `datetime` (com campo de hora).
+// (extraídos do core.css) e com a anatomia do UIKIT no Figma (nó 80:1032):
+// cabeçalho `‹ Mês ▾ [ano] ›`, grade de dias de 24px e seletor de hora com
+// steppers (chevron acima/abaixo de cada campo). Compõe o Input (campo) + botão
+// de calendário (Font Awesome). Locale pt-BR. Modos `date` e `datetime`.
 // Ver docs/decisoes e CHANGELOG.md (item "datetimepicker").
 "use client"
 
 import * as React from "react"
 import * as PopoverPrimitive from "@radix-ui/react-popover"
-import { DayPicker, getDefaultClassNames } from "react-day-picker"
+import {
+  DayPicker,
+  getDefaultClassNames,
+  useDayPicker,
+  type MonthCaptionProps,
+} from "react-day-picker"
 import { ptBR } from "date-fns/locale"
-import { format, parse, isValid } from "date-fns"
+import { format, parse, isValid, setMonth, setYear } from "date-fns"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faCalendarDays } from "@fortawesome/free-solid-svg-icons"
+import {
+  faCalendarDays,
+  faCaretDown,
+  faChevronDown,
+  faChevronLeft,
+  faChevronRight,
+  faChevronUp,
+} from "@fortawesome/free-solid-svg-icons"
 
 import { cn } from "@/lib/utils"
 import { Input } from "@/registry/new-york/ui/input"
 
-// Calendário estilizado com os tokens que o DS aplica ao flatpickr no core.css.
-// Reaproveita a estrutura da react-day-picker e sobrescreve por classe/token.
+// Abreviações dos dias da semana como no Figma (capitalizadas, três letras).
+const WEEKDAY_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sab"]
+
+// Nomes de mês em pt-BR capitalizados (o locale devolve tudo em minúsculas).
+const MONTH_LABELS = Array.from({ length: 12 }, (_, index) => {
+  const name = format(new Date(2020, index, 1), "LLLL", { locale: ptBR })
+  return name.charAt(0).toUpperCase() + name.slice(1)
+})
+
+// Botão circular sem preenchimento usado pelas setas do cabeçalho e pelos
+// steppers de hora — mesma interação do `.br-button.circle` do DS.
+const iconButtonClass = cn(
+  "inline-flex shrink-0 items-center justify-center rounded-full",
+  "border-0 bg-transparent cursor-pointer text-[var(--interactive)]",
+  "transition-[background-image] [transition-duration:var(--duration-fast)]",
+  "hover:[background-image:var(--hover-effect)]",
+  "outline-none focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
+  "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",
+  "focus-visible:[outline-color:var(--focus-color)]",
+  "disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]",
+  "[&_.svg-inline--fa]:pointer-events-none"
+)
+
+// Campo com borda fina do DS (ano, hora e minuto no Figma).
+const boxedFieldClass = cn(
+  "bg-[var(--background)] text-center text-[color:var(--color)]",
+  "[font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-medium)]",
+  "rounded-[var(--surface-rounder-sm)]",
+  "[border-style:var(--border-style)] [border-width:var(--border-width)] [border-color:var(--border-color)]",
+  "outline-none focus-visible:[border-color:var(--focus-color)]",
+  "focus-visible:[box-shadow:0_0_0_var(--surface-width-md)_var(--focus-color)]"
+)
+
+// Cabeçalho do calendário: seta anterior, seletor de mês, campo de ano e seta
+// seguinte — a mesma ordem/alinhamento do UIKIT (setas nas extremidades).
+function GovBrMonthCaption({ calendarMonth }: MonthCaptionProps) {
+  const { goToMonth, previousMonth, nextMonth } = useDayPicker()
+  const month = calendarMonth.date
+
+  return (
+    <div className="flex h-[var(--spacing-scale-3x)] items-center justify-between gap-[var(--spacing-scale-base)] px-[var(--spacing-scale-base)]">
+      <button
+        type="button"
+        aria-label="Mês anterior"
+        disabled={!previousMonth}
+        onClick={() => previousMonth && goToMonth(previousMonth)}
+        className={cn(iconButtonClass, "size-[var(--spacing-scale-3x)]")}
+      >
+        <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" />
+      </button>
+
+      {/* Mês: select nativo invisível sobreposto ao rótulo azul + caret. */}
+      <span className="relative inline-flex items-center gap-[var(--spacing-scale-half)]">
+        <select
+          aria-label="Mês"
+          value={month.getMonth()}
+          onChange={(event) =>
+            goToMonth(setMonth(month, Number(event.target.value)))
+          }
+          className="absolute inset-0 cursor-pointer opacity-0"
+        >
+          {MONTH_LABELS.map((label, index) => (
+            <option key={label} value={index}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <span
+          aria-hidden="true"
+          className="text-[color:var(--interactive)] [font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-semi-bold)]"
+        >
+          {MONTH_LABELS[month.getMonth()]}
+        </span>
+        <FontAwesomeIcon
+          icon={faCaretDown}
+          aria-hidden="true"
+          className="text-[var(--interactive)]"
+        />
+      </span>
+
+      <input
+        type="number"
+        aria-label="Ano"
+        value={month.getFullYear()}
+        onChange={(event) => {
+          const year = Number(event.target.value)
+          if (year >= 1000 && year <= 9999) goToMonth(setYear(month, year))
+        }}
+        className={cn(
+          boxedFieldClass,
+          "ml-auto h-[var(--spacing-scale-3x)] w-[var(--spacing-scale-7x)]",
+          "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        )}
+      />
+
+      <button
+        type="button"
+        aria-label="Próximo mês"
+        disabled={!nextMonth}
+        onClick={() => nextMonth && goToMonth(nextMonth)}
+        className={cn(iconButtonClass, "size-[var(--spacing-scale-3x)]")}
+      >
+        <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
+// Calendário estilizado com os tokens que o DS aplica ao flatpickr no core.css
+// e com as medidas do UIKIT (célula de 40px, dia de 24px, texto de 14px).
 function GovBrCalendar({
   className,
   classNames,
@@ -31,44 +153,40 @@ function GovBrCalendar({
     <DayPicker
       locale={ptBR}
       showOutsideDays
+      hideNavigation
+      formatters={{
+        formatWeekdayName: (date) => WEEKDAY_LABELS[date.getDay()],
+        // Dias com dois dígitos ("01", "02"…), como no UIKIT.
+        formatDay: (date) => String(date.getDate()).padStart(2, "0"),
+      }}
+      components={{ MonthCaption: GovBrMonthCaption }}
       className={cn("text-[color:var(--color)]", className)}
       classNames={{
-        root: cn(defaults.root, "p-[var(--spacing-scale-2x)]"),
+        root: cn(
+          defaults.root,
+          "px-[var(--spacing-scale-baseh)] py-[var(--spacing-scale-2x)]"
+        ),
         months: cn(defaults.months, "relative"),
-        month_caption: cn(
-          defaults.month_caption,
-          "flex h-[var(--spacing-scale-5x)] items-center justify-center"
-        ),
-        caption_label: cn(
-          defaults.caption_label,
-          "[font-weight:var(--font-weight-semi-bold)] capitalize"
-        ),
-        nav: cn(
-          defaults.nav,
-          "absolute inset-x-0 top-0 flex items-center justify-between"
-        ),
-        // Setas anteriores/próximo mês (marca via <Chevron> da lib, decorativa).
-        button_previous: cn(
-          defaults.button_previous,
-          "inline-flex size-[var(--spacing-scale-4x)] items-center justify-center rounded-full text-[color:var(--interactive)] hover:bg-[var(--hover-effect)]"
-        ),
-        button_next: cn(
-          defaults.button_next,
-          "inline-flex size-[var(--spacing-scale-4x)] items-center justify-center rounded-full text-[color:var(--interactive)] hover:bg-[var(--hover-effect)]"
-        ),
-        weekdays: cn(defaults.weekdays),
-        // .flatpickr-weekday: cor --color, peso medium.
+        month_grid: cn(defaults.month_grid, "w-full border-collapse"),
+        // .flatpickr-weekday: cor --color, peso medium, 14px.
         weekday: cn(
           defaults.weekday,
-          "text-[color:var(--color)] [font-weight:var(--font-weight-medium)]"
+          "h-[var(--spacing-scale-4x)] w-[var(--spacing-scale-5x)] align-middle font-normal",
+          "text-[color:var(--color)] [font-size:var(--font-size-scale-base)]",
+          "[font-weight:var(--font-weight-medium)]"
         ),
-        // .flatpickr-day: cor --interactive, semibold, 24px.
-        day: cn(defaults.day, "p-0 text-center"),
+        // Célula de 40px de largura por 28px de altura (grade 7×40 = 280px).
+        day: cn(
+          defaults.day,
+          "w-[var(--spacing-scale-5x)] p-0 pt-[var(--spacing-scale-half)] text-center"
+        ),
+        // .flatpickr-day: cor --interactive, semibold, 14px, círculo de 24px.
         day_button: cn(
           defaults.day_button,
-          "inline-flex size-[var(--spacing-scale-4x)] items-center justify-center rounded-full",
-          "text-[color:var(--interactive)] [font-weight:var(--font-weight-semi-bold)]",
-          "hover:bg-[var(--hover-effect)]",
+          "inline-flex size-[var(--spacing-scale-3x)] items-center justify-center rounded-full",
+          "text-[color:var(--interactive)] [font-size:var(--font-size-scale-base)]",
+          "[font-weight:var(--font-weight-semi-bold)]",
+          "hover:[background-image:var(--hover-effect)]",
           "outline-none focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
           "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-color:var(--focus)]"
         ),
@@ -77,11 +195,16 @@ function GovBrCalendar({
           "[&>button]:bg-[var(--selected)] [&>button]:text-[var(--color-dark)]"
         ),
         // .today: fundo laranja claro, texto vermelho (marca o dia atual).
+        // Cede lugar ao estado selecionado quando o dia atual está selecionado.
         today: cn(
-          "[&>button]:bg-[var(--orange-vivid-5)] [&>button]:text-[var(--red-warm-vivid-50)]"
+          "[&:not([data-selected])>button]:bg-[var(--orange-vivid-5)]",
+          "[&:not([data-selected])>button]:text-[var(--red-warm-vivid-50)]"
         ),
-        // .prevMonthDay/.nextMonthDay: esmaecidos.
-        outside: cn(defaults.outside, "opacity-60"),
+        // .prevMonthDay/.nextMonthDay: esmaecidos e sem o peso semibold.
+        outside: cn(
+          defaults.outside,
+          "opacity-60 [&>button]:[font-weight:var(--font-weight-regular)]"
+        ),
         disabled: cn(
           defaults.disabled,
           "[opacity:var(--disabled)] [&>button]:pointer-events-none"
@@ -93,12 +216,62 @@ function GovBrCalendar({
   )
 }
 
+// Coluna de hora ou minuto: chevron acima, campo com borda e chevron abaixo.
+function TimeSpinner({
+  label,
+  value,
+  max,
+  onChange,
+}: {
+  label: string
+  value: number
+  max: number
+  onChange: (next: number) => void
+}) {
+  const wrap = (next: number) => ((next % (max + 1)) + (max + 1)) % (max + 1)
+
+  return (
+    <div className="flex flex-col items-center gap-[var(--spacing-scale-half)]">
+      <button
+        type="button"
+        aria-label={`Aumentar ${label.toLowerCase()}`}
+        onClick={() => onChange(wrap(value + 1))}
+        className={cn(iconButtonClass, "size-[var(--spacing-scale-5x)]")}
+      >
+        <FontAwesomeIcon icon={faChevronUp} aria-hidden="true" />
+      </button>
+      <input
+        type="text"
+        inputMode="numeric"
+        aria-label={label}
+        value={String(value).padStart(2, "0")}
+        onChange={(event) => {
+          const next = Number(event.target.value.replace(/\D/g, ""))
+          if (!Number.isNaN(next) && next <= max) onChange(next)
+        }}
+        className={cn(
+          boxedFieldClass,
+          "h-[var(--spacing-scale-5x)] w-[var(--spacing-scale-8x)]"
+        )}
+      />
+      <button
+        type="button"
+        aria-label={`Diminuir ${label.toLowerCase()}`}
+        onClick={() => onChange(wrap(value - 1))}
+        className={cn(iconButtonClass, "size-[var(--spacing-scale-5x)]")}
+      >
+        <FontAwesomeIcon icon={faChevronDown} aria-hidden="true" />
+      </button>
+    </div>
+  )
+}
+
 type DateTimePickerProps = {
   // Data selecionada (controlado). Use com onChange.
   value?: Date
   defaultValue?: Date
   onChange?: (date: Date | undefined) => void
-  // `date` = só calendário; `datetime` = calendário + campo de hora (HH:mm).
+  // `date` = só calendário; `datetime` = calendário + seletor de hora (HH:mm).
   mode?: "date" | "datetime"
   placeholder?: string
   disabled?: boolean
@@ -164,11 +337,11 @@ function DateTimePicker({
     if (mode === "date") setOpen(false)
   }
 
-  const handleTime = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const [h, m] = e.target.value.split(":").map(Number)
+  // Steppers de hora/minuto operam sobre a data selecionada (ou sobre hoje).
+  const setTimePart = (part: "hours" | "minutes", amount: number) => {
     const base = selected ? new Date(selected) : new Date()
-    if (!Number.isNaN(h)) base.setHours(h)
-    if (!Number.isNaN(m)) base.setMinutes(m)
+    if (part === "hours") base.setHours(amount)
+    else base.setMinutes(amount)
     base.setSeconds(0, 0)
     commit(base)
   }
@@ -208,16 +381,9 @@ function DateTimePicker({
             aria-label={openLabel}
             disabled={disabled}
             className={cn(
+              iconButtonClass,
               "absolute right-[var(--spacing-scale-half)]",
-              "inline-flex size-[var(--spacing-scale-5x)] items-center justify-center",
-              "rounded-full border-0 bg-transparent cursor-pointer text-[var(--interactive)]",
-              "transition-[background-image] [transition-duration:var(--duration-fast)]",
-              "hover:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]",
-              "outline-none focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
-              "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",
-              "focus-visible:[outline-color:var(--focus-color)]",
-              "disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]",
-              "[&_.svg-inline--fa]:pointer-events-none"
+              "size-[var(--spacing-scale-5x)]"
             )}
           >
             <FontAwesomeIcon icon={faCalendarDays} aria-hidden="true" />
@@ -244,22 +410,31 @@ function DateTimePicker({
             defaultMonth={selected}
           />
           {mode === "datetime" && (
-            <div className="flex items-center justify-center gap-[var(--spacing-scale-base)] border-t border-[var(--border-color)] p-[var(--spacing-scale-2x)]">
-              <label
-                htmlFor={id ? `${id}-time` : undefined}
-                className="[font-weight:var(--font-weight-medium)]"
-              >
-                Hora
-              </label>
-              <Input
-                id={id ? `${id}-time` : undefined}
-                type="time"
-                inputSize="small"
-                aria-label="Hora"
-                value={selected ? format(selected, "HH:mm") : ""}
-                onChange={handleTime}
-                className="w-auto"
+            <div className="px-[var(--spacing-scale-baseh)] pb-[var(--spacing-scale-2x)]">
+              <div
+                aria-hidden="true"
+                className="mb-[var(--spacing-scale-2x)] border-t [border-color:var(--border-color)]"
               />
+              <div className="flex items-center justify-center gap-[var(--spacing-scale-2x)]">
+                <TimeSpinner
+                  label="Hora"
+                  max={23}
+                  value={selected ? selected.getHours() : 0}
+                  onChange={(next) => setTimePart("hours", next)}
+                />
+                <span
+                  aria-hidden="true"
+                  className="[font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-semi-bold)]"
+                >
+                  :
+                </span>
+                <TimeSpinner
+                  label="Minutos"
+                  max={59}
+                  value={selected ? selected.getMinutes() : 0}
+                  onChange={(next) => setTimePart("minutes", next)}
+                />
+              </div>
             </div>
           )}
         </PopoverPrimitive.Content>

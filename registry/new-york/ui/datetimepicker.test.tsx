@@ -55,7 +55,7 @@ describe("DateTimePicker (shadcn-govbr)", () => {
     expect(arg.getFullYear()).toBe(2026)
   })
 
-  it("no modo datetime expõe um campo de hora", async () => {
+  it("no modo datetime expõe steppers de hora e minuto", async () => {
     render(
       <DateTimePicker
         aria-label="Data e hora"
@@ -66,7 +66,29 @@ describe("DateTimePicker (shadcn-govbr)", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "Abrir calendário" })
     )
-    expect(screen.getByLabelText("Hora")).toHaveValue("09:30")
+    expect(screen.getByLabelText("Hora")).toHaveValue("09")
+    expect(screen.getByLabelText("Minutos")).toHaveValue("30")
+
+    // A seta acima do campo incrementa a hora.
+    await userEvent.click(screen.getByRole("button", { name: "Aumentar hora" }))
+    expect(screen.getByLabelText("Hora")).toHaveValue("10")
+  })
+
+  it("o cabeçalho do calendário traz seletor de mês e campo de ano", async () => {
+    render(
+      <DateTimePicker aria-label="Data" defaultValue={new Date(2026, 6, 15)} />
+    )
+    await userEvent.click(
+      screen.getByRole("button", { name: "Abrir calendário" })
+    )
+    expect(screen.getByLabelText("Mês")).toHaveValue("6")
+    expect(screen.getByLabelText("Ano")).toHaveValue(2026)
+    expect(
+      screen.getByRole("button", { name: "Mês anterior" })
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: "Próximo mês" })
+    ).toBeInTheDocument()
   })
 
   it("respeita disabled (campo e gatilho)", () => {
