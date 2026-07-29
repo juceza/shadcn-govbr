@@ -297,6 +297,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "scrim",
+      "type": "registry:ui",
+      "title": "Scrim gov.br",
+      "description": "Sobreposição utilitária do Design System gov.br (geração 1): modos foco (backdrop full-screen), inibicao (esmaece um container) e legibilidade (faixa de texto sobre imagem). Camada de escurecimento decorativa; usa --surface-overlay-scrim. Sem Font Awesome.",
+      "files": [
+        {
+          "path": "registry/new-york/ui/scrim.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

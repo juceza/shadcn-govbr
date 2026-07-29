@@ -217,7 +217,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       teclado); bolinha em CSS (sem FA); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/radio
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/radio?ref_type=heads
-- [ ] **Scrim**
+- [x] **Scrim** — geração 1. `.br-scrim` (modos foco/inibicao/legibilidade;
+      --surface-overlay-scrim; camada decorativa); tokens; teste + a11y. Ajuda a
+      compor o Menu.
     - Documentação: https://www.gov.br/ds/components/scrim
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/scrim?ref_type=heads
 - [ ] **Select**

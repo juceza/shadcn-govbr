@@ -10,6 +10,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`scrim` — Scrim gov.br (geração 1).** Utilitário de sobreposição
+  (`.br-scrim`, extraído do `core.css`) em três modos via prop `variant`:
+  - **`foco`:** backdrop full-screen (fixed) controlado por `active`, escurece a
+    tela para destacar um conteúdo centralizado;
+  - **`inibicao`:** esmaece um container (indica área inativa) com camada
+    decorativa (`aria-hidden`);
+  - **`legibilidade`:** faixa inferior (`--surface-overlay-text`) para legibilidade
+    de texto sobre imagem.
+  - Usa `--surface-overlay-scrim`; camadas de escurecimento decorativas. Sem ícone
+    → **não** declara Font Awesome. Testes dos três modos + axe em
+    `registry/new-york/ui/scrim.test.tsx`.
+
 - **`radio-group` — Radio Group gov.br (geração 1).** Estende o RadioGroup do
   shadcn/ui (Radix) com a anatomia do `.br-radio` (extraída do `core.css`).
   - **Estrutura:** `RadioGroup` (Root) e `RadioGroupItem`.

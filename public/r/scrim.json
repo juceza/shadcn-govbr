@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scrim",
+  "title": "Scrim gov.br",
+  "description": "Sobreposição utilitária do Design System gov.br (geração 1): modos foco (backdrop full-screen), inibicao (esmaece um container) e legibilidade (faixa de texto sobre imagem). Camada de escurecimento decorativa; usa --surface-overlay-scrim. Sem Font Awesome.",
+  "files": [
+    {
+      "path": "registry/new-york/ui/scrim.tsx",
+      "content": "// Scrim — shadcn-govbr · geração 1\n// Utilitário de sobreposição do Design System gov.br (.br-scrim). Extraído do\n// core.css; estilo lastreado em token. Três modos:\n//   - \"foco\": backdrop full-screen (escurece a tela para destacar um conteúdo);\n//   - \"inibicao\": esmaece um container (indica área inativa);\n//   - \"legibilidade\": faixa inferior para legibilidade de texto sobre imagem.\n// A camada de escurecimento é decorativa (aria-hidden). Sem ícone → sem Font\n// Awesome. Ver CHANGELOG.md (item \"scrim\").\n\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype ScrimProps = React.ComponentProps<\"div\"> & {\n  variant?: \"foco\" | \"inibicao\" | \"legibilidade\"\n  /** Só para \"foco\": controla a exibição do backdrop. */\n  active?: boolean\n  /** Só para \"legibilidade\": conteúdo da faixa de texto. */\n  text?: React.ReactNode\n}\n\nfunction Scrim({\n  className,\n  variant = \"foco\",\n  active = true,\n  text,\n  children,\n  ...props\n}: ScrimProps) {\n  if (variant === \"inibicao\") {\n    return (\n      <div\n        data-slot=\"scrim\"\n        data-variant=\"inibicao\"\n        className={cn(\"relative\", className)}\n        {...props}\n      >\n        {children}\n        <div\n          aria-hidden=\"true\"\n          className=\"absolute inset-0 bg-[var(--surface-overlay-scrim)]\"\n        />\n      </div>\n    )\n  }\n\n  if (variant === \"legibilidade\") {\n    return (\n      <div\n        data-slot=\"scrim\"\n        data-variant=\"legibilidade\"\n        className={cn(\"relative\", className)}\n        {...props}\n      >\n        {children}\n        <div\n          data-slot=\"scrim-text\"\n          className=\"absolute bottom-0 left-0 w-full bg-[var(--surface-overlay-text)] px-[var(--spacing-scale-baseh)] py-[var(--spacing-scale-3x)]\"\n        >\n          {text}\n        </div>\n      </div>\n    )\n  }\n\n  // foco: backdrop full-screen que centraliza o conteúdo.\n  return (\n    <div\n      data-slot=\"scrim\"\n      data-variant=\"foco\"\n      data-state={active ? \"active\" : \"inactive\"}\n      aria-hidden={!active || undefined}\n      hidden={!active}\n      className={cn(\n        \"fixed inset-0 z-[999] grid place-items-center\",\n        \"bg-[var(--surface-overlay-scrim)]\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { Scrim }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
