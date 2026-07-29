@@ -10,6 +10,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`checkbox` — Checkbox gov.br (geração 1).** Estende o Checkbox do shadcn/ui
+  (Radix + `data-slot`) com a anatomia do `.br-checkbox` (extraída do `core.css`).
+  - **Tamanhos:** `medium` (24px, `--spacing-scale-3x`) e `small` (20px,
+    `--spacing-scale-2xh`).
+  - **Anatomia gov.br:** caixa com borda `--border-color` e raio
+    `--surface-rounder-sm`; marcada/indeterminada preenchida com `--selected`;
+    borda `--danger` quando `aria-invalid`; foco tracejado dourado.
+  - **Marca de seleção em SVG inline** (o DS a desenha via CSS, não com ícone) →
+    o item **não** declara Font Awesome. Estado indeterminado com barra.
+  - **Acessibilidade:** `role="checkbox"` com `aria-checked` (incl. `mixed`),
+    operável por teclado, rótulo composto à parte (item `label`). Testes de
+    comportamento (toggle, teclado, indeterminado, disabled, invalid) + axe em
+    `registry/new-york/ui/checkbox.test.tsx`.
+
 - **`carousel` — Carousel gov.br (geração 1).** Estende o Carousel do shadcn/ui
   (embla-carousel-react + contexto) com a anatomia do `.br-carousel`.
   - **Estrutura:** `Carousel`, `CarouselContent`, `CarouselItem`,

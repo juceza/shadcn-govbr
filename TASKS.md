@@ -122,8 +122,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       IntersectionObserver ao setup de teste (jsdom).
     - Documentação: https://www.gov.br/ds/components/carousel
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/carousel?ref_type=heads
-- [ ] **Checkbox** — extrair `.br-checkbox`; nome acessível, estado indeterminado;
-      teste + a11y.
+- [x] **Checkbox** — geração 1. Estende o Checkbox do shadcn (Radix); `.br-checkbox`
+      (tamanhos medium/small, marcado/indeterminado/inválido, marca em SVG sem FA);
+      tokens; teste + a11y (incl. aria-checked=mixed).
       - Documentação: https://www.gov.br/ds/components/checkbox
       - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/checkbox?ref_type=heads
 - [ ] **Cookiebar**
