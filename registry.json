@@ -441,6 +441,22 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip gov.br",
+      "description": "Dica (tooltip) do Design System gov.br (geração 1): balão colorido com seta e variantes info/success/warning/danger; abre por hover/foco, fecha por Escape. Estende o Tooltip do shadcn (Radix). Sem Font Awesome.",
+      "dependencies": [
+        "@radix-ui/react-tooltip",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

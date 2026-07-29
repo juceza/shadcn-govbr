@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "title": "Tooltip gov.br",
+  "description": "Dica (tooltip) do Design System gov.br (geração 1): balão colorido com seta e variantes info/success/warning/danger; abre por hover/foco, fecha por Escape. Estende o Tooltip do shadcn (Radix). Sem Font Awesome.",
+  "dependencies": [
+    "@radix-ui/react-tooltip",
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/tooltip.tsx",
+      "content": "// Tooltip — shadcn-govbr · geração 1\n// Estende o Tooltip do shadcn/ui (Radix Tooltip) com a anatomia do Design System\n// gov.br (.br-tooltip). Extraído do core.css; estilo lastreado em token. Balão\n// colorido (info/success/warning/danger) com seta, texto claro e sombra. Sem\n// ícone → sem Font Awesome. Ver CHANGELOG.md (item \"tooltip\").\n\"use client\"\n\nimport * as React from \"react\"\nimport * as TooltipPrimitive from \"@radix-ui/react-tooltip\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction TooltipProvider({\n  delayDuration = 300,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {\n  return (\n    <TooltipPrimitive.Provider\n      data-slot=\"tooltip-provider\"\n      delayDuration={delayDuration}\n      {...props}\n    />\n  )\n}\n\nfunction Tooltip({\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Root>) {\n  return (\n    <TooltipProvider>\n      <TooltipPrimitive.Root data-slot=\"tooltip\" {...props} />\n    </TooltipProvider>\n  )\n}\n\nfunction TooltipTrigger(\n  props: React.ComponentProps<typeof TooltipPrimitive.Trigger>\n) {\n  return <TooltipPrimitive.Trigger data-slot=\"tooltip-trigger\" {...props} />\n}\n\n// Cor do balão por variante (a seta herda via currentColor do fill).\nconst tooltipVariants = cva(\n  [\n    \"z-[999] flex max-w-[240px] flex-wrap items-start justify-start\",\n    \"text-[var(--color-dark)] [font-size:var(--font-size-scale-down-01)] [font-weight:var(--font-weight-medium)]\",\n    \"rounded-[var(--surface-rounder-sm)] p-[var(--spacing-scale-2x)]\",\n    \"[box-shadow:var(--surface-shadow-sm)]\",\n    \"data-[state=delayed-open]:animate-in data-[state=closed]:animate-out\",\n    \"data-[state=delayed-open]:fade-in-0 data-[state=closed]:fade-out-0\",\n  ].join(\" \"),\n  {\n    variants: {\n      variant: {\n        info: \"bg-[var(--info)] fill-[var(--info)]\",\n        success: \"bg-[var(--success)] fill-[var(--success)]\",\n        warning: \"bg-[var(--warning)] fill-[var(--warning)]\",\n        danger: \"bg-[var(--danger)] fill-[var(--danger)]\",\n      },\n    },\n    defaultVariants: { variant: \"info\" },\n  }\n)\n\nfunction TooltipContent({\n  className,\n  sideOffset = 8,\n  variant,\n  children,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Content> &\n  VariantProps<typeof tooltipVariants>) {\n  return (\n    <TooltipPrimitive.Portal>\n      <TooltipPrimitive.Content\n        data-slot=\"tooltip-content\"\n        sideOffset={sideOffset}\n        className={cn(tooltipVariants({ variant }), className)}\n        {...props}\n      >\n        {children}\n        <TooltipPrimitive.Arrow className=\"fill-inherit\" width={12} height={6} />\n      </TooltipPrimitive.Content>\n    </TooltipPrimitive.Portal>\n  )\n}\n\nexport { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

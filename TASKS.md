@@ -266,7 +266,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/textarea
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/textarea?ref_type=heads
-- [ ] **Tooltip**
+- [x] **Tooltip** — geração 1. Estende o Tooltip do shadcn (Radix); `.br-tooltip`
+      (balão colorido com seta, variantes info/success/warning/danger, hover/foco/
+      Escape); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/tooltip
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tooltip?ref_type=heads
 - [ ] **Upload**

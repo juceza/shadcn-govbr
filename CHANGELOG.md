@@ -10,6 +10,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`tooltip` — Tooltip gov.br (geração 1).** Estende o Tooltip do shadcn/ui
+  (Radix Tooltip) com a anatomia do `.br-tooltip` (extraída do `core.css`).
+  - **Estrutura:** `TooltipProvider`, `Tooltip`, `TooltipTrigger`,
+    `TooltipContent` (com seta).
+  - **Variantes:** `info` (padrão, `--info`), `success`, `warning`, `danger` —
+    balão colorido com texto claro (`--color-dark`), sombra, `max-width` 240px e
+    seta na cor do balão.
+  - **Acessibilidade herdada do Radix:** abre por hover/foco, associa
+    `aria-describedby`, fecha por Escape. Sem ícone → **não** declara Font Awesome.
+    Testes de abertura/associação/Escape + axe em
+    `registry/new-york/ui/tooltip.test.tsx`.
+
 - **`textarea` — Textarea gov.br (geração 1).** Substitui o textarea-template
   padrão do shadcn pela versão do `.br-textarea` (extraída do `core.css`),
   preservando a API. Espelha o Input: fundo `--background-light`, borda
