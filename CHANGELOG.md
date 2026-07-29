@@ -10,6 +10,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`header` — Header gov.br (geração 1).** Cabeçalho de página do DS
+  (`.br-header`, extraído do `core.css`) como **shell estrutural** — o maior
+  "chrome de página".
+  - **Estrutura:** `Header` (`<header>` = landmark *banner*, densidades
+    `small`/`medium`/`large`, `sticky`), `HeaderTop` (ações à direita),
+    `HeaderBottom` (logo ↔ menu), `HeaderLogo`/`HeaderSign`, `HeaderActions`,
+    `HeaderMenu`, `HeaderInfo`/`HeaderTitle`/`HeaderSubtitle` e `HeaderSearch`
+    (`role="search"`).
+  - **Composição:** encaixa os primitivos já prontos — `menu` (drawer), `input`
+    (busca), `sign-in`/`avatar` (login) — declarados como `registryDependencies`,
+    então `shadcn add header` também os instala. Sem ícone próprio → **sem Font
+    Awesome**. Teste integra Header+Menu+Input (abre o drawer pelo cabeçalho) +
+    axe em `registry/new-york/ui/header.test.tsx`.
+
 - **`menu` — Menu gov.br (geração 1).** Menu de navegação (drawer) do DS
   (`.br-menu`, extraído do `core.css`) que **estende o Dialog do shadcn (Radix
   Dialog)**: painel lateral deslizante (esquerda/direita) sobre scrim

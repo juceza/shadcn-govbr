@@ -154,10 +154,13 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       Tokens; teste + a11y. Sem FA (marca social vem por children).
     - Documentação: https://www.gov.br/ds/components/footer
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/footer?ref_type=heads
-- [ ] **Header** — ⏸️ **DEFERIDO → próximo (composite de página, desbloqueado:
-      Menu/Input/Avatar prontos).** O cabeçalho gov.br é o maior composite:
-      logo/assinatura, busca (Input), botões de funções, login e **menu**
-      (drawer/avatar). Construir sobre os primitivos agora disponíveis.
+- [x] **Header** — geração 1 (**desbloqueado**: Menu/Input/SignIn/Avatar prontos).
+      Shell estrutural `.br-header` (landmark banner, densidades small/medium/large,
+      `sticky`): `Header`/`HeaderTop`/`HeaderBottom`/`HeaderLogo`/`HeaderSign`/
+      `HeaderActions`/`HeaderMenu`/`HeaderInfo`/`HeaderTitle`/`HeaderSubtitle`/
+      `HeaderSearch` (role=search). Compõe os primitivos via registryDependencies
+      (menu/input/sign-in/avatar). Sem FA. Tokens; teste integra Header+Menu+Input
+      + a11y.
     - Documentação: https://www.gov.br/ds/components/header
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/header?ref_type=heads
 - [x] **Input** (`registry/new-york/ui/input.tsx`) — geração 1. Substituiu o
