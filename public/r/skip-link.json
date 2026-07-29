@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skip-link",
+  "title": "Skip Link gov.br",
+  "description": "Link de pular navegação do Design System gov.br (geração 1): fica fora da tela até receber foco e desliza para o topo, permitindo pular direto ao conteúdo principal (a11y de teclado). Cores em token; sem Font Awesome.",
+  "files": [
+    {
+      "path": "registry/new-york/ui/skip-link.tsx",
+      "content": "// Skip Link — shadcn-govbr · geração 1\n// Link de pular navegação do Design System gov.br (.br-skiplink). Extraído do\n// core.css; estilo lastreado em token. Fica fora da tela até receber foco, então\n// desliza para o topo — permite ao usuário de teclado/leitor de tela pular direto\n// para o conteúdo principal. Sem ícone → sem Font Awesome. Deve ser um dos\n// primeiros elementos focáveis da página. Ver CHANGELOG.md (item \"skip-link\").\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction SkipLink({ className, ...props }: React.ComponentProps<\"a\">) {\n  return (\n    <a\n      data-slot=\"skip-link\"\n      className={cn(\n        \"fixed left-[var(--spacing-scale-2x)] top-0 z-[9999]\",\n        \"inline-flex items-center whitespace-nowrap min-w-[300px]\",\n        \"bg-[var(--background)] text-[var(--interactive)] no-underline\",\n        \"[box-shadow:var(--surface-shadow-lg)]\",\n        \"px-[var(--spacing-scale-2x)] py-[var(--spacing-scale-base)]\",\n        // Escondido acima da viewport; desliza para dentro ao receber foco.\n        \"-translate-y-[150%] transition-transform [transition-duration:var(--duration-fast)] [transition-timing-function:ease-out]\",\n        \"focus-visible:translate-y-0 focus:translate-y-0\",\n        // Foco visível: outline tracejado dourado\n        \"outline-none\",\n        \"focus-visible:outline focus-visible:[outline-style:var(--focus-style)]\",\n        \"focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]\",\n        \"focus-visible:[outline-color:var(--focus-color)]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { SkipLink }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

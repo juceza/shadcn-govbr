@@ -232,7 +232,8 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       teste + a11y.
     - Documentação: https://www.gov.br/ds/components/sign-in
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/sign-in?ref_type=heads
-- [ ] **Skip-Link**
+- [x] **Skip-Link** — geração 1. `.br-skiplink` (oculto até o foco, desliza para o
+      topo, pula ao conteúdo; permanece na árvore de a11y); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/skip-link
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/skip-link?ref_type=heads
 - [ ] **Step**

@@ -343,6 +343,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "skip-link",
+      "type": "registry:ui",
+      "title": "Skip Link gov.br",
+      "description": "Link de pular navegação do Design System gov.br (geração 1): fica fora da tela até receber foco e desliza para o topo, permitindo pular direto ao conteúdo principal (a11y de teclado). Cores em token; sem Font Awesome.",
+      "files": [
+        {
+          "path": "registry/new-york/ui/skip-link.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

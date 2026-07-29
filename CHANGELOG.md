@@ -10,6 +10,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`skip-link` — Skip Link gov.br (geração 1).** Link de pular navegação
+  (`.br-skiplink`, extraído do `core.css`): fica fora da tela (transform) até
+  receber foco e desliza para o topo, permitindo ao usuário de teclado/leitor de
+  tela pular direto ao conteúdo principal.
+  - Fundo `--background`, cor `--interactive`, sombra `--surface-shadow-lg`, foco
+    tracejado dourado. Permanece na árvore de acessibilidade (não usa
+    `display:none`). Sem ícone → **não** declara Font Awesome. Testes de
+    comportamento/foco + axe em `registry/new-york/ui/skip-link.test.tsx`.
+
 - **`sign-in` — Sign In gov.br (geração 1).** Botão de login (`.br-sign-in` /
   `.br-button.sign-in`, extraído do `core.css`): botão especializado transparente
   com cor `--interactive`, raio pill e `--font-weight-semi-bold` para a ação
