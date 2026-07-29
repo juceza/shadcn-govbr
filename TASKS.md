@@ -179,8 +179,8 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Documentação: https://www.gov.br/ds/components/list
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/list?ref_type=heads
 - [x] **Menu** — geração 1 (**desbloqueado**: Dialog/Scrim/Item prontos). Drawer de
-      navegação `.br-menu` que estende o Dialog do shadcn (Radix): painel lateral
-      deslizante com scrim, foco preso e Escape; `Menu`/`MenuTrigger`/`MenuContent`/
+      navegação `.br-menu` que estende o Dialog do shadcn (Radix): painel de tela
+      cheia (fiel ao DS) com scrim, foco preso e Escape; `Menu`/`MenuTrigger`/`MenuContent`/
       `MenuHeader`/`MenuBody`/`MenuItem` (asChild)/`MenuFolder` (colapsável via
       `<details>`)/`MenuFooter`. Embute ícones → FA. Tokens; teste + a11y.
       Desbloqueia o Header.
@@ -196,8 +196,6 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       children); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/magic-button
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/magic-button?ref_type=heads
-- [x] **Menu** — geração 1 (entrada canônica acima; drawer estendendo o Dialog do
-      shadcn). Este bloco duplicado foi consolidado.
 - [x] **Message** — geração 1. `.br-message` (role=alert, ícone de status FA,
       título/corpo, fechar opcional, variantes success/danger/warning/info com
       fundo tingido + faixa colorida); tokens; teste + a11y.

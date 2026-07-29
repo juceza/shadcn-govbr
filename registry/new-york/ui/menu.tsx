@@ -1,7 +1,8 @@
 // Menu — shadcn-govbr · geração 1
-// Menu de navegação (drawer) do Design System gov.br (.br-menu). Estende o Dialog
-// do shadcn/ui (Radix Dialog): scrim + painel lateral deslizante de altura total,
-// com foco preso e Escape. Extraído do core.css; estilo lastreado em token.
+// Menu de navegação do Design System gov.br (.br-menu). Estende o Dialog do
+// shadcn/ui (Radix Dialog): scrim + painel de tela cheia (fiel ao DS, cujo
+// menu-container é inset:0 e o menu-panel ocupa toda a viewport), com foco preso
+// e Escape. Extraído do core.css; estilo lastreado em token.
 // Estrutura: Menu (Root), MenuTrigger, MenuContent (scrim + painel), MenuHeader/
 // MenuTitle, MenuBody (nav/ul), MenuItem (asChild), MenuFolder (submenu colapsável
 // via <details> nativo) e MenuFooter. Embute ícones (chevron/fechar) → declara o
@@ -31,8 +32,6 @@ function MenuClose(props: React.ComponentProps<typeof DialogPrimitive.Close>) {
 }
 
 type MenuContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & {
-  // Lado de onde o painel desliza (o DS abre à esquerda por padrão).
-  side?: "left" | "right"
   title?: React.ReactNode
   showClose?: boolean
   closeLabel?: string
@@ -41,7 +40,6 @@ type MenuContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & {
 function MenuContent({
   className,
   children,
-  side = "left",
   title = "Menu",
   showClose = true,
   closeLabel = "Fechar menu",
@@ -60,16 +58,17 @@ function MenuContent({
       />
       <DialogPrimitive.Content
         data-slot="menu-content"
-        // .menu-panel: coluna flex, altura total, fundo do DS. Fixado ao lado
-        // como drawer (chrome de página).
+        // .menu-panel: overlay de tela cheia do DS. No core.css o `.menu-container`
+        // é `position:fixed; inset:0` e o `.menu-panel` é `flex:1; height:100vh`
+        // (sem largura própria → ocupa a viewport toda); o scrim fica atrás
+        // (`position:absolute`). Coluna flex, rolável, fundo do DS. Foco preso e
+        // Escape vêm do Radix Dialog. (As variantes com largura própria — `push`/
+        // `contextual` — não fazem parte desta geração.)
         className={cn(
-          "fixed top-0 z-[calc(var(--z-index-layer-3)+1)] flex h-screen w-[85vw] max-w-[400px] flex-col",
-          "bg-[var(--background)] [box-shadow:var(--surface-shadow-md)]",
-          side === "left" ? "left-0" : "right-0",
+          "fixed inset-0 z-[calc(var(--z-index-layer-3)+1)] flex h-screen w-full flex-col",
+          "bg-[var(--background)]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out",
-          side === "left"
-            ? "data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left"
-            : "data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
+          "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
           className
         )}
         {...props}

@@ -100,7 +100,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `list` | `registry:ui`  | Lista gov.br: container semântico (`<ul>`) com cabeçalho opcional e orientação horizontal. Compõe `item` e `divider`. |
 | `loading` | `registry:ui` | Indicador de carregamento gov.br: spinner indeterminado (`sm`/`md`) e progresso circular determinado (0–100%). `role=status`/`progressbar`. |
 | `magic-button` | `registry:ui` | Botão de ação flutuante (FAB) gov.br: anel de suporte + botão circular com ícone; tamanhos `small`/`medium`/`large`. |
-| `menu` | `registry:ui`  | Menu de navegação (drawer) gov.br: painel lateral deslizante com scrim, foco preso e Escape; itens (`asChild`) e pastas colapsáveis (`<details>`). Estende o Dialog do shadcn (Radix). Embute ícones (Font Awesome). |
+| `menu` | `registry:ui`  | Menu de navegação gov.br: painel de tela cheia (fiel ao DS) com scrim, foco preso e Escape; itens (`asChild`) e pastas colapsáveis (`<details>`). Estende o Dialog do shadcn (Radix). Embute ícones (Font Awesome). |
 | `message` | `registry:ui` | Mensagem de feedback gov.br: `role=alert` com ícone de status, título, corpo e fechar; variantes `success`/`danger`/`warning`/`info`. |
 | `modal` | `registry:ui`  | Modal/diálogo gov.br: overlay (scrim), foco preso, Escape; tamanhos `xsmall`–`large`/`auto`; cabeçalho/corpo/rodapé. Estende o Dialog do shadcn (Radix). |
 | `notification` | `registry:ui` | Painel de notificações gov.br: superfície (`role=region`) com cabeçalho e corpo roláveis, para ancorar a um gatilho. Compõe `tab`/`item`. |

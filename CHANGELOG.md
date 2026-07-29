@@ -41,10 +41,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     Awesome**. Teste integra Header+Menu+Input (abre o drawer pelo cabeçalho) +
     axe em `registry/new-york/ui/header.test.tsx`.
 
-- **`menu` — Menu gov.br (geração 1).** Menu de navegação (drawer) do DS
-  (`.br-menu`, extraído do `core.css`) que **estende o Dialog do shadcn (Radix
-  Dialog)**: painel lateral deslizante (esquerda/direita) sobre scrim
-  (`--surface-overlay-scrim`), com **foco preso** e **Escape**.
+- **`menu` — Menu gov.br (geração 1).** Menu de navegação do DS (`.br-menu`,
+  extraído do `core.css`) que **estende o Dialog do shadcn (Radix Dialog)**:
+  **painel de tela cheia** — fiel ao DS, cujo `menu-container` é `inset:0` e o
+  `menu-panel` ocupa toda a viewport (`flex:1; height:100vh`, sem largura própria)
+  — sobre scrim (`--surface-overlay-scrim`), com **foco preso** e **Escape**. As
+  variantes com largura própria (`push`/`contextual`) não fazem parte desta geração.
   - **Estrutura:** `Menu` (Root), `MenuTrigger`, `MenuContent` (scrim + painel +
     título/fechar), `MenuHeader`, `MenuBody` (`<nav><ul>`), `MenuItem`
     (composável por `asChild`, com slots `icon`/`support`), `MenuFolder`
