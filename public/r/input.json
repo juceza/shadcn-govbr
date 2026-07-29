@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input gov.br",
+  "description": "Campo de entrada do Design System gov.br (geração 1): tamanhos small/medium/large/highlight, borda e tipografia em token, foco com anel dourado (box-shadow) e estado inválido via aria-invalid. Estende o Input do shadcn (mesma API). Componha o rótulo com o item `label`.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/input.tsx",
+      "content": "// Input — shadcn-govbr · geração 1\n// Estende o Input do shadcn/ui (input estilizado; mesma API) com a anatomia do\n// Design System gov.br (.br-input). Extraído do core.css; estilo lastreado em\n// token. Campo \"bare\" (o rótulo é composto com o item `label` e ícones/botões\n// são compostos à parte, como no shadcn). Sem ícone embutido → sem Font Awesome.\n// Ver CHANGELOG.md (item \"input\").\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst inputVariants = cva(\n  [\n    \"block w-full min-w-0\",\n    \"bg-[var(--background-light)] text-[var(--color-light)]\",\n    \"[font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-medium)]\",\n    \"rounded-[var(--surface-rounder-sm)]\",\n    \"[border-style:var(--border-style)] [border-width:var(--border-width)] [border-color:var(--border-color-alternative)]\",\n    \"px-[var(--spacing-scale-2x)]\",\n    \"placeholder:text-[var(--gray-60)]\",\n    \"transition-[border-color,box-shadow] [transition-duration:var(--duration-fast)]\",\n    // Foco: borda dourada + anel por box-shadow (padrão gov.br, não tracejado)\n    \"outline-none\",\n    \"focus-visible:[border-color:var(--focus-color)]\",\n    \"focus-visible:[box-shadow:0_0_0_var(--surface-width-md)_var(--focus-color)]\",\n    // Inválido: borda de perigo mais grossa\n    \"aria-invalid:[border-color:var(--danger)] aria-invalid:[border-width:var(--surface-width-md)]\",\n    // Desabilitado\n    \"disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]\",\n    // file input\n    \"file:border-0 file:bg-transparent file:[font-weight:var(--font-weight-semi-bold)] file:text-[var(--interactive)]\",\n  ].join(\" \"),\n  {\n    variants: {\n      inputSize: {\n        small: \"h-[var(--spacing-scale-4x)]\",\n        medium: \"h-[var(--spacing-scale-5x)]\",\n        large: \"h-[var(--spacing-scale-6x)]\",\n        highlight: \"h-[var(--spacing-scale-7x)]\",\n      },\n    },\n    defaultVariants: {\n      inputSize: \"medium\",\n    },\n  }\n)\n\nfunction Input({\n  className,\n  type,\n  inputSize,\n  ...props\n}: React.ComponentProps<\"input\"> & VariantProps<typeof inputVariants>) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(inputVariants({ inputSize, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Input, inputVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

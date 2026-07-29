@@ -10,6 +10,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`input` — Input gov.br (geração 1).** Substitui o input-template padrão do
+  shadcn pela versão do `.br-input` (extraída do `core.css`), preservando a API.
+  - **Tamanhos:** `small` (32px), `medium` (40px, padrão), `large` (48px) e
+    `highlight` (56px) via `--spacing-scale-4x/5x/6x/7x`.
+  - **Anatomia gov.br:** fundo `--background-light`, borda
+    `--border-color-alternative` com raio `--surface-rounder-sm`, tipografia em
+    token; **foco** com borda `--focus-color` e anel por `box-shadow` (padrão do
+    DS, não tracejado); **inválido** com borda `--danger` mais grossa via
+    `aria-invalid`.
+  - Campo "bare" (rótulo composto com o item `label`); sem ícone → **não** declara
+    Font Awesome. Testes de comportamento (digitação, tamanhos, invalid, disabled,
+    associação com label) + axe em `registry/new-york/ui/input.test.tsx`.
+
 - **`divider` — Divider gov.br (geração 1).** Estende o Separator do shadcn/ui
   (Radix) com a anatomia do `.br-divider` (extraída do `core.css`).
   - **Orientação:** `horizontal` (padrão) e `vertical`.

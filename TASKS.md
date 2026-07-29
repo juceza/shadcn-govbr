@@ -147,14 +147,21 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       rótulo central); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/divider
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/divider?ref_type=heads
-- [ ] **Footer**
+- [ ] **Footer** — ⏸️ **DEFERIDO (composite de página).** Compõe `.br-list`/`.br-item`
+      (colunas de links colapsáveis no mobile → depende do primitivo **List/Item**),
+      redes sociais (ícones FA), Divider (pronto) e faixa de assinaturas. É "chrome
+      de página" grande; construir depois de List, reusando Accordion/List.
     - Documentação: https://www.gov.br/ds/components/footer
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/footer?ref_type=heads
-- [ ] **Header**
+- [ ] **Header** — ⏸️ **DEFERIDO (composite de página).** O cabeçalho gov.br é o
+      maior composite: logo/assinatura, busca (Input), botões de funções, login e
+      **menu** (dropdown/avatar). Depende dos primitivos **Menu, Input, Avatar
+      (pronto)** e de dropdown. Construir por último, sobre os primitivos.
     - Documentação: https://www.gov.br/ds/components/header
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/header?ref_type=heads
-- [ ] **Input** (`registry/new-york/ui/input.tsx`) — extrair `.br-input` do
-      `core.min.css`; rótulo associado, estados, densidades; teste + a11y.
+- [x] **Input** (`registry/new-york/ui/input.tsx`) — geração 1. Substituiu o
+      input-template; `.br-input` (tamanhos small/medium/large/highlight, foco com
+      anel dourado, inválido via aria-invalid); tokens; teste + a11y.
       - Documentação: https://www.gov.br/ds/components/input
       - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/input
 - [ ] **Item**

@@ -144,6 +144,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input gov.br",
+      "description": "Campo de entrada do Design System gov.br (geração 1): tamanhos small/medium/large/highlight, borda e tipografia em token, foco com anel dourado (box-shadow) e estado inválido via aria-invalid. Estende o Input do shadcn (mesma API). Componha o rótulo com o item `label`.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
