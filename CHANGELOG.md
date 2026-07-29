@@ -10,6 +10,21 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`carousel` — Carousel gov.br (geração 1).** Estende o Carousel do shadcn/ui
+  (embla-carousel-react + contexto) com a anatomia do `.br-carousel`.
+  - **Estrutura:** `Carousel`, `CarouselContent`, `CarouselItem`,
+    `CarouselPrevious`, `CarouselNext`, `CarouselDots` (+ tipo `CarouselApi`).
+  - **Anatomia gov.br:** slideshow com **transição de fade** (plugin oficial
+    `embla-carousel-fade`, como no DS — ligável/desligável pela prop `fade`);
+    `min-height` 400px; setas laterais circulares (Font Awesome `faAngleLeft`/
+    `faAngleRight`) com hover por sobreposição e foco tracejado; **indicadores de
+    passo** (dots) que navegam até o slide e marcam o ativo com `aria-current`.
+  - **Acessibilidade:** `region[aria-roledescription="carousel"]`, slides como
+    `group[aria-roledescription="slide"]`, setas com nome acessível e ícones
+    decorativos, navegação por seta do teclado. Testes de estrutura + axe em
+    `registry/new-york/ui/carousel.test.tsx`.
+  - **Font Awesome:** embute ícone (setas) → traz o FA (SVG) como dependência.
+
 - **`card` — Card gov.br (geração 1).** Estende o Card do shadcn/ui (divs +
   `data-slot`, mesma API) com a anatomia do `.br-card` (extraída do `core.css`).
   - **Estrutura:** `Card`, `CardHeader`, `CardTitle`, `CardDescription`,

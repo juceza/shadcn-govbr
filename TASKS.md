@@ -116,7 +116,10 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y. Substituiu o card-template padrão.
     - Documentação: https://www.gov.br/ds/components/card
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/card?ref_type=heads
-- [ ] **Carousel**
+- [x] **Carousel** — geração 1. Estende o Carousel do shadcn (embla); `.br-carousel`
+      (fade via embla-carousel-fade, setas FA, dots de passo, teclado); tokens;
+      teste + a11y. Adicionou polyfills de matchMedia/ResizeObserver/
+      IntersectionObserver ao setup de teste (jsdom).
     - Documentação: https://www.gov.br/ds/components/carousel
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/carousel?ref_type=heads
 - [ ] **Checkbox** — extrair `.br-checkbox`; nome acessível, estado indeterminado;

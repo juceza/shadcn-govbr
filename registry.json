@@ -94,6 +94,25 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel gov.br",
+      "description": "Carrossel do Design System gov.br (geração 1): slideshow com transição de fade (embla-carousel-fade), setas laterais (Font Awesome), indicadores de passo (dots) e navegação por teclado. Estende o Carousel do shadcn (embla). Embute ícone — traz o Font Awesome.",
+      "dependencies": [
+        "embla-carousel-react",
+        "embla-carousel-fade",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

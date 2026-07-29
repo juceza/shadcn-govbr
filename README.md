@@ -90,6 +90,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `avatar` | `registry:ui`  | Avatar gov.br: imagem, iniciais ou ícone em círculo; tamanhos `small`/`medium`/`large`; cores e tipografia via token. Estende o Avatar do shadcn (Radix). |
 | `breadcrumb` | `registry:ui` | Trilha de navegação gov.br: `nav > ol` semântico, links truncados, página atual com `aria-current` e separadores em chevron (Font Awesome). Estende o Breadcrumb do shadcn. |
 | `card` | `registry:ui`  | Cartão gov.br: superfície com sombra, sem borda; `Header`/`Title`/`Description`/`Action`/`Content`/`Footer`. Estende o Card do shadcn. |
+| `carousel` | `registry:ui` | Carrossel gov.br: slideshow com fade, setas laterais (Font Awesome), dots de passo e navegação por teclado. Estende o Carousel do shadcn (embla). |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um
