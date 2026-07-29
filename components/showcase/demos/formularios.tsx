@@ -74,7 +74,10 @@ function InputDemo() {
           <Label htmlFor="in-large">Grande</Label>
           <Input id="in-large" inputSize="large" placeholder="Nome" />
         </div>
-        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+        {/* O destaque tem fundo --gray-2 e dispensa borda: como o painel da
+            vitrine é da mesma família de cinza, mostramos sobre branco, que é
+            onde o UIKIT o usa (a busca do cabeçalho). */}
+        <div className="flex flex-col gap-[var(--spacing-scale-half)] bg-[var(--background)] p-[var(--spacing-scale-base)]">
           <Label htmlFor="in-highlight">Destaque</Label>
           <Input id="in-highlight" inputSize="highlight" placeholder="Buscar" />
         </div>
@@ -98,6 +101,23 @@ function InputDemo() {
         <div className="flex flex-col gap-[var(--spacing-scale-half)]">
           <Label htmlFor="in-disabled">Desabilitado</Label>
           <Input id="in-disabled" disabled defaultValue="Somente leitura" />
+        </div>
+      </DemoRow>
+      <DemoRow
+        titulo="Feedback"
+        className="grid gap-[var(--spacing-scale-2x)] max-w-[420px]"
+      >
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-success">Correto</Label>
+          <Input id="in-success" status="success" defaultValue="000.000.000-00" />
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-warning">Atenção</Label>
+          <Input id="in-warning" status="warning" defaultValue="Revise o campo" />
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="in-info">Informativo</Label>
+          <Input id="in-info" status="info" placeholder="Placeholder" />
         </div>
       </DemoRow>
     </>

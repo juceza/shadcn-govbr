@@ -23,6 +23,28 @@ describe("Input (shadcn-govbr)", () => {
     expect(input).toHaveValue("certidão")
   })
 
+  it.each(
+    [
+      ["success", "var(--success)"],
+      ["danger", "var(--danger)"],
+      ["warning", "var(--warning)"],
+      ["info", "var(--info)"],
+    ] as const
+  )("aplica a borda de feedback %s", (status, cor) => {
+    render(<Input aria-label="Campo" status={status} />)
+    const input = screen.getByRole("textbox", { name: "Campo" })
+    expect(input).toHaveAttribute("data-status", status)
+    expect(input.className).toContain(`[border-color:${cor}]`)
+    expect(input.className).toContain("[border-width:var(--surface-width-md)]")
+  })
+
+  it("o campo de destaque usa o fundo cinza e dispensa a borda", () => {
+    render(<Input aria-label="Buscar" inputSize="highlight" />)
+    const cls = screen.getByRole("textbox", { name: "Buscar" }).className
+    expect(cls).toContain("bg-[var(--gray-2)]")
+    expect(cls).toContain("[border-color:transparent]")
+  })
+
   it("aplica o tamanho medium por padrão", () => {
     render(<Input aria-label="Campo" />)
     expect(screen.getByRole("textbox", { name: "Campo" }).className).toContain(

@@ -375,12 +375,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - **`input` — Input gov.br (geração 1).** Substitui o input-template padrão do
   shadcn pela versão do `.br-input` (extraída do `core.css`), preservando a API.
+  Geometria e estados conferidos contra o UIKIT no Figma (nó `20:1025`).
   - **Tamanhos:** `small` (32px), `medium` (40px, padrão), `large` (48px) e
-    `highlight` (56px) via `--spacing-scale-4x/5x/6x/7x`.
+    `highlight` (56px) via `--spacing-scale-4x/5x/6x/7x` — o `highlight` é o
+    campo de destaque do DS: fundo `--gray-2`, **sem borda** e com recuo de 24px
+    (é o da busca do cabeçalho).
   - **Anatomia gov.br:** fundo `--background-light`, borda
     `--border-color-alternative` com raio `--surface-rounder-sm`, tipografia em
-    token; **foco** com borda `--focus-color` e anel por `box-shadow` (padrão do
-    DS, não tracejado); **inválido** com borda `--danger` mais grossa via
+    token e **placeholder** itálico em `base`/regular, como o DS define
+    globalmente; **hover** por sobreposição (`--color-rgb` a 16%, o overlay que
+    o UIKIT desenha); **foco** com borda `--focus` e anel por `box-shadow`
+    (padrão do DS, não tracejado) — em `:focus`, e não `:focus-visible`, para o
+    campo destacar também quando o foco chega pelo clique; **feedback** pela
+    prop `status` (`success`/`danger`/`warning`/`info`), com borda de 2px na cor
+    correspondente; **inválido** com borda `--danger` mais grossa via
     `aria-invalid`.
   - Campo "bare" (rótulo composto com o item `label`); sem ícone → **não** declara
     Font Awesome. Testes de comportamento (digitação, tamanhos, invalid, disabled,
