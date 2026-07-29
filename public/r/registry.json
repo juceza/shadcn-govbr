@@ -309,6 +309,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select gov.br",
+      "description": "Campo de seleção do Design System gov.br (geração 1): gatilho com aparência de input + seta, painel com sombra e opções que marcam a selecionada com check. Estende o Select do shadcn (Radix). Embute ícone — traz o Font Awesome.",
+      "dependencies": [
+        "@radix-ui/react-select",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

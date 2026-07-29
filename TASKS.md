@@ -222,7 +222,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       compor o Menu.
     - Documentação: https://www.gov.br/ds/components/scrim
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/scrim?ref_type=heads
-- [ ] **Select**
+- [x] **Select** — geração 1. Estende o Select do shadcn (Radix); `.br-select`
+      (gatilho tipo input + seta FA, painel com sombra, opção selecionada com check
+      FA, teclado); tokens; teste + a11y. Setup ganhou stubs de pointer/scroll.
     - Documentação: https://www.gov.br/ds/components/select
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/select?ref_type=heads
 - [ ] **Sign-in**

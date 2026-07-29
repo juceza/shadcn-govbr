@@ -42,3 +42,15 @@ if (!globalThis.IntersectionObserver) {
     }
   } as unknown as typeof IntersectionObserver
 }
+
+// jsdom não implementa a API de Pointer Capture nem scrollIntoView, exigidas por
+// componentes Radix baseados em pointer (ex.: Select). Stubs para o ambiente de
+// teste — não afetam o código publicado.
+if (!Element.prototype.hasPointerCapture) {
+  Element.prototype.hasPointerCapture = () => false
+  Element.prototype.setPointerCapture = () => {}
+  Element.prototype.releasePointerCapture = () => {}
+}
+if (!Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {}
+}

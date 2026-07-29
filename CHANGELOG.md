@@ -10,6 +10,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`select` — Select gov.br (geração 1).** Estende o Select do shadcn/ui (Radix
+  Select) com a anatomia do `.br-select` (extraída do `core.css`).
+  - **Estrutura:** `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`,
+    `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator` e botões de
+    rolagem.
+  - **Anatomia gov.br:** gatilho com aparência de Input (borda, altura, foco com
+    anel dourado) e seta (Font Awesome) que gira ao abrir; painel com
+    `--surface-shadow-md`; opção selecionada em `--interactive`/semibold com check
+    (Font Awesome), destaque de teclado por sobreposição.
+  - **Acessibilidade herdada do Radix:** `role="combobox"`/`listbox`/`option`,
+    teclado completo. Embute ícone → traz o FA. Testes de abertura/seleção +
+    axe em `registry/new-york/ui/select.test.tsx`. (Setup: stubs de
+    `hasPointerCapture`/`scrollIntoView` no jsdom.)
+
 - **`scrim` — Scrim gov.br (geração 1).** Utilitário de sobreposição
   (`.br-scrim`, extraído do `core.css`) em três modos via prop `variant`:
   - **`foco`:** backdrop full-screen (fixed) controlado por `active`, escurece a
