@@ -204,6 +204,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "magic-button",
+      "type": "registry:ui",
+      "title": "Magic Button gov.br",
+      "description": "Botão de ação flutuante (FAB) do Design System gov.br (geração 1): anel de suporte com sombra envolvendo um botão circular com ícone; tamanhos small/medium/large. Icon-agnóstico (ícone via children) — sem Font Awesome. Exige aria-label (só-ícone).",
+      "files": [
+        {
+          "path": "registry/new-york/ui/magic-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

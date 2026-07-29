@@ -10,6 +10,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`magic-button` — Magic Button gov.br (geração 1).** Botão de ação flutuante
+  (FAB) do `.br-magic-button` (extraído do `core.css`): anel de suporte
+  (`--gray-5`, `--surface-shadow-md`, pill) envolvendo um botão circular
+  (`--interactive-alternative`/`--color-dark`) com ícone.
+  - **Tamanhos:** `small`/`medium`/`large` (anel e botão via spacing tokens).
+  - **Icon-agnóstico:** o ícone vem como `children` → **não** declara Font
+    Awesome. Como é só-ícone, exige `aria-label`. Hover por sobreposição e foco
+    tracejado dourado. Testes de comportamento + axe em
+    `registry/new-york/ui/magic-button.test.tsx`.
+
 - **`loading` — Loading gov.br (geração 1).** Indicador de carregamento
   (`.br-loading`, extraído do `core.css`).
   - **Indeterminado:** anel girando (tamanhos `sm` 24px / `md` 44px), mesma

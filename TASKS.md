@@ -179,7 +179,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       role=progressbar); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/loading
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/loading?ref_type=heads
-- [ ] **Magic Button**
+- [x] **Magic Button** — geração 1. FAB `.br-magic-button` (anel de suporte +
+      botão circular com ícone; tamanhos small/medium/large; icon-agnóstico via
+      children); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/magic-button
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/magic-button?ref_type=heads
 - [ ] **Menu**
