@@ -234,6 +234,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal gov.br",
+      "description": "Modal/diálogo do Design System gov.br (geração 1): overlay (scrim tokenizado), foco preso e Escape, tamanhos xsmall/small/medium/large/auto, cabeçalho com fechar, corpo rolável e rodapé. Estende o Dialog do shadcn (Radix). Embute ícone (fechar) — traz o Font Awesome.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

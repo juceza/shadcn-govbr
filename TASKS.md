@@ -196,7 +196,10 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       fundo tingido + faixa colorida); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/message
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/message?ref_type=heads
-- [ ] **Modal**
+- [x] **Modal** — geração 1. Estende o Dialog do shadcn (Radix); `.br-modal` +
+      scrim (overlay tokenizado, tamanhos xsmall–large/auto, header/body/footer,
+      fechar FA, foco preso, Escape); tokens; teste + a11y. **Desbloqueia o
+      Cookiebar.**
     - Documentação: https://www.gov.br/ds/components/modal
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/modal?ref_type=heads
 - [ ] **Notification**

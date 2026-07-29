@@ -10,6 +10,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`modal` — Modal gov.br (geração 1).** Estende o Dialog do shadcn/ui (Radix
+  Dialog) com a anatomia do `.br-modal` + scrim (extraída do `core.css`).
+  - **Estrutura:** `Modal`, `ModalTrigger`, `ModalClose`, `ModalOverlay`,
+    `ModalContent`, `ModalHeader`, `ModalTitle`, `ModalDescription`, `ModalBody`,
+    `ModalFooter`.
+  - **Anatomia gov.br:** overlay com o token `--surface-overlay-scrim`; conteúdo
+    `--background`/`--surface-shadow-sm`; tamanhos `xsmall`/`small`/`medium`/
+    `large`/`auto`; cabeçalho com botão de fechar (Font Awesome `faXmark`), corpo
+    rolável e rodapé.
+  - **Acessibilidade herdada do Radix:** `role="dialog"` rotulado pelo título,
+    foco preso, Escape e clique no overlay fecham. Desbloqueia o `cookiebar`.
+    Testes de abertura/fechamento (Escape, close, overlay) + axe em
+    `registry/new-york/ui/modal.test.tsx`.
+
 - **`message` — Message gov.br (geração 1).** Mensagem de feedback (alerta) do
   `.br-message` (extraída do `core.css`); estende a ideia do Alert do shadcn.
   - **Estrutura:** `Message` (`role="alert"`), `MessageTitle`, `MessageBody`,
