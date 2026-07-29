@@ -64,6 +64,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb gov.br",
+      "description": "Trilha de navegação do Design System gov.br (geração 1): nav > ol semântico, links com truncamento, página atual com aria-current e separadores em chevron (Font Awesome). Estende o Breadcrumb do shadcn. Embute ícone — traz o Font Awesome como dependência.",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -10,6 +10,23 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`breadcrumb` — Breadcrumb gov.br (geração 1).** Estende o Breadcrumb do
+  shadcn/ui (componentes semânticos `nav`/`ol`/`li` + `Slot`) com a anatomia do
+  `.br-breadcrumb` (extraída do `core.css`).
+  - **Estrutura:** `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`,
+    `BreadcrumbLink` (com `asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`,
+    `BreadcrumbEllipsis`.
+  - **Anatomia gov.br:** `font-size-scale-down-01`, peso medium; links com
+    truncamento (`max-w-[180px]`) e cor `--interactive`; página atual em
+    `--color` com `aria-current="page"`; separadores em **chevron (Font Awesome
+    `faChevronRight`)** na cor `--border-color`, tamanho `--icon-size-sm`.
+  - **Acessibilidade:** `nav[aria-label="breadcrumb"]`; separadores e ellipsis
+    decorativos (`aria-hidden`, `role="presentation"`); foco tracejado dourado
+    nos links. Testes de comportamento + axe em
+    `registry/new-york/ui/breadcrumb.test.tsx`.
+  - **Font Awesome:** embute ícone (separador/ellipsis) → traz o FA (SVG) como
+    dependência do item.
+
 - **`avatar` — Avatar gov.br (geração 1).** Estende o Avatar do shadcn/ui
   (Radix + `data-slot`) com a anatomia do `.br-avatar` (extraída do `core.css`).
   - **Estrutura:** `Avatar` (Root), `AvatarImage`, `AvatarFallback`. Fallback

@@ -106,7 +106,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       teste + a11y. Icon-agnóstico (não força FA).
     - Documentação: https://www.gov.br/ds/components/avatar
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/avatar?ref_type=heads
-- [ ] **Breadcrumb**
+- [x] **Breadcrumb** — geração 1. Estende o Breadcrumb do shadcn (nav/ol/li +
+      Slot); `.br-breadcrumb` (links truncados, página atual com aria-current,
+      separadores chevron FA); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/breadcrumb
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/breadcrumb?ref_type=heads
 - [ ] **Card**
