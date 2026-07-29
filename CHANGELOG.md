@@ -10,6 +10,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`footer` — Footer gov.br (geração 1).** Rodapé de página (`.br-footer`,
+  extraído do `core.css`) como shell de composição: `Footer`
+  (`<footer role="contentinfo">`, paleta *dark* padrão ou `inverted` clara,
+  divisor superior embutido — desligável por `noDivider`), `FooterLogo`,
+  `FooterColumns`/`FooterColumn` (colunas de links **colapsáveis no mobile** via
+  `<details>`/`<summary>` nativos — acessíveis por teclado, sem JS), `FooterLink`,
+  `FooterSocial` (**icon-agnóstico**: as marcas sociais vêm por children),
+  `FooterAssigns` (faixa de assinaturas) e `FooterInfo` (info central).
+  - Estilo 100% lastreado em token (paletas *dark*/*light*, espaçamentos, foco
+    tracejado). Sem ícone próprio → **não** declara Font Awesome. Testes de
+    contentinfo/navegação/colapso/inversão + axe em
+    `registry/new-york/ui/footer.test.tsx`.
+
 - **`cookiebar` — Cookiebar gov.br (geração 1).** Aviso de cookies (`.br-cookiebar`,
   extraído do `core.css`) na forma de **barra fixa** (`.default`): banner ancorado
   no rodapé (`role="region"`) com `CookiebarTitle`, `CookiebarBody` (links em

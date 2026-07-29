@@ -146,6 +146,18 @@
       ]
     },
     {
+      "name": "footer",
+      "type": "registry:ui",
+      "title": "Footer gov.br",
+      "description": "Rodapé de página do Design System gov.br (geração 1): logo, colunas de links colapsáveis no mobile (<details> nativo, acessível), redes sociais (icon-agnóstico via children), faixa de assinaturas e info central; divisor superior embutido e paleta invertida opcional. Sem Font Awesome.",
+      "files": [
+        {
+          "path": "registry/new-york/ui/footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input gov.br",

@@ -117,6 +117,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `upload` | `registry:ui` | Envio de arquivos gov.br: área tracejada com clique e arrastar-e-soltar + lista com remover; `multiple`/`disabled`. Embute ícones (Font Awesome). |
 | `wizard` | `registry:ui` | Fluxo multi-etapas gov.br: progresso navegável, painéis (só o ativo visível) e navegação Voltar/Avançar/Concluir. |
 | `cookiebar` | `registry:ui` | Aviso de cookies gov.br: barra fixa no rodapé com título, corpo e ações. Gerenciador de grupos composto com `modal`/`switch`/`list`. |
+| `footer` | `registry:ui` | Rodapé de página gov.br: logo, colunas de links colapsáveis no mobile (`<details>`), redes sociais (icon-agnóstico), assinaturas e info central; paleta invertida opcional. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

@@ -146,10 +146,12 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       rótulo central); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/divider
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/divider?ref_type=heads
-- [ ] **Footer** — ⏸️ **DEFERIDO (composite de página).** Compõe `.br-list`/`.br-item`
-      (colunas de links colapsáveis no mobile → depende do primitivo **List/Item**),
-      redes sociais (ícones FA), Divider (pronto) e faixa de assinaturas. É "chrome
-      de página" grande; construir depois de List, reusando Accordion/List.
+- [x] **Footer** — geração 1 (**desbloqueado**: List/Item/Divider prontos). Shell de
+      composição `.br-footer`: `Footer` (`<footer role="contentinfo">`, paleta dark/
+      `inverted`, divisor superior via `noDivider`), `FooterLogo`, `FooterColumns`/
+      `FooterColumn` (colunas colapsáveis no mobile via `<details>` nativo),
+      `FooterLink`, `FooterSocial` (icon-agnóstico), `FooterAssigns`, `FooterInfo`.
+      Tokens; teste + a11y. Sem FA (marca social vem por children).
     - Documentação: https://www.gov.br/ds/components/footer
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/footer?ref_type=heads
 - [ ] **Header** — ⏸️ **DEFERIDO (composite de página).** O cabeçalho gov.br é o
