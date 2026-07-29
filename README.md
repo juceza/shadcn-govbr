@@ -100,6 +100,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `magic-button` | `registry:ui` | Botão de ação flutuante (FAB) gov.br: anel de suporte + botão circular com ícone; tamanhos `small`/`medium`/`large`. |
 | `message` | `registry:ui` | Mensagem de feedback gov.br: `role=alert` com ícone de status, título, corpo e fechar; variantes `success`/`danger`/`warning`/`info`. |
 | `modal` | `registry:ui`  | Modal/diálogo gov.br: overlay (scrim), foco preso, Escape; tamanhos `xsmall`–`large`/`auto`; cabeçalho/corpo/rodapé. Estende o Dialog do shadcn (Radix). |
+| `notification` | `registry:ui` | Painel de notificações gov.br: superfície (`role=region`) com cabeçalho e corpo roláveis, para ancorar a um gatilho. Compõe `tab`/`item`. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

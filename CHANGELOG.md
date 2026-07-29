@@ -10,6 +10,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`notification` — Notification gov.br (geração 1).** Painel de notificações
+  (`.br-notification`, extraído do `core.css`): a superfície ancorável a um
+  gatilho (sino).
+  - **Estrutura:** `Notification` (`role="region"` rotulado), `NotificationHeader`
+    (com borda inferior) e `NotificationBody` (rolável).
+  - Fundo `--background`, sombra `--surface-shadow-md`, largura/altura do DS
+    (50vw / viewport menos o header). Compõe com `tab` e `item`. Sem ícone →
+    **não** declara Font Awesome. Testes de composição + axe em
+    `registry/new-york/ui/notification.test.tsx`.
+
 - **`modal` — Modal gov.br (geração 1).** Estende o Dialog do shadcn/ui (Radix
   Dialog) com a anatomia do `.br-modal` + scrim (extraída do `core.css`).
   - **Estrutura:** `Modal`, `ModalTrigger`, `ModalClose`, `ModalOverlay`,

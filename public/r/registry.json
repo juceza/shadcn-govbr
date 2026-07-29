@@ -252,6 +252,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "notification",
+      "type": "registry:ui",
+      "title": "Notification gov.br",
+      "description": "Painel de notificações do Design System gov.br (geração 1): superfície (role=region) com sombra, cabeçalho e corpo roláveis para ancorar a um gatilho (sino). Compõe com `tab` e `item`. Cores em token; sem Font Awesome.",
+      "files": [
+        {
+          "path": "registry/new-york/ui/notification.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

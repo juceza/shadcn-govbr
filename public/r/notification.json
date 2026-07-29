@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification",
+  "title": "Notification gov.br",
+  "description": "Painel de notificações do Design System gov.br (geração 1): superfície (role=region) com sombra, cabeçalho e corpo roláveis para ancorar a um gatilho (sino). Compõe com `tab` e `item`. Cores em token; sem Font Awesome.",
+  "files": [
+    {
+      "path": "registry/new-york/ui/notification.tsx",
+      "content": "// Notification — shadcn-govbr · geração 1\n// Painel de notificações do Design System gov.br (.br-notification). Extraído do\n// core.css; estilo lastreado em token. É a superfície (surface) do painel —\n// tipicamente ancorada a um gatilho (sino) e contendo abas (item `tab`, quando\n// disponível) e itens (item `item`). Aqui entregamos o container + cabeçalho +\n// corpo; o conteúdo é composto pelo consumidor. Sem ícone → sem Font Awesome.\n// Ver CHANGELOG.md (item \"notification\").\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype NotificationProps = React.ComponentProps<\"div\"> & {\n  /** Rótulo acessível do painel. */\n  label?: string\n}\n\nfunction Notification({\n  className,\n  label = \"Notificações\",\n  ...props\n}: NotificationProps) {\n  return (\n    <div\n      role=\"region\"\n      aria-label={label}\n      data-slot=\"notification\"\n      // Largura/altura do DS (component-local): 50vw e viewport menos o header.\n      className={cn(\n        \"overflow-auto bg-[var(--background)] [box-shadow:var(--surface-shadow-md)]\",\n        \"max-w-[50vw] max-h-[calc(100vh-86px)]\",\n        \"max-[576px]:max-w-[100vw]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction NotificationHeader({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"notification-header\"\n      className={cn(\n        \"[border-bottom:var(--surface-width-sm)_solid_var(--border-color)]\",\n        \"px-[var(--spacing-scale-4x)] py-[var(--spacing-scale-2x)]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction NotificationBody({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"notification-body\"\n      className={cn(\"px-[var(--spacing-scale-4x)] py-[var(--spacing-scale-2x)]\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Notification, NotificationHeader, NotificationBody }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

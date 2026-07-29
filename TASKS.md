@@ -202,7 +202,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       Cookiebar.**
     - Documentação: https://www.gov.br/ds/components/modal
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/modal?ref_type=heads
-- [ ] **Notification**
+- [x] **Notification** — geração 1. Painel `.br-notification` (surface role=region
+      com header/body roláveis, para ancorar a um gatilho; compõe tab/item);
+      tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/notification
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/notification?ref_type=heads
 - [ ] **Pagination**
