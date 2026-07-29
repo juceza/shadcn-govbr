@@ -411,6 +411,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag gov.br",
+      "description": "Etiqueta/chip do Design System gov.br (geração 1): variantes default (cinza), interactive (azul, removível) e count (badge numérico); tamanhos small/medium/large. Botão de remover em SVG; sem Font Awesome.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/tag.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

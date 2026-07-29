@@ -257,7 +257,8 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       busca/top-bar ficam como composição.
     - Documentação: https://www.gov.br/ds/components/table
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/table?ref_type=heads
-- [ ] **Tag**
+- [x] **Tag** — geração 1. `.br-tag` (variantes default/interactive/count,
+      tamanhos small/medium/large, removível com × em SVG); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/tag
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tag?ref_type=heads
 - [ ] **Textarea**

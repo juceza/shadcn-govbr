@@ -10,6 +10,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`tag` — Tag gov.br (geração 1).** Etiqueta/chip (`.br-tag`, extraída do
+  `core.css`).
+  - **Variantes:** `default` (cinza `--background-dark`), `interactive` (azul
+    `--interactive`, dispensável) e `count` (badge numérico arredondado com borda);
+    tamanhos `small`/`medium`/`large`.
+  - **Removível:** com `onRemove`, exibe um botão de remover (× em SVG inline, com
+    nome acessível) — **sem** Font Awesome; ícones de conteúdo vêm por `children`.
+    Testes de variantes/remoção + axe em `registry/new-york/ui/tag.test.tsx`.
+
 - **`table` — Table gov.br (geração 1).** Estende o Table do shadcn/ui (elementos
   semânticos de tabela) com a anatomia do `.br-table` (extraída do `core.css`).
   - **Estrutura:** `Table` (com container de rolagem), `TableHeader`, `TableBody`,
