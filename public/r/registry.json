@@ -189,7 +189,7 @@
       "name": "header",
       "type": "registry:ui",
       "title": "Header gov.br",
-      "description": "Cabeçalho de página do Design System gov.br (geração 1): shell estrutural com header-top (ações) e header-bottom (logo/assinatura + gatilho de menu + título/subtítulo) e busca opcional. Compõe os primitivos menu, input, sign-in e avatar. Sem Font Awesome próprio.",
+      "description": "Cabeçalho de página do Design System gov.br (geração 1): shell estrutural com header-top (logo/assinatura com divisor + hiperlinks, funcionalidades em botão circular e login) e header-bottom (gatilho de menu + título/subtítulo + busca), nos breakpoints do DS (576px/1280px); variante compact e busca em camada sobre o cabeçalho no mobile. Compõe os primitivos menu, input, sign-in e avatar. Sem Font Awesome próprio.",
       "registryDependencies": [
         "https://juceza.github.io/shadcn-govbr/r/menu.json",
         "https://juceza.github.io/shadcn-govbr/r/input.json",

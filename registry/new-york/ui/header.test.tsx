@@ -10,6 +10,8 @@ import {
   HeaderLogo,
   HeaderSign,
   HeaderActions,
+  HeaderLinks,
+  HeaderFunctions,
   HeaderMenu,
   HeaderInfo,
   HeaderTitle,
@@ -23,33 +25,40 @@ function Sample() {
   return (
     <Header>
       <HeaderTop>
-        <HeaderActions>
-          <a href="/acesso">Acessibilidade</a>
-        </HeaderActions>
-      </HeaderTop>
-      <HeaderBottom>
         <HeaderLogo>
           <img src="/gov.svg" alt="Governo Federal" />
           <HeaderSign>Ministério de Exemplo</HeaderSign>
         </HeaderLogo>
+        <HeaderActions>
+          <HeaderLinks aria-label="Acesso rápido">
+            <a href="/acesso">Acessibilidade</a>
+          </HeaderLinks>
+          <HeaderFunctions>
+            <button type="button" aria-label="Órgãos do governo">
+              ⠿
+            </button>
+          </HeaderFunctions>
+        </HeaderActions>
+      </HeaderTop>
+      <HeaderBottom>
+        <HeaderMenu>
+          <Menu>
+            <MenuTrigger aria-label="Abrir menu">≡</MenuTrigger>
+            <MenuContent title="Navegação">
+              <MenuBody>
+                <MenuItem href="/inicio">Início</MenuItem>
+              </MenuBody>
+            </MenuContent>
+          </Menu>
+          <HeaderInfo>
+            <HeaderTitle>Portal de Exemplo</HeaderTitle>
+            <HeaderSubtitle>Serviços digitais</HeaderSubtitle>
+          </HeaderInfo>
+        </HeaderMenu>
         <HeaderSearch aria-label="Buscar no portal">
           <Input placeholder="O que você procura?" aria-label="Buscar" />
         </HeaderSearch>
       </HeaderBottom>
-      <HeaderMenu>
-        <Menu>
-          <MenuTrigger aria-label="Abrir menu">≡</MenuTrigger>
-          <MenuContent title="Navegação">
-            <MenuBody>
-              <MenuItem href="/inicio">Início</MenuItem>
-            </MenuBody>
-          </MenuContent>
-        </Menu>
-        <HeaderInfo>
-          <HeaderTitle>Portal de Exemplo</HeaderTitle>
-          <HeaderSubtitle>Serviços digitais</HeaderSubtitle>
-        </HeaderInfo>
-      </HeaderMenu>
     </Header>
   )
 }
@@ -76,6 +85,26 @@ describe("Header (shadcn-govbr)", () => {
     expect(
       screen.getByRole("dialog", { name: "Navegação" })
     ).toBeInTheDocument()
+  })
+
+  it("marca a busca como ativa quando aberta no mobile", () => {
+    render(
+      <Header>
+        <HeaderSearch aria-label="Buscar no portal" active>
+          <Input aria-label="Buscar" />
+        </HeaderSearch>
+      </Header>
+    )
+    expect(screen.getByRole("search")).toHaveAttribute("data-active", "true")
+  })
+
+  it("aplica a variante compact", () => {
+    render(
+      <Header compact>
+        <HeaderTop>topo</HeaderTop>
+      </Header>
+    )
+    expect(screen.getByRole("banner")).toHaveAttribute("data-compact", "true")
   })
 
   it("aplica sticky quando solicitado", () => {

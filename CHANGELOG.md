@@ -56,12 +56,22 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - **`header` — Header gov.br (geração 1).** Cabeçalho de página do DS
   (`.br-header`, extraído do `core.css`) como **shell estrutural** — o maior
-  "chrome de página".
+  "chrome de página". Geometria conferida contra o UIKIT no Figma (nó `118:480`,
+  variantes default/compact/busca nos grids 12col/8col/4col).
   - **Estrutura:** `Header` (`<header>` = landmark *banner*, densidades
-    `small`/`medium`/`large`, `sticky`), `HeaderTop` (ações à direita),
-    `HeaderBottom` (logo ↔ menu), `HeaderLogo`/`HeaderSign`, `HeaderActions`,
-    `HeaderMenu`, `HeaderInfo`/`HeaderTitle`/`HeaderSubtitle` e `HeaderSearch`
-    (`role="search"`).
+    `small`/`medium`/`large`, `compact`, `sticky`), `HeaderTop` (logo/assinatura
+    ↔ ações), `HeaderBottom` (menu/título ↔ busca), `HeaderLogo`/`HeaderSign`,
+    `HeaderActions` com `HeaderLinks` (hiperlinks) e `HeaderFunctions` (atalhos
+    em botão circular de 32px), `HeaderMenu`,
+    `HeaderInfo`/`HeaderTitle`/`HeaderSubtitle` e `HeaderSearch`
+    (`role="search"`, com `active`).
+  - **Escala por breakpoint do DS** (576px/1280px, não os do Tailwind), pelas
+    mesmas variáveis do `core.css`: logo 24px → 40px (16px no `compact`), título
+    base → up-02 → up-03, subtítulo down-01 → base. A assinatura e seu divisor
+    vertical e o subtítulo só aparecem a partir de 576px; hiperlinks e
+    funcionalidades, a partir de 1280px, quando a busca também deixa de ser uma
+    camada sobre o cabeçalho (`active`) e volta ao fluxo com 385px mínimos. O
+    recuo lateral do conteúdo (8px/40px) é embutido, como no rodapé.
   - **Composição:** encaixa os primitivos já prontos — `menu` (drawer), `input`
     (busca), `sign-in`/`avatar` (login) — declarados como `registryDependencies`,
     então `shadcn add header` também os instala. Sem ícone próprio → **sem Font

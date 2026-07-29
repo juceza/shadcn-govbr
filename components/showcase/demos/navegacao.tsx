@@ -3,8 +3,10 @@
 import * as React from "react"
 import {
   faBars,
+  faBuildingColumns,
   faChevronUp,
   faFileLines,
+  faHeadset,
   faHouse,
 } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
@@ -35,7 +37,9 @@ import {
   Header,
   HeaderActions,
   HeaderBottom,
+  HeaderFunctions,
   HeaderInfo,
+  HeaderLinks,
   HeaderLogo,
   HeaderMenu,
   HeaderSearch,
@@ -86,38 +90,51 @@ function HeaderDemo() {
     <div className="bg-[var(--background)]">
       <Header>
         <HeaderTop>
+          <HeaderLogo>
+            <HeaderSign>Ministério de Exemplo</HeaderSign>
+          </HeaderLogo>
           <HeaderActions>
+            <HeaderLinks aria-label="Acesso rápido">
+              <a href="#header">Link de acesso 1</a>
+              <a href="#header">Link de acesso 2</a>
+            </HeaderLinks>
+            <HeaderFunctions>
+              <button type="button" aria-label="Órgãos do governo">
+                <FontAwesomeIcon icon={faBuildingColumns} aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Fale conosco">
+                <FontAwesomeIcon icon={faHeadset} aria-hidden="true" />
+              </button>
+            </HeaderFunctions>
             <SignIn size="small">Entrar</SignIn>
           </HeaderActions>
         </HeaderTop>
         <HeaderBottom>
-          <HeaderLogo>
-            <HeaderSign>Ministério de Exemplo</HeaderSign>
-          </HeaderLogo>
+          <HeaderMenu>
+            <Menu>
+              <MenuTrigger aria-label="Abrir menu de navegação">
+                <FontAwesomeIcon icon={faBars} aria-hidden="true" />
+              </MenuTrigger>
+              <MenuContent title="Navegação">
+                <MenuBody>
+                  <MenuItem href="#header">Início</MenuItem>
+                </MenuBody>
+              </MenuContent>
+            </Menu>
+            <HeaderInfo>
+              <HeaderTitle>Portal de Exemplo</HeaderTitle>
+              <HeaderSubtitle>Serviços digitais do cidadão</HeaderSubtitle>
+            </HeaderInfo>
+          </HeaderMenu>
           <HeaderSearch aria-label="Buscar no portal">
+            {/* No UIKIT a busca do cabeçalho é o input-highlight (56px). */}
             <Input
-              inputSize="small"
+              inputSize="highlight"
               aria-label="Buscar"
               placeholder="O que você procura?"
             />
           </HeaderSearch>
         </HeaderBottom>
-        <HeaderMenu>
-          <Menu>
-            <MenuTrigger aria-label="Abrir menu de navegação">
-              <FontAwesomeIcon icon={faBars} aria-hidden="true" />
-            </MenuTrigger>
-            <MenuContent title="Navegação">
-              <MenuBody>
-                <MenuItem href="#header">Início</MenuItem>
-              </MenuBody>
-            </MenuContent>
-          </Menu>
-          <HeaderInfo>
-            <HeaderTitle>Portal de Exemplo</HeaderTitle>
-            <HeaderSubtitle>Serviços digitais do cidadão</HeaderSubtitle>
-          </HeaderInfo>
-        </HeaderMenu>
       </Header>
     </div>
   )

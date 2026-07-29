@@ -26,6 +26,7 @@ import {
   HeaderSign,
   HeaderSubtitle,
   HeaderTitle,
+  HeaderTop,
 } from "@/registry/new-york/ui/header"
 import {
   Menu,
@@ -61,39 +62,41 @@ function Showcase({ descricoes, registryUrl }: ShowcaseProps) {
       <SkipLink href="#conteudo">Ir para o conteúdo principal</SkipLink>
 
       <Header sticky>
-        <HeaderBottom>
+        <HeaderTop>
           <HeaderLogo>
             <HeaderSign>shadcn-govbr</HeaderSign>
           </HeaderLogo>
+        </HeaderTop>
+        <HeaderBottom>
+          <HeaderMenu>
+            {/* O próprio menu de navegação da vitrine é o componente Menu. */}
+            <Menu>
+              <MenuTrigger aria-label="Abrir o índice de componentes">
+                <FontAwesomeIcon icon={faBars} aria-hidden="true" />
+              </MenuTrigger>
+              <MenuContent title="Componentes">
+                <MenuBody>
+                  {CATEGORIAS.map((categoria) => (
+                    <MenuFolder key={categoria.id} title={categoria.titulo}>
+                      {categoria.demos.map((demo) => (
+                        // Fecha o drawer ao navegar para a âncora.
+                        <MenuClose asChild key={demo.id}>
+                          <MenuItem href={`#${demo.id}`}>{demo.nome}</MenuItem>
+                        </MenuClose>
+                      ))}
+                    </MenuFolder>
+                  ))}
+                </MenuBody>
+              </MenuContent>
+            </Menu>
+            <HeaderInfo>
+              <HeaderTitle>Vitrine de componentes</HeaderTitle>
+              <HeaderSubtitle>
+                Design System gov.br como registry do shadcn/ui
+              </HeaderSubtitle>
+            </HeaderInfo>
+          </HeaderMenu>
         </HeaderBottom>
-        <HeaderMenu>
-          {/* O próprio menu de navegação da vitrine é o componente Menu. */}
-          <Menu>
-            <MenuTrigger aria-label="Abrir o índice de componentes">
-              <FontAwesomeIcon icon={faBars} aria-hidden="true" />
-            </MenuTrigger>
-            <MenuContent title="Componentes">
-              <MenuBody>
-                {CATEGORIAS.map((categoria) => (
-                  <MenuFolder key={categoria.id} title={categoria.titulo}>
-                    {categoria.demos.map((demo) => (
-                      // Fecha o drawer ao navegar para a âncora.
-                      <MenuClose asChild key={demo.id}>
-                        <MenuItem href={`#${demo.id}`}>{demo.nome}</MenuItem>
-                      </MenuClose>
-                    ))}
-                  </MenuFolder>
-                ))}
-              </MenuBody>
-            </MenuContent>
-          </Menu>
-          <HeaderInfo>
-            <HeaderTitle>Vitrine de componentes</HeaderTitle>
-            <HeaderSubtitle>
-              Design System gov.br como registry do shadcn/ui
-            </HeaderSubtitle>
-          </HeaderInfo>
-        </HeaderMenu>
       </Header>
 
       <main
