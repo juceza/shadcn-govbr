@@ -192,6 +192,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "loading",
+      "type": "registry:ui",
+      "title": "Loading gov.br",
+      "description": "Indicador de carregamento do Design System gov.br (geração 1): spinner indeterminado (sm/md) com role=status e progresso circular determinado (0–100%) com role=progressbar. Cores em token; sem Font Awesome.",
+      "files": [
+        {
+          "path": "registry/new-york/ui/loading.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

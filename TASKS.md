@@ -174,7 +174,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       parte do Footer/Cookiebar.
     - Documentação: https://www.gov.br/ds/components/list
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/list?ref_type=heads
-- [ ] **Loading**
+- [x] **Loading** — geração 1. `.br-loading` (spinner indeterminado sm/md com
+      role=status; progresso circular determinado 0–100% reinterpretado em SVG com
+      role=progressbar); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/loading
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/loading?ref_type=heads
 - [ ] **Magic Button**

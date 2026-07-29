@@ -96,6 +96,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `input` | `registry:ui`  | Campo de entrada gov.br: tamanhos `small`/`medium`/`large`/`highlight`, foco com anel dourado e estado inválido via `aria-invalid`. Estende o Input do shadcn. |
 | `item` | `registry:ui`  | Linha de lista gov.br: unidade base (`.br-item`) composável via `asChild` (li/a/button) e com estado interativo (hover, foco). Usada por List/Menu. |
 | `list` | `registry:ui`  | Lista gov.br: container semântico (`<ul>`) com cabeçalho opcional e orientação horizontal. Compõe `item` e `divider`. |
+| `loading` | `registry:ui` | Indicador de carregamento gov.br: spinner indeterminado (`sm`/`md`) e progresso circular determinado (0–100%). `role=status`/`progressbar`. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

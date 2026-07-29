@@ -10,6 +10,17 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`loading` — Loading gov.br (geração 1).** Indicador de carregamento
+  (`.br-loading`, extraído do `core.css`).
+  - **Indeterminado:** anel girando (tamanhos `sm` 24px / `md` 44px), mesma
+    técnica do spinner do Button; `role="status"` com rótulo acessível.
+  - **Determinado:** progresso circular 0–100% com `role="progressbar"` e
+    `aria-valuenow`. O DS desenha isso com ~100 regras CSS; aqui foi
+    reinterpretado com **SVG** (mesmo visual, mais robusto e acessível).
+  - Cores em token (`--interactive`, `--border-color`); sem ícone → **não**
+    declara Font Awesome. Testes de ambos os modos + axe em
+    `registry/new-york/ui/loading.test.tsx`.
+
 - **`list` — List gov.br (geração 1).** Container de lista (`.br-list`, extraído
   do `core.css`) que agrupa itens.
   - **Estrutura:** `List` (semântico `<ul>` por padrão, com `asChild` para
