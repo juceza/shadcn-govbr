@@ -230,6 +230,25 @@
       ]
     },
     {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu gov.br",
+      "description": "Menu de navegação (drawer) do Design System gov.br (geração 1): estende o Dialog do shadcn (Radix) como painel lateral deslizante com scrim, foco preso e Escape; header/body/footer, itens (asChild) e pastas colapsáveis (<details>). Embute ícones (Font Awesome). Base do Header.",
+      "dependencies": [
+        "@radix-ui/react-dialog",
+        "@radix-ui/react-slot",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "message",
       "type": "registry:ui",
       "title": "Message gov.br",

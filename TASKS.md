@@ -154,10 +154,10 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       Tokens; teste + a11y. Sem FA (marca social vem por children).
     - Documentação: https://www.gov.br/ds/components/footer
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/footer?ref_type=heads
-- [ ] **Header** — ⏸️ **DEFERIDO (composite de página).** O cabeçalho gov.br é o
-      maior composite: logo/assinatura, busca (Input), botões de funções, login e
-      **menu** (dropdown/avatar). Depende dos primitivos **Menu, Input, Avatar
-      (pronto)** e de dropdown. Construir por último, sobre os primitivos.
+- [ ] **Header** — ⏸️ **DEFERIDO → próximo (composite de página, desbloqueado:
+      Menu/Input/Avatar prontos).** O cabeçalho gov.br é o maior composite:
+      logo/assinatura, busca (Input), botões de funções, login e **menu**
+      (drawer/avatar). Construir sobre os primitivos agora disponíveis.
     - Documentação: https://www.gov.br/ds/components/header
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/header?ref_type=heads
 - [x] **Input** (`registry/new-york/ui/input.tsx`) — geração 1. Substituiu o
@@ -175,6 +175,14 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       parte do Footer/Cookiebar.
     - Documentação: https://www.gov.br/ds/components/list
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/list?ref_type=heads
+- [x] **Menu** — geração 1 (**desbloqueado**: Dialog/Scrim/Item prontos). Drawer de
+      navegação `.br-menu` que estende o Dialog do shadcn (Radix): painel lateral
+      deslizante com scrim, foco preso e Escape; `Menu`/`MenuTrigger`/`MenuContent`/
+      `MenuHeader`/`MenuBody`/`MenuItem` (asChild)/`MenuFolder` (colapsável via
+      `<details>`)/`MenuFooter`. Embute ícones → FA. Tokens; teste + a11y.
+      Desbloqueia o Header.
+    - Documentação: https://www.gov.br/ds/components/menu
+    - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/menu?ref_type=heads
 - [x] **Loading** — geração 1. `.br-loading` (spinner indeterminado sm/md com
       role=status; progresso circular determinado 0–100% reinterpretado em SVG com
       role=progressbar); tokens; teste + a11y.

@@ -10,6 +10,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`menu` — Menu gov.br (geração 1).** Menu de navegação (drawer) do DS
+  (`.br-menu`, extraído do `core.css`) que **estende o Dialog do shadcn (Radix
+  Dialog)**: painel lateral deslizante (esquerda/direita) sobre scrim
+  (`--surface-overlay-scrim`), com **foco preso** e **Escape**.
+  - **Estrutura:** `Menu` (Root), `MenuTrigger`, `MenuContent` (scrim + painel +
+    título/fechar), `MenuHeader`, `MenuBody` (`<nav><ul>`), `MenuItem`
+    (composável por `asChild`, com slots `icon`/`support`), `MenuFolder`
+    (submenu **colapsável** via `<details>`/`<summary>` nativos, seta que gira e
+    fundo alternativo `--gray-2`) e `MenuFooter`.
+  - **Acessibilidade:** diálogo rotulado pelo título, fecha por botão/Escape,
+    ícones decorativos com `aria-hidden`, foco tracejado. Embute ícones
+    (chevron/fechar) → **declara Font Awesome**. Testes de abertura/navegação/
+    colapso/Escape + axe em `registry/new-york/ui/menu.test.tsx`. Base do Header.
+
 - **`footer` — Footer gov.br (geração 1).** Rodapé de página (`.br-footer`,
   extraído do `core.css`) como shell de composição: `Footer`
   (`<footer role="contentinfo">`, paleta *dark* padrão ou `inverted` clara,
