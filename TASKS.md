@@ -207,7 +207,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/notification
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/notification?ref_type=heads
-- [ ] **Pagination**
+- [x] **Pagination** — geração 1. Estende o Pagination do shadcn (nav/ul/li);
+      `.br-pagination` (páginas circulares small/medium/large, ativa com --active +
+      aria-current, prev/next em setas FA, ellipsis); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/pagination
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/pagination?ref_type=heads
 - [ ] **Radio**

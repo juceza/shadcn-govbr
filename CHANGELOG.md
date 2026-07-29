@@ -10,6 +10,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`pagination` — Pagination gov.br (geração 1).** Estende o Pagination do
+  shadcn/ui (nav/ul/li semânticos) com a anatomia do `.br-pagination`.
+  - **Estrutura:** `Pagination`, `PaginationContent`, `PaginationItem`,
+    `PaginationLink` (com `isActive`/`size`/`asChild`), `PaginationPrevious`,
+    `PaginationNext`, `PaginationEllipsis`.
+  - **Anatomia gov.br:** páginas circulares, tamanhos `small`/`medium`/`large`;
+    página ativa com fundo `--active`, `--color-dark` e semibold + `aria-current`;
+    hover por sobreposição; prev/next em setas (Font Awesome `faAngleLeft/Right`).
+  - **Acessibilidade:** `nav[aria-label="Paginação"]`, `aria-current="page"` na
+    ativa, controles com nome acessível, ícones decorativos. Testes de
+    comportamento + axe em `registry/new-york/ui/pagination.test.tsx`.
+  - **Font Awesome:** embute setas/ellipsis → traz o FA como dependência.
+
 - **`notification` — Notification gov.br (geração 1).** Painel de notificações
   (`.br-notification`, extraído do `core.css`): a superfície ancorável a um
   gatilho (sino).
