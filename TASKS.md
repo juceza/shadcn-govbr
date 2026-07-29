@@ -164,7 +164,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       anel dourado, inválido via aria-invalid); tokens; teste + a11y.
       - Documentação: https://www.gov.br/ds/components/input
       - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/input
-- [ ] **Item**
+- [x] **Item** — geração 1. Primitivo `.br-item` (linha de lista composável via
+      asChild, estado interativo com hover/foco); tokens; teste + a11y. Base para
+      List/Menu/Footer.
     - Documentação: https://www.gov.br/ds/components/item
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/item?ref_type=heads
 - [ ] **List**

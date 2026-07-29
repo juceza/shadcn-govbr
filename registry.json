@@ -159,6 +159,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item gov.br",
+      "description": "Linha de lista do Design System gov.br (geração 1): unidade base (.br-item) usada por List/Menu; composável via asChild (li/a/button) e com estado interativo (hover, cursor, foco tracejado). Padding e cores em token.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

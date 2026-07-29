@@ -94,6 +94,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `checkbox` | `registry:ui` | Caixa de seleção gov.br: tamanhos `medium`/`small`, estados marcado/indeterminado/inválido, marca em SVG, foco tracejado. Estende o Checkbox do shadcn (Radix). |
 | `divider` | `registry:ui` | Divisor gov.br: horizontal/vertical, espessuras `sm`/`md`/`lg`, sólido ou tracejado, e variante com rótulo central. Estende o Separator do shadcn (Radix). |
 | `input` | `registry:ui`  | Campo de entrada gov.br: tamanhos `small`/`medium`/`large`/`highlight`, foco com anel dourado e estado inválido via `aria-invalid`. Estende o Input do shadcn. |
+| `item` | `registry:ui`  | Linha de lista gov.br: unidade base (`.br-item`) composável via `asChild` (li/a/button) e com estado interativo (hover, foco). Usada por List/Menu. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

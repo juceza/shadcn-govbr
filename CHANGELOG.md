@@ -10,6 +10,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`item` — Item gov.br (geração 1).** Primitivo de linha de lista (`.br-item`,
+  extraído do `core.css`) — a unidade base reutilizada por List, Menu e afins.
+  - **Composável:** `asChild` (renderize como `<li>`, `<a>` ou `<button>`).
+  - **Interativo (opcional):** `interactive` liga cursor, sobreposição no hover
+    (rgba de `--color-rgb`) e foco tracejado dourado com offset interno.
+  - Padding `--spacing-scale-2x`/`--spacing-scale-base`, cores em token. Sem
+    ícone → **não** declara Font Awesome. Testes de composição/interatividade +
+    axe em `registry/new-york/ui/item.test.tsx`.
+
 - **`input` — Input gov.br (geração 1).** Substitui o input-template padrão do
   shadcn pela versão do `.br-input` (extraída do `core.css`), preservando a API.
   - **Tamanhos:** `small` (32px), `medium` (40px, padrão), `large` (48px) e

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item",
+  "title": "Item gov.br",
+  "description": "Linha de lista do Design System gov.br (geração 1): unidade base (.br-item) usada por List/Menu; composável via asChild (li/a/button) e com estado interativo (hover, cursor, foco tracejado). Padding e cores em token.",
+  "dependencies": [
+    "@radix-ui/react-slot"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/ui/item.tsx",
+      "content": "// Item — shadcn-govbr · geração 1\n// Primitivo de linha de lista do Design System gov.br (.br-item). Extraído do\n// core.css; estilo lastreado em token. É a unidade base usada por List, Menu e\n// afins. Composável via `asChild` (renderize como <li>, <a> ou <button>) e com a\n// prop `interactive` (cursor + sobreposição no hover + foco visível interno).\n// Sem ícone → sem Font Awesome. Ver CHANGELOG.md (item \"item\").\n\"use client\"\n\nimport * as React from \"react\"\nimport { Slot } from \"@radix-ui/react-slot\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype ItemProps = React.ComponentProps<\"div\"> & {\n  asChild?: boolean\n  /** Linha interativa (data-toggle do DS): cursor, hover e foco visível. */\n  interactive?: boolean\n}\n\nfunction Item({\n  className,\n  asChild = false,\n  interactive = false,\n  ...props\n}: ItemProps) {\n  const Comp = asChild ? Slot : \"div\"\n  return (\n    <Comp\n      data-slot=\"item\"\n      data-interactive={interactive || undefined}\n      className={cn(\n        \"block w-full text-left\",\n        \"bg-[var(--background)] text-[var(--color)]\",\n        \"px-[var(--spacing-scale-2x)] py-[var(--spacing-scale-base)]\",\n        interactive && [\n          \"cursor-pointer\",\n          \"transition-[background-image] [transition-duration:var(--duration-fast)]\",\n          // Sobreposição sutil no hover (rgba de --color-rgb), padrão do DS\n          \"hover:[background-image:linear-gradient(rgba(var(--color-rgb),var(--hover)),rgba(var(--color-rgb),var(--hover)))]\",\n          // Foco visível: outline tracejado dourado com offset interno (DS)\n          \"outline-none\",\n          \"focus-visible:outline focus-visible:[outline-style:var(--focus-style)]\",\n          \"focus-visible:[outline-width:var(--focus-width)]\",\n          \"focus-visible:[outline-offset:calc(var(--focus-width)*-1)]\",\n          \"focus-visible:[outline-color:var(--focus-color)]\",\n        ],\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Item }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
