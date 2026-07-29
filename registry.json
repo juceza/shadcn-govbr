@@ -355,6 +355,18 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "step",
+      "type": "registry:ui",
+      "title": "Step gov.br",
+      "description": "Indicador de etapas (stepper) do Design System gov.br (geração 1): círculos numerados com estados concluída/ativa/futura, linha conectora, orientação horizontal/vertical, tamanhos e marcadores navegáveis. Números em token (sem Font Awesome).",
+      "files": [
+        {
+          "path": "registry/new-york/ui/step.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

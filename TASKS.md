@@ -236,7 +236,9 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       topo, pula ao conteúdo; permanece na árvore de a11y); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/skip-link
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/skip-link?ref_type=heads
-- [ ] **Step**
+- [x] **Step** — geração 1. Stepper `.br-step` (Steps + Step; círculos numerados
+      com estados concluída/ativa/futura, linha conectora, horizontal/vertical,
+      tamanhos, onSelect navegável); números (sem FA); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/step
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/step?ref_type=heads
 - [ ] **Switch**

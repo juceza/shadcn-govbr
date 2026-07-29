@@ -107,6 +107,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `select` | `registry:ui` | Seleção gov.br: gatilho tipo input + seta, painel com sombra e opção selecionada com check. Estende o Select do shadcn (Radix). |
 | `sign-in` | `registry:ui` | Botão de login gov.br: botão "Entrar" (transparente, pill, semibold) com tamanhos, `block`, `asChild` e slot de ícone/marca. |
 | `skip-link` | `registry:ui` | Link de pular navegação gov.br: oculto até o foco, desliza para o topo para pular ao conteúdo principal (a11y de teclado). |
+| `step` | `registry:ui`  | Indicador de etapas gov.br: círculos numerados (concluída/ativa/futura), linha conectora, horizontal/vertical, marcadores navegáveis. |
 
 Cada item carrega um marcador de **geração** no cabeçalho do arquivo e uma entrada
 no [CHANGELOG.md](./CHANGELOG.md) — assim dá para saber qual versão de um item um

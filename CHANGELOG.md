@@ -10,6 +10,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`step` — Step gov.br (geração 1).** Indicador de etapas (stepper, `.br-step`,
+  extraído do `core.css`).
+  - **Estrutura:** `Steps` (Root controlado por `currentStep`) e `Step`.
+  - **Anatomia gov.br:** círculos numerados; etapa **ativa** preenchida com
+    `--active`, **concluídas** com `--interactive`, **futuras** só com borda; linha
+    conectora entre os círculos; orientação `horizontal`/`vertical`; tamanhos
+    `small`/`medium`/`large`.
+  - **Acessibilidade:** `ol[role=list]`, `aria-current="step"` na atual;
+    `data-state` (completed/active/upcoming); marcadores navegáveis via `onSelect`
+    (viram `<button>`). Números mantidos (o DS não usa ícone) → **não** declara
+    Font Awesome. Testes de estados/navegação + axe em
+    `registry/new-york/ui/step.test.tsx`.
+
 - **`skip-link` — Skip Link gov.br (geração 1).** Link de pular navegação
   (`.br-skiplink`, extraído do `core.css`): fica fora da tela (transform) até
   receber foco e desliza para o topo, permitindo ao usuário de teclado/leitor de
