@@ -274,6 +274,9 @@ function ItemDemo() {
       <Item asChild interactive>
         <a href="#item">Linha como link</a>
       </Item>
+      <Item selected>Linha selecionada</Item>
+      <Item active>Linha ativada</Item>
+      <Item aria-disabled>Linha desabilitada</Item>
     </div>
   )
 }

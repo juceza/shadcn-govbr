@@ -29,6 +29,49 @@ describe("Item (shadcn-govbr)", () => {
     expect(el.className).toContain("cursor-pointer")
   })
 
+  it("serve os tokens de padding e de foco do .br-item", () => {
+    render(<Item data-testid="i">x</Item>)
+    const el = screen.getByTestId("i")
+    expect(el.className).toContain("[--item-padding-x:var(--spacing-scale-2x)]")
+    expect(el.className).toContain("px-[var(--item-padding-x)]")
+    expect(el.className).toContain("[--focus-offset:calc(var(--focus-width)*-1)]")
+  })
+
+  it("selected pinta o fundo com --selected e troca a tinta para clara", () => {
+    render(
+      <Item data-testid="i" selected>
+        x
+      </Item>
+    )
+    const el = screen.getByTestId("i")
+    expect(el).toHaveAttribute("data-selected", "true")
+    expect(el.className).toContain("bg-[var(--selected)]")
+    expect(el.className).toContain("[--color:var(--color-dark)]")
+  })
+
+  it("active pinta o fundo com --active e troca a tinta para clara", () => {
+    render(
+      <Item data-testid="i" active>
+        x
+      </Item>
+    )
+    const el = screen.getByTestId("i")
+    expect(el).toHaveAttribute("data-active", "true")
+    expect(el.className).toContain("bg-[var(--active)]")
+    expect(el.className).toContain("[--color:var(--color-dark)]")
+  })
+
+  it("interativo tem sobreposição de pressed além do hover", () => {
+    render(
+      <Item data-testid="i" interactive>
+        x
+      </Item>
+    )
+    expect(screen.getByTestId("i").className).toContain(
+      "[&:not(:disabled):active]:[background-image:linear-gradient(rgba(var(--color-rgb),var(--pressed)),rgba(var(--color-rgb),var(--pressed)))]"
+    )
+  })
+
   it("com asChild delega o elemento (ex.: <button> clicável)", async () => {
     const onClick = vi.fn()
     render(

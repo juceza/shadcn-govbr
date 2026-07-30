@@ -225,7 +225,7 @@
       "name": "item",
       "type": "registry:ui",
       "title": "Item gov.br",
-      "description": "Linha de lista do Design System gov.br (geração 1): unidade base (.br-item) usada por List/Menu; composável via asChild (li/a/button) e com estado interativo (hover, cursor, foco tracejado). Padding e cores em token.",
+      "description": "Linha de lista do Design System gov.br (geração 1): unidade base (.br-item) usada por List/Menu; composável via asChild (li/a/button), com estado interativo (hover, pressed, cursor, foco tracejado), estados selected/active (fundo --selected/--active com a tinta clara do DS) e desabilitado. Padding, foco e cores servidos por token (--item-padding-x/y, --focus-offset).",
       "dependencies": [
         "@radix-ui/react-slot"
       ],

@@ -384,10 +384,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   extraído do `core.css`) — a unidade base reutilizada por List, Menu e afins.
   - **Composável:** `asChild` (renderize como `<li>`, `<a>` ou `<button>`).
   - **Interativo (opcional):** `interactive` liga cursor, sobreposição no hover
-    (rgba de `--color-rgb`) e foco tracejado dourado com offset interno.
-  - Padding `--spacing-scale-2x`/`--spacing-scale-base`, cores em token. Sem
-    ícone → **não** declara Font Awesome. Testes de composição/interatividade +
-    axe em `registry/new-york/ui/item.test.tsx`.
+    **e no pressed** (rgba de `--color-rgb` nas opacidades `--hover`/`--pressed`)
+    e foco tracejado dourado com o offset interno do DS.
+  - **Estados de fundo:** `selected` (`.br-item.selected` → `--selected`) e
+    `active` (`.br-item.active`, o "activated" do UIKIT → `--active`). Nos dois, o
+    DS **não repinta o texto**: troca o bloco de tokens de tinta para as versões
+    `-dark`, e o que consome (`--color`, `--hover`, `--focus-color`…) segue igual.
+  - **Desabilitado:** `--disabled`, tanto em `<button>`/`<a>` (`:disabled`) quanto
+    via `aria-disabled` quando a linha não é um controle nativo.
+  - **Tokens do DS:** a raiz serve `--item-padding-x` (`--spacing-scale-2x`),
+    `--item-padding-y` (`--spacing-scale-base`) e `--focus-offset`, e apenas os
+    consome — dá para retunar a linha sobrescrevendo o token. Sem ícone → **não**
+    declara Font Awesome. Testes de composição/interatividade/estados + axe em
+    `registry/new-york/ui/item.test.tsx`.
+  - Estados conferidos contra o UIKIT no Figma (nó `26:633`: default, hover,
+    pressed, selected, activated, disabled e dragged, na horizontal e na
+    vertical). Duas notas: o UIKIT desenha o padding vertical em 12px, mas o
+    `.br-item` do core define `--item-padding-y: --spacing-scale-base` (8px) e
+    ficamos no token, que é o que List/Menu/Footer já assumem — quem quiser os
+    12px sobrescreve `--item-padding-y` (há token: `--spacing-scale-baseh`); e o
+    estado `dragged` (borda `--interactive` + sombra) segue fora desta geração,
+    junto com o arrastar-e-soltar.
 
 - **`input` — Input gov.br (geração 1).** Substitui o input-template padrão do
   shadcn pela versão do `.br-input` (extraída do `core.css`), preservando a API.
