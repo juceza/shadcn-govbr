@@ -13,9 +13,13 @@ import useEmblaCarousel, {
 } from "embla-carousel-react"
 import Fade from "embla-carousel-fade"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faAngleLeft, faAngleRight } from "@fortawesome/free-solid-svg-icons"
+import {
+  faChevronLeft,
+  faChevronRight,
+} from "@fortawesome/free-solid-svg-icons"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/registry/new-york/ui/button"
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -136,9 +140,14 @@ function Carousel({
     >
       <div
         onKeyDownCapture={handleKeyDown}
+        // Os tokens do .br-carousel são servidos aqui e consumidos pelas partes;
+        // a raiz não força cor de texto — no DS só `.inverted`/`.dark-mode`
+        // trocam a tinta para --color-dark.
         className={cn(
-          "relative w-full min-h-[400px]",
-          "text-[var(--color-dark)]",
+          "relative w-full",
+          "[--carousel-min-height:400px]",
+          "[--carousel-button-margin:var(--spacing-scale-default)]",
+          "min-h-[var(--carousel-min-height)]",
           className
         )}
         role="region"
@@ -187,64 +196,67 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-// Botão de seta: círculo transparente com hover por sobreposição e foco
-// tracejado dourado (padrão gov.br para .carousel-btn-*).
-const arrowButtonClasses = cn(
-  "absolute top-1/2 z-[1] -translate-y-1/2",
-  "inline-flex items-center justify-center",
-  "aspect-square size-[var(--spacing-scale-5x)] rounded-full",
-  "border-0 bg-transparent text-[var(--interactive)] cursor-pointer",
-  "[--interactive-rgb:var(--interactive-rgb)]",
-  "[font-size:var(--icon-size-base)]",
-  "transition-[background-image] [transition-duration:var(--duration-fast)]",
-  "enabled:hover:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]",
-  "disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]",
-  "outline-none",
-  "focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
-  "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",
-  "focus-visible:[outline-color:var(--focus-color)]",
-  "[&_.svg-inline--fa]:pointer-events-none"
-)
+// As setas do DS são o próprio botão terciário circular (.br-button.terciary
+// .circle no exemplo do core), então aqui elas só posicionam o Button — hover,
+// foco tracejado e desabilitado vêm de lá.
+const arrowPlacement = "absolute top-1/2 z-[1] -translate-y-1/2"
 
 function CarouselPrevious({
   className,
   ...props
-}: React.ComponentProps<"button">) {
+}: React.ComponentProps<typeof Button>) {
   const { scrollPrev, canScrollPrev } = useCarousel()
   return (
-    <button
+    <Button
       type="button"
+      variant="tertiary"
+      circle
       data-slot="carousel-previous"
-      className={cn(arrowButtonClasses, "left-[var(--spacing-scale-default)]", className)}
+      className={cn(
+        arrowPlacement,
+        "left-[var(--carousel-button-margin)]",
+        className
+      )}
       disabled={!canScrollPrev}
       onClick={scrollPrev}
       aria-label="Slide anterior"
       {...props}
     >
-      <FontAwesomeIcon icon={faAngleLeft} aria-hidden="true" />
-    </button>
+      <FontAwesomeIcon icon={faChevronLeft} aria-hidden="true" />
+    </Button>
   )
 }
 
-function CarouselNext({ className, ...props }: React.ComponentProps<"button">) {
+function CarouselNext({
+  className,
+  ...props
+}: React.ComponentProps<typeof Button>) {
   const { scrollNext, canScrollNext } = useCarousel()
   return (
-    <button
+    <Button
       type="button"
+      variant="tertiary"
+      circle
       data-slot="carousel-next"
-      className={cn(arrowButtonClasses, "right-[var(--spacing-scale-default)]", className)}
+      className={cn(
+        arrowPlacement,
+        "right-[var(--carousel-button-margin)]",
+        className
+      )}
       disabled={!canScrollNext}
       onClick={scrollNext}
       aria-label="Próximo slide"
       {...props}
     >
-      <FontAwesomeIcon icon={faAngleRight} aria-hidden="true" />
-    </button>
+      <FontAwesomeIcon icon={faChevronRight} aria-hidden="true" />
+    </Button>
   )
 }
 
-// Indicadores de passo (dots) do gov.br (.carousel-step). Cada dot navega até o
-// slide correspondente; o ativo recebe aria-current.
+// Indicadores de passo (dots) do gov.br: o DS delega o passo do carrossel ao
+// .br-step[data-type=simple], cujo marcador tem --step-simple-size (8px) e é
+// pintado com --gray-20 quando inativo e --active quando corrente. Cada dot
+// navega até o slide correspondente; o ativo recebe aria-current.
 function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
   const { scrollSnaps, selectedIndex, scrollTo } = useCarousel()
   if (scrollSnaps.length <= 1) return null
@@ -255,7 +267,9 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
       aria-label="Selecionar slide"
       className={cn(
         "absolute bottom-[var(--spacing-scale-base)] left-0 z-[1] flex w-full items-center justify-center",
-        "gap-[var(--spacing-scale-half)]",
+        // --step-simple-medium do .br-step; o UIKIT espaça os pontos em 16px,
+        // isto é, um diâmetro de folga entre eles.
+        "[--step-simple-size:8px] gap-[var(--spacing-scale-base)]",
         className
       )}
       {...props}
@@ -272,11 +286,11 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
             aria-current={active || undefined}
             onClick={() => scrollTo(index)}
             className={cn(
-              "size-[var(--spacing-scale-base)] rounded-full border-0 cursor-pointer",
+              "size-[var(--step-simple-size)] rounded-full border-0 cursor-pointer",
               "transition-colors [transition-duration:var(--duration-fast)]",
               active
-                ? "bg-[var(--interactive)]"
-                : "bg-[var(--interactive)] opacity-40 hover:opacity-70",
+                ? "bg-[var(--active)]"
+                : "bg-[var(--gray-20)] hover:bg-[var(--gray-30)]",
               "outline-none",
               "focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
               "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",

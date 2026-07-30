@@ -429,15 +429,28 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Estrutura:** `Carousel`, `CarouselContent`, `CarouselItem`,
     `CarouselPrevious`, `CarouselNext`, `CarouselDots` (+ tipo `CarouselApi`).
   - **Anatomia gov.br:** slideshow com **transição de fade** (plugin oficial
-    `embla-carousel-fade`, como no DS — ligável/desligável pela prop `fade`);
-    `min-height` 400px; setas laterais circulares (Font Awesome `faAngleLeft`/
-    `faAngleRight`) com hover por sobreposição e foco tracejado; **indicadores de
-    passo** (dots) que navegam até o slide e marcam o ativo com `aria-current`.
+    `embla-carousel-fade`, como no DS — ligável/desligável pela prop `fade`); a
+    raiz serve os tokens `--carousel-min-height` (400px) e
+    `--carousel-button-margin` e **não** força cor de texto (no DS só
+    `.inverted`/`.dark-mode` trocam a tinta); setas laterais são o **botão
+    terciário circular** do DS (`.br-button.terciary.circle` do exemplo do core),
+    com ícone `chevron-left`/`chevron-right`, de onde vêm hover, foco tracejado e
+    desabilitado; **indicadores de passo** (dots) com o diâmetro
+    `--step-simple-size` (8px) do `.br-step[data-type=simple]`, `--gray-20` quando
+    inativos e `--active` no corrente, espaçados em 16px como o UIKIT, que
+    navegam até o slide e marcam o ativo com `aria-current`.
   - **Acessibilidade:** `region[aria-roledescription="carousel"]`, slides como
     `group[aria-roledescription="slide"]`, setas com nome acessível e ícones
     decorativos, navegação por seta do teclado. Testes de estrutura + axe em
     `registry/new-york/ui/carousel.test.tsx`.
   - **Font Awesome:** embute ícone (setas) → traz o FA (SVG) como dependência.
+    Passa a declarar o `button` como `registryDependency`, porque as setas são o
+    botão do DS.
+  - Ícones, cores dos indicadores e espaçamentos conferidos contra o UIKIT no
+    Figma (nó `263:2999`). O botão central de **play/pause** que o UIKIT desenha
+    (controle de autoplay) segue fora desta geração, junto com o próprio autoplay.
+    O UIKIT pinta o ponto corrente em `blue-warm-vivid-90`; aqui usamos o token
+    semântico `--active` (`blue-warm-vivid-80`), como o `.br-step` do core.
 
 - **`card` — Card gov.br (geração 1).** Estende o Card do shadcn/ui (divs +
   `data-slot`, mesma API) com a anatomia do `.br-card` (extraída do `core.css`).

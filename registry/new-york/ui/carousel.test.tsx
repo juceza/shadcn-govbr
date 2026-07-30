@@ -56,6 +56,22 @@ describe("Carousel (shadcn-govbr)", () => {
     })
   })
 
+  it("as setas são o botão terciário circular do DS", () => {
+    render(<Sample />)
+    const prev = screen.getByRole("button", { name: "Slide anterior" })
+    expect(prev).toHaveAttribute("data-slot", "carousel-previous")
+    // `circle` e a ênfase terciária vêm do Button gov.br.
+    expect(prev.className).toContain("rounded-full")
+    expect(prev.className).toContain("text-[var(--interactive)]")
+  })
+
+  it("a raiz não força a tinta clara do modo invertido", () => {
+    render(<Sample />)
+    const region = screen.getByRole("region", { name: "Destaques" })
+    expect(region.className).not.toContain("--color-dark")
+    expect(region.className).toContain("min-h-[var(--carousel-min-height)]")
+  })
+
   it("lança erro se um subcomponente for usado fora do <Carousel />", () => {
     // Silencia o erro esperado do React.
     const spy = () => render(<CarouselNext />)
