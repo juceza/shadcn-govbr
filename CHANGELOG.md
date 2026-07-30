@@ -111,6 +111,39 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- **Cursores (item "UI Cursor" do UIKIT, nó `143:758`) — auditoria + `upload`
+  (geração 3).** O nó **não é um componente**: é a folha de referência dos
+  ponteiros do DS, com seis ilustrações (`copy`, `default`, `grab`, `grabbing`,
+  `not-allowed`, `pointer`), desenhadas com ícones do Font Awesome. Não há nada
+  a construir — o que existe é uma **convenção** a conferir. Resultado da
+  auditoria:
+  - **Tokens.** O `@govbr-ds/core` só expõe **três** cursores como token, todos
+    do fluxo de arrastar e soltar: `--draggable-cursor: grab`,
+    `--ondrag-cursor: grabbing` e `--ondrop-cursor: copy`. Os três já vêm no
+    `theme.css` (arquivo **gerado** por `scripts/generate-theme.mjs`, cópia
+    verbatim do `core-tokens`) — **nada a mudar no tema**. Os outros três
+    cursores do UIKIT (`pointer`, `default`, `not-allowed`) **não têm token**:
+    o próprio `core.css` os escreve literalmente. Logo, `cursor-pointer`,
+    `cursor-default` e `cursor-not-allowed` nos itens do registry **estão
+    corretos** — não existe token para consumir no lugar.
+  - **`cursor-progress` no `button`** não aparece entre as seis ilustrações do
+    UIKIT, mas é o que o `core.css` aplica em `.br-button.loading` (e em
+    `.br-upload .upload-button.loading`). Mantido, por vir da implementação
+    oficial do DS.
+  - **A correção:** os três tokens de cursor estavam **declarados e nunca
+    consumidos** — nem aqui nem no `core.css`. O único ponto do registry que
+    vive a situação de "soltar" é a área tracejada do **`upload`**, que ficava
+    com `cursor-pointer` durante o arraste. Ela passou a usar
+    `data-[drag-over]:cursor-[var(--ondrop-cursor)]` — o cursor `copy` do UIKIT,
+    lido do token. Nenhum `grab`/`grabbing` foi aplicado: **nenhum item do
+    registry tem elemento arrastável** (o DS reserva `--draggable-icon:
+    grip-vertical` para isso), e inventar um seria inventar estado que o UIKIT
+    não pede aqui.
+  - **A11y:** o cursor segue sendo dica **redundante** — o arraste já é
+    anunciado pela região `aria-live` do `upload` ("Solte os arquivos para
+    enviar"), e o `not-allowed` continua sempre atrelado a `disabled`/
+    `aria-disabled`.
+
 - **`wizard` (geração 2):** alinhado ao UIKIT (nó `84:2483` — variantes
   `horizontal`, `vertical`, `mobile-horizontal` e `mobile-vertical`) e ao
   `wizard.css`/`wizard.js` do core. A mudança de fundo é que **o progresso

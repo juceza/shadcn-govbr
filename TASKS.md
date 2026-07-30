@@ -415,8 +415,16 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       conferir, e o `@govbr-ds/core` também não tem componente equivalente.
       Marcar só depois que o UIKIT desenhar o componente (ou que apontem outro
       nó). Ver `CHANGELOG.md`, item "empty".
-- [ ] **UI Cursor**
+- [x] **UI Cursor**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=143-758&t=gTlWkJ56nt7xpHYI-4
+    - **Não é componente** — o nó `143:758` é a folha de referência dos seis
+      ponteiros do DS (`copy`, `default`, `grab`, `grabbing`, `not-allowed`,
+      `pointer`). Item resolvido como **auditoria de token**: os três cursores
+      que o core expõe como token (`--draggable-cursor`, `--ondrag-cursor`,
+      `--ondrop-cursor`) já vêm no `theme.css` gerado, os outros três não têm
+      token (o próprio `core.css` os escreve literalmente), e o único consumo
+      que faltava — o cursor de soltar da área do `upload` — foi corrigido.
+      Ver `CHANGELOG.md`, entrada "Cursores".
 - [ ] **Slider**
     - Figma:
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=348-2333&t=gTlWkJ56nt7xpHYI-4

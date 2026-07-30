@@ -1,4 +1,4 @@
-// Upload — shadcn-govbr · geração 2
+// Upload — shadcn-govbr · geração 3
 // Campo de envio de arquivos do Design System gov.br (.br-upload). Anatomia,
 // geometria e estados conferidos contra o UIKIT no Figma (nó 75:736 — estados
 // default, upload/arrastando, hover, pressed, loading, sucess, danger e
@@ -209,6 +209,10 @@ function Upload({
           "peer-enabled:active:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--pressed)),rgba(var(--interactive-rgb),var(--pressed)))]",
           // Arrastando por cima: o `.dragging` do DS usa a mesma camada do hover.
           "data-[drag-over]:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]",
+          // Cursor de soltar: o DS tem token para isso (`--ondrop-cursor: copy`,
+          // o cursor `copy` do UIKIT ui-cursor 143:758). É dica visual redundante
+          // — o `aria-live` abaixo anuncia o mesmo estado.
+          "data-[drag-over]:cursor-[var(--ondrop-cursor)]",
           // Foco de teclado do input espelhado na área (o DS usa --focus aqui,
           // com o offset de --spacing-scale-half).
           "peer-focus-visible:outline",

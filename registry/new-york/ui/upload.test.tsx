@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+import { render, screen, fireEvent } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { axe } from "vitest-axe"
 
@@ -104,6 +104,21 @@ describe("Upload (shadcn-govbr)", () => {
     await userEvent.upload(screen.getByLabelText(/Envio/), file("nota.pdf"))
     expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent(
       "1 arquivo selecionado"
+    )
+  })
+
+  it("marca a área ao arrastar e usa o cursor de soltar do DS", () => {
+    const { container } = render(<Upload label="Envio" />)
+    const area = container.querySelector(
+      '[data-slot="upload-area"]'
+    ) as HTMLElement
+    expect(area.className).toContain(
+      "data-[drag-over]:cursor-[var(--ondrop-cursor)]"
+    )
+    fireEvent.dragOver(area)
+    expect(area).toHaveAttribute("data-drag-over")
+    expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent(
+      "Solte os arquivos para enviar"
     )
   })
 
