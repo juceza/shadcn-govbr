@@ -321,9 +321,21 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Estrutura:** `Pagination`, `PaginationContent`, `PaginationItem`,
     `PaginationLink` (com `isActive`/`size`/`asChild`), `PaginationPrevious`,
     `PaginationNext`, `PaginationEllipsis`.
-  - **Anatomia gov.br:** páginas circulares, tamanhos `small`/`medium`/`large`;
-    página ativa com fundo `--active`, `--color-dark` e semibold + `aria-current`;
-    hover por sobreposição; prev/next em setas (Font Awesome `faAngleLeft/Right`).
+  - **Anatomia gov.br:** páginas circulares nos tamanhos do DS —
+    `--pagination-small/medium/large` (24/32/40px) servidos na raiz e consumidos
+    por `--pagination-size` —, afastadas por `--pagination-margin`; página ativa
+    com fundo `--active`, `--color-dark` e semibold + `aria-current`; hover por
+    sobreposição em `:not(:disabled)` (e respeitando `aria-disabled`, porque a
+    página costuma ser um `<a>`); prev/next em setas (Font Awesome
+    `faAngleLeft/Right`).
+  - **Pendente da revisão contra o UIKIT:** a paginação do DS também traz um
+    **seletor de itens por página** (`--pagination-select-width`, 88px, já servido
+    como token) e uma **ellipsis interativa** — um botão que abre a lista das
+    páginas escondidas, com rolagem em `--gray-10/30/40` e `max-height` de 220px.
+    Aqui a ellipsis segue decorativa. Os ajustes acima foram conferidos contra o
+    `.br-pagination` do `core.css`; a conferência visual contra o UIKIT (nós
+    `75:1399` e `75:1302`) ficou para depois, porque o MCP do Figma atingiu o
+    limite de chamadas do plano.
   - **Acessibilidade:** `nav[aria-label="Paginação"]`, `aria-current="page"` na
     ativa, controles com nome acessível, ícones decorativos. Testes de
     comportamento + axe em `registry/new-york/ui/pagination.test.tsx`.

@@ -349,7 +349,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination gov.br",
-      "description": "Paginação do Design System gov.br (geração 1): nav semântico com páginas circulares, página ativa (--active) com aria-current, prev/next em setas (Font Awesome) e ellipsis. Estende o Pagination do shadcn. Embute ícone — traz o Font Awesome.",
+      "description": "Paginação do Design System gov.br (geração 1): nav semântico com páginas circulares nos tamanhos do DS (--pagination-small/medium/large = 24/32/40px) afastadas por --pagination-margin, página ativa (--active) com aria-current, prev/next em setas (Font Awesome) e ellipsis. Estende o Pagination do shadcn. Embute ícone — traz o Font Awesome.",
       "dependencies": [
         "@radix-ui/react-slot",
         "@fortawesome/fontawesome-svg-core",

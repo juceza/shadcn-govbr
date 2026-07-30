@@ -15,10 +15,20 @@ import {
 
 import { cn } from "@/lib/utils"
 
+// Bloco de tokens do .br-pagination: tamanhos das páginas, o afastamento entre
+// elas e a largura do seletor de itens por página.
+const paginationTokens = [
+  "[--pagination-margin:var(--spacing-scale-base)]",
+  "[--pagination-select-width:88px]",
+  "[--pagination-small:24px]",
+  "[--pagination-medium:32px]",
+  "[--pagination-large:40px]",
+].join(" ")
+
 const pageSize = {
-  small: "min-h-[var(--spacing-scale-3x)] min-w-[var(--spacing-scale-3x)]",
-  medium: "min-h-[var(--spacing-scale-4x)] min-w-[var(--spacing-scale-4x)]",
-  large: "min-h-[var(--spacing-scale-5x)] min-w-[var(--spacing-scale-5x)]",
+  small: "[--pagination-size:var(--pagination-small)]",
+  medium: "[--pagination-size:var(--pagination-medium)]",
+  large: "[--pagination-size:var(--pagination-large)]",
 } as const
 
 function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
@@ -28,7 +38,9 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
       aria-label="Paginação"
       data-slot="pagination"
       className={cn(
+        paginationTokens,
         "flex flex-wrap justify-center text-[var(--color)]",
+        "[font-weight:var(--font-weight)]",
         className
       )}
       {...props}
@@ -54,10 +66,14 @@ function PaginationItem(props: React.ComponentProps<"li">) {
 const pageBase = cn(
   "inline-flex items-center justify-center whitespace-nowrap select-none cursor-pointer",
   "rounded-full border [border-color:transparent] no-underline",
-  "mx-[calc(var(--spacing-scale-base)*0.5)] px-[var(--spacing-scale-base)]",
+  "mx-[calc(var(--pagination-margin)*0.5)] px-[var(--spacing-scale-base)]",
+  // O tamanho da página vem de --pagination-size (24/32/40px do DS).
+  "min-h-[var(--pagination-size)] min-w-[var(--pagination-size)]",
   "text-[var(--interactive)]",
   "transition-[background-image] [transition-duration:var(--duration-fast)]",
-  "hover:not-aria-disabled:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]",
+  // O DS aplica o hover em `:not(:disabled)`; como a página costuma ser <a>,
+  // também respeitamos aria-disabled.
+  "[&:not(:disabled):not([aria-disabled=true]):hover]:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]",
   "outline-none",
   "focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
   "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",
@@ -141,7 +157,10 @@ function PaginationEllipsis({
       role="presentation"
       aria-hidden="true"
       className={cn(
-        "mx-[calc(var(--spacing-scale-base)*0.5)] inline-flex min-h-[var(--spacing-scale-4x)] min-w-[var(--spacing-scale-4x)] items-center justify-center text-[var(--interactive)]",
+        "mx-[calc(var(--pagination-margin)*0.5)] inline-flex items-center justify-center",
+        "min-h-[var(--pagination-size,var(--pagination-medium))]",
+        "min-w-[var(--pagination-size,var(--pagination-medium))]",
+        "text-[var(--interactive)]",
         className
       )}
       {...props}

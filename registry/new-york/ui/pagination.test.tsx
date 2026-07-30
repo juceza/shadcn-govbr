@@ -72,6 +72,49 @@ describe("Pagination (shadcn-govbr)", () => {
     )
   })
 
+  it("serve os tokens de tamanho e afastamento do .br-pagination", () => {
+    render(
+      <Pagination data-testid="p">
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationLink href="#1">1</PaginationLink>
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
+    )
+    const nav = screen.getByTestId("p")
+    expect(nav.className).toContain("[--pagination-medium:32px]")
+    expect(nav.className).toContain(
+      "[--pagination-margin:var(--spacing-scale-base)]"
+    )
+    const link = screen.getByRole("link", { name: "1" })
+    expect(link.className).toContain("[--pagination-size:var(--pagination-medium)]")
+    expect(link.className).toContain("min-h-[var(--pagination-size)]")
+    expect(link.className).toContain("mx-[calc(var(--pagination-margin)*0.5)]")
+  })
+
+  it.each(
+    [
+      ["small", "var(--pagination-small)"],
+      ["large", "var(--pagination-large)"],
+    ] as const
+  )("a página %s escolhe o tamanho do DS", (size, token) => {
+    render(
+      <Pagination>
+        <PaginationContent>
+          <PaginationItem>
+            <PaginationLink href="#1" size={size}>
+              1
+            </PaginationLink>
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
+    )
+    expect(screen.getByRole("link", { name: "1" }).className).toContain(
+      `[--pagination-size:${token}]`
+    )
+  })
+
   it("ellipsis é decorativa com texto acessível oculto", () => {
     render(<Sample />)
     expect(screen.getByText("Mais páginas")).toBeInTheDocument()
