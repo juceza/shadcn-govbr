@@ -38,6 +38,46 @@ describe("Message (shadcn-govbr)", () => {
     expect(document.querySelector('[data-slot="message-icon"]')).toBeNull()
   })
 
+  it("é uma caixa tingida, sem faixa colorida à esquerda", () => {
+    render(
+      <Message variant="success" data-testid="m">
+        <MessageBody>ok</MessageBody>
+      </Message>
+    )
+    const el = screen.getByTestId("m")
+    expect(el.className).toContain("bg-[var(--message-background)]")
+    expect(el.className).not.toContain("border-left")
+    expect(el.className).not.toContain("--message-feedback")
+  })
+
+  it("no warning o ícone fica na tinta padrão, não em amarelo", () => {
+    render(
+      <Message variant="warning" data-testid="m">
+        <MessageBody>atenção</MessageBody>
+      </Message>
+    )
+    const el = screen.getByTestId("m")
+    expect(el.className).toContain("[--message-color-icon:var(--color)]")
+    expect(el.className).not.toContain("[--message-color-icon:var(--warning)]")
+  })
+
+  it("o conteúdo perde o padding esquerdo quando há ícone", () => {
+    const { rerender } = render(
+      <Message variant="info">
+        <MessageBody>com ícone</MessageBody>
+      </Message>
+    )
+    let content = document.querySelector('[data-slot="message-content"]')!
+    expect(content.className).toContain("pl-0")
+    rerender(
+      <Message variant="info" hideIcon>
+        <MessageBody>sem ícone</MessageBody>
+      </Message>
+    )
+    content = document.querySelector('[data-slot="message-content"]')!
+    expect(content.className).toContain("pl-[var(--spacing-scale-2x)]")
+  })
+
   it("não renderiza botão de fechar sem onClose", () => {
     render(
       <Message>

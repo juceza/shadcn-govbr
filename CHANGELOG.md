@@ -357,13 +357,24 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   `.br-message` (extraída do `core.css`); estende a ideia do Alert do shadcn.
   - **Estrutura:** `Message` (`role="alert"`), `MessageTitle`, `MessageBody`,
     com ícone de status automático e botão de fechar opcional (`onClose`).
-  - **Variantes:** `default`, `success`, `danger`, `warning`, `info` — fundo
-    tingido (`*-alternative`), faixa colorida à esquerda e ícone na cor do estado.
+  - **Variantes:** `default`, `success`, `danger`, `warning`, `info` — **caixa
+    tingida** (`*-alternative`), **sem faixa colorida**: o `.br-message` não tem
+    borda nem listra, e o `--feedback-background` do DS é usado como *fundo* pelo
+    `.feedback` (o chip inline de campo), não como barra aqui. No `warning` o ícone
+    fica em `--color`, e não em amarelo — é o que o DS faz e o que o UIKIT desenha.
+  - **Tokens com os nomes do DS:** `--message-background`, `--message-text`,
+    `--message-color-icon` e `--feedback-background`; cada variante também serve
+    `--interactive`/`--interactive-rgb`, de onde o botão de fechar tira a cor e a
+    sobreposição de hover.
+  - **Espaçamentos do DS:** o conteúdo perde o padding esquerdo quando há ícone
+    (`.icon + .content`), o último filho não empurra margem inferior e o fechar é
+    afastado só à direita e no topo.
   - **Font Awesome:** ícones de status (`faCheckCircle`/`faTimesCircle`/
     `faExclamationTriangle`/`faInfoCircle`) e fechar (`faXmark`) → traz o FA (SVG)
     como dependência. Ícones decorativos (`aria-hidden`); fechar com nome
-    acessível. Testes de variantes/fechar + axe em
+    acessível. Testes de variantes/fechar/espaçamento + axe em
     `registry/new-york/ui/message.test.tsx`.
+  - Conferido contra o UIKIT no Figma (nós `74:634` e `20:886`).
 
 - **`magic-button` — Magic Button gov.br (geração 1).** Botão de ação flutuante
   (FAB) do `.br-magic-button` (extraído do `core.css`): anel de suporte
