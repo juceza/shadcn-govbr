@@ -33,6 +33,7 @@ import {
   Notification,
   NotificationBody,
   NotificationHeader,
+  NotificationStatus,
 } from "@/registry/new-york/ui/notification"
 import { Tag } from "@/registry/new-york/ui/tag"
 import {
@@ -142,13 +143,19 @@ function NotificationDemo() {
       <NotificationHeader>
         <strong>Notificações</strong>
       </NotificationHeader>
-      <NotificationBody className="p-0">
+      <NotificationBody>
         <ul className="m-0 list-none p-0">
           <Item asChild interactive>
-            <li>Sua solicitação foi recebida.</li>
+            <li>
+              <NotificationStatus className="size-[var(--spacing-scale-base)] rounded-full bg-[var(--warning)]" />
+              Sua solicitação foi recebida.
+            </li>
           </Item>
           <Item asChild interactive>
-            <li>Documento pendente de assinatura.</li>
+            <li>
+              <NotificationStatus className="size-[var(--spacing-scale-base)] rounded-full bg-[var(--warning)]" />
+              Documento pendente de assinatura.
+            </li>
           </Item>
           <Item asChild interactive>
             <li>Análise concluída.</li>

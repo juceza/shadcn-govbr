@@ -333,11 +333,25 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   (`.br-notification`, extraído do `core.css`): a superfície ancorável a um
   gatilho (sino).
   - **Estrutura:** `Notification` (`role="region"` rotulado), `NotificationHeader`
-    (com borda inferior) e `NotificationBody` (rolável).
-  - Fundo `--background`, sombra `--surface-shadow-md`, largura/altura do DS
-    (50vw / viewport menos o header). Compõe com `tab` e `item`. Sem ícone →
-    **não** declara Font Awesome. Testes de composição + axe em
-    `registry/new-york/ui/notification.test.tsx`.
+    (com borda inferior), `NotificationBody` e `NotificationStatus` — o marcador de
+    "não lida" que o UIKIT desenha à esquerda da linha, decorativo e posicionado
+    como o `.status` do DS (reposicionado abaixo de 576px).
+  - **Tokens do DS:** a raiz serve `--notification-width` (50vw),
+    `--notification-height` (viewport menos o cabeçalho) e
+    `--notification-padding`, e fica na camada `z-index: 1`. Abaixo de **576px** o
+    painel toma a tela toda, o padding encolhe para o do item
+    (`--spacing-scale-base`/`2x`) e a altura passa a ser mínima, com o corpo
+    controlando a rolagem.
+  - **O padding vive nas linhas, não no corpo:** como no DS, o
+    `NotificationBody` não paga padding próprio — ele o aplica aos `item`
+    descendentes, junto com `position: relative` (para o marcador), quebra de linha
+    normal e a sobreposição de hover em `--rgb-secondary-08`.
+  - Fundo `--background`, sombra `--surface-shadow-md`. Compõe com `tab` e `item`.
+    Sem ícone → **não** declara Font Awesome. Testes de composição/tokens/status +
+    axe em `registry/new-york/ui/notification.test.tsx`.
+  - Conferido contra o UIKIT no Figma (nós `27:4192` e `87:11`), que mostram o
+    painel com cabeçalho de usuário, abas e as mensagens com marcador nos estados
+    default/hover/pressed/desabilitado.
 
 - **`modal` — Modal gov.br (geração 1).** Estende o Dialog do shadcn/ui (Radix
   Dialog) com a anatomia do `.br-modal` + scrim (extraída do `core.css`).
