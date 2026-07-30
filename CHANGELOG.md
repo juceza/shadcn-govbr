@@ -369,11 +369,25 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   (FAB) do `.br-magic-button` (extraído do `core.css`): anel de suporte
   (`--gray-5`, `--surface-shadow-md`, pill) envolvendo um botão circular
   (`--interactive-alternative`/`--color-dark`) com ícone.
-  - **Tamanhos:** `small`/`medium`/`large` (anel e botão via spacing tokens).
+  - **Tamanhos:** `small`/`medium`/`large`, escolhidos pelos tokens do DS
+    (`--magic-size`/`--magic-support-size` e os pares `--magic-*`/
+    `--magic-support-*`), servidos no anel e apenas consumidos pelas partes — o
+    anel é feito de **padding** `(suporte − botão) / 2`, como no `.br-magic-button`,
+    e vive na camada `--magic-z-index` (`--z-index-layer-1`).
+  - **Formatos:** `circle` (padrão, o `.br-button.circle` do DS) e **pílula com
+    rótulo** (`circle={false}`), que o UIKIT também desenha — a largura deixa de
+    ser travada para o rótulo poder crescer, com o texto em
+    `--font-size-scale-up-02`/semibold e o ícone em `--icon-size-lg`.
+  - **Estados:** hover **e pressed** por sobreposição (rgba de `--color-dark` nas
+    opacidades `--hover`/`--pressed`), com o seletor `:not(:disabled)`; foco
+    tracejado dourado **fora do anel** (`--focus-offset` = metade da folga + 4px,
+    a fórmula do DS); `disabled` com `--disabled`.
   - **Icon-agnóstico:** o ícone vem como `children` → **não** declara Font
-    Awesome. Como é só-ícone, exige `aria-label`. Hover por sobreposição e foco
-    tracejado dourado. Testes de comportamento + axe em
+    Awesome. No formato circular, exige `aria-label`. Testes de
+    comportamento/tokens/formato + axe em
     `registry/new-york/ui/magic-button.test.tsx`.
+  - Conferido contra o UIKIT no Figma (nó `20:32`), que desenha os dois formatos
+    (pílula com rótulo e circular) nos estados default/hover/desabilitado.
 
 - **`loading` — Loading gov.br (geração 1).** Indicador de carregamento
   (`.br-loading`, extraído do `core.css`).

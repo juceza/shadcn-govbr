@@ -381,6 +381,10 @@ function MagicButtonDemo() {
       <MagicButton size="large" aria-label="Voltar ao topo">
         <FontAwesomeIcon icon={faChevronUp} aria-hidden="true" />
       </MagicButton>
+      <MagicButton circle={false}>
+        <FontAwesomeIcon icon={faChevronUp} aria-hidden="true" />
+        Voltar ao topo
+      </MagicButton>
     </DemoRow>
   )
 }
