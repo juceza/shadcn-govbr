@@ -88,11 +88,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     título/fechar), `MenuHeader`, `MenuBody` (`<nav><ul>`), `MenuItem`
     (composável por `asChild`, com slots `icon`/`support`), `MenuFolder`
     (submenu **colapsável** via `<details>`/`<summary>` nativos, seta que gira e
-    fundo alternativo `--gray-2`) e `MenuFooter`.
+    fundo alternativo `--menu-background-submenu`) e `MenuFooter`.
+  - **Tokens do DS:** o bloco do `.br-menu` fica servido no scrim e no painel
+    (irmãos no Portal do Radix, sem ancestral comum): `--menu-zindex`,
+    `--menu-background-submenu`, `--menu-logo` (a logo do título respeita os 40px)
+    e `--menu-item-small/medium/large`, com a prop **`density`** escolhendo o
+    `--menu-item-padding` que as linhas consomem.
+  - **Estados da linha:** `active` (o `a.menu-item.active` do DS, e a linha
+    destacada no UIKIT) pinta o fundo com `--active` e troca a tinta interativa
+    para a clara, levando o foco para o dourado de fundo escuro, com
+    `aria-current="page"`; `disabled` aplica `--disabled` e corta os eventos dos
+    filhos, como o `.menu-item:disabled`.
   - **Acessibilidade:** diálogo rotulado pelo título, fecha por botão/Escape,
     ícones decorativos com `aria-hidden`, foco tracejado. Embute ícones
     (chevron/fechar) → **declara Font Awesome**. Testes de abertura/navegação/
-    colapso/Escape + axe em `registry/new-york/ui/menu.test.tsx`. Base do Header.
+    colapso/Escape/estados + axe em `registry/new-york/ui/menu.test.tsx`. Base do
+    Header.
+  - Conferido contra o UIKIT no Figma (nó `118:100`). Duas notas: o UIKIT desenha
+    o painel como uma gaveta de ~40% da viewport, mas o `core.css` não dá largura
+    ao `.menu-panel` (`flex: 1` dentro de um container `inset: 0`) — seguimos o
+    core, como já estava decidido; e as variantes `push` e `contextual` (esta com
+    a barra de título azul do UIKIT) seguem fora desta geração.
 
 - **`footer` — Footer gov.br (geração 1).** Rodapé de página (`.br-footer`,
   extraído do `core.css`) como shell de composição: `Footer`

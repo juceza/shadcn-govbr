@@ -154,9 +154,13 @@ function MenuDemo() {
         <MenuBody>
           <MenuItem
             href="#menu"
+            active
             icon={<FontAwesomeIcon icon={faHouse} aria-hidden="true" />}
           >
             Início
+          </MenuItem>
+          <MenuItem href="#menu" disabled>
+            Em manutenção
           </MenuItem>
           <MenuFolder
             title="Serviços"

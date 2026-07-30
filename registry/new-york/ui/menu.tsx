@@ -35,6 +35,28 @@ type MenuContentProps = React.ComponentProps<typeof DialogPrimitive.Content> & {
   title?: React.ReactNode
   showClose?: boolean
   closeLabel?: string
+  /**
+   * Densidade das linhas (`--menu-item-small/medium/large` do DS): o `.br-menu`
+   * serve os três valores e escolhe um em `--menu-item-padding`.
+   */
+  density?: "small" | "medium" | "large"
+}
+
+// Bloco de tokens do .br-menu. Fica no scrim e no painel porque, no Radix, eles
+// são irmãos dentro do Portal — não há ancestral comum onde declarar.
+const menuTokens = [
+  "[--menu-zindex:var(--z-index-layer-3)]",
+  "[--menu-background-submenu:var(--gray-2)]",
+  "[--menu-logo:40px]",
+  "[--menu-item-small:var(--spacing-scale-base)]",
+  "[--menu-item-medium:var(--spacing-scale-2x)]",
+  "[--menu-item-large:var(--spacing-scale-3x)]",
+].join(" ")
+
+const densityToken: Record<"small" | "medium" | "large", string> = {
+  small: "[--menu-item-padding:var(--menu-item-small)]",
+  medium: "[--menu-item-padding:var(--menu-item-medium)]",
+  large: "[--menu-item-padding:var(--menu-item-large)]",
 }
 
 function MenuContent({
@@ -43,6 +65,7 @@ function MenuContent({
   title = "Menu",
   showClose = true,
   closeLabel = "Fechar menu",
+  density = "medium",
   ...props
 }: MenuContentProps) {
   return (
@@ -50,7 +73,8 @@ function MenuContent({
       <DialogPrimitive.Overlay
         data-slot="menu-scrim"
         className={cn(
-          "fixed inset-0 z-[var(--z-index-layer-3)]",
+          menuTokens,
+          "fixed inset-0 z-[var(--menu-zindex)]",
           "bg-[var(--surface-overlay-scrim)]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out",
           "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0"
@@ -65,7 +89,10 @@ function MenuContent({
         // Escape vêm do Radix Dialog. (As variantes com largura própria — `push`/
         // `contextual` — não fazem parte desta geração.)
         className={cn(
-          "fixed inset-0 z-[calc(var(--z-index-layer-3)+1)] flex h-screen w-full flex-col",
+          menuTokens,
+          densityToken[density],
+          "fixed inset-0 z-[calc(var(--menu-zindex)+1)] flex h-screen w-full flex-col",
+          "[--focus-offset:calc(var(--spacing-scale-half)*-1)]",
           "bg-[var(--background)]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out",
           "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
@@ -76,7 +103,8 @@ function MenuContent({
         <MenuHeader>
           <DialogPrimitive.Title
             data-slot="menu-title"
-            className="flex flex-1 items-center [font-weight:var(--font-weight-semi-bold)]"
+            // A logo no título respeita --menu-logo (40px), como no DS.
+            className="flex flex-1 items-center [font-weight:var(--font-weight-semi-bold)] [&_img]:max-h-[var(--menu-logo)]"
           >
             {title}
           </DialogPrimitive.Title>
@@ -143,6 +171,10 @@ type MenuItemProps = React.ComponentProps<"a"> & {
   icon?: React.ReactNode
   // Slot de apoio à direita (badge, seta etc.).
   support?: React.ReactNode
+  /** Linha corrente (`a.menu-item.active` do DS): fundo --active e tinta clara. */
+  active?: boolean
+  /** Linha desabilitada: --disabled e sem eventos, como o `.menu-item:disabled`. */
+  disabled?: boolean
 }
 
 // .menu-item: linha com ícone + conteúdo (+ apoio). Composável via asChild
@@ -152,6 +184,8 @@ function MenuItem({
   asChild = false,
   icon,
   support,
+  active = false,
+  disabled = false,
   children,
   ...props
 }: MenuItemProps) {
@@ -160,15 +194,30 @@ function MenuItem({
     <li className="m-0">
       <Comp
         data-slot="menu-item"
+        data-active={active || undefined}
+        aria-disabled={disabled || undefined}
+        aria-current={active ? "page" : undefined}
         className={cn(
           "flex w-full items-center bg-transparent text-left",
-          "px-[var(--spacing-scale-2x)] py-[var(--spacing-scale-2x)]",
+          // O padding da linha vem de --menu-item-padding (a densidade do DS).
+          "p-[var(--menu-item-padding)]",
           "text-[color:var(--interactive)] no-underline",
           "transition-[background-image] [transition-duration:var(--duration-fast)]",
           "hover:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]",
           "outline-none focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
-          "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:calc(var(--spacing-scale-half)*-1)]",
+          "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",
           "focus-visible:[outline-color:var(--focus-color)]",
+          // Linha corrente: o DS troca a tinta interativa para a clara e pinta o
+          // fundo com --active; o foco também vai para o dourado do fundo escuro.
+          active && [
+            "bg-[var(--active)]",
+            "[--interactive:var(--color-dark)] [--interactive-rgb:var(--color-dark-rgb)]",
+            "focus-visible:[outline-color:var(--focus-color-dark)]",
+          ],
+          // Desabilitada: --disabled e nada de eventos nos filhos.
+          "aria-disabled:cursor-not-allowed aria-disabled:[opacity:var(--disabled)]",
+          "aria-disabled:[&_*]:pointer-events-none",
+          "disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]",
           className
         )}
         {...props}
@@ -222,7 +271,7 @@ function MenuFolder({
           data-slot="menu-folder-trigger"
           className={cn(
             "flex cursor-pointer list-none items-center",
-            "px-[var(--spacing-scale-2x)] py-[var(--spacing-scale-2x)]",
+            "p-[var(--menu-item-padding)]",
             "text-[color:var(--interactive)]",
             "outline-none focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
             "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:calc(var(--spacing-scale-half)*-1)]",
@@ -244,8 +293,8 @@ function MenuFolder({
         </summary>
         <ul
           data-slot="menu-folder-list"
-          // Submenu com fundo alternativo do DS (--menu-background-submenu = gray-2).
-          className="m-0 list-none bg-[var(--gray-2)] p-0 [&_[data-slot=menu-item]]:pl-[var(--spacing-scale-5x)]"
+          // Submenu com o fundo alternativo do DS (--menu-background-submenu).
+          className="m-0 list-none bg-[var(--menu-background-submenu)] p-0 [&_[data-slot=menu-item]]:pl-[var(--spacing-scale-5x)]"
         >
           {children}
         </ul>

@@ -282,7 +282,7 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu gov.br",
-      "description": "Menu de navegação (drawer) do Design System gov.br (geração 1): estende o Dialog do shadcn (Radix) como painel lateral deslizante com scrim, foco preso e Escape; header/body/footer, itens (asChild) e pastas colapsáveis (<details>). Embute ícones (Font Awesome). Base do Header.",
+      "description": "Menu de navegação do Design System gov.br (geração 1): estende o Dialog do shadcn (Radix) como painel de tela cheia sobre scrim, com foco preso e Escape; header/body/footer, itens (asChild) com estados active (--active com tinta clara) e disabled, pastas colapsáveis (<details>) e densidade small/medium/large pelo token --menu-item-padding. Embute ícones (Font Awesome). Base do Header.",
       "dependencies": [
         "@radix-ui/react-dialog",
         "@radix-ui/react-slot",

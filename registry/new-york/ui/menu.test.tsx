@@ -73,6 +73,61 @@ describe("Menu (shadcn-govbr)", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
+  it("a linha corrente usa --active com a tinta clara do DS", async () => {
+    render(
+      <Menu defaultOpen>
+        <MenuContent title="Navegação">
+          <MenuBody>
+            <MenuItem href="/inicio" active>
+              Início
+            </MenuItem>
+          </MenuBody>
+        </MenuContent>
+      </Menu>
+    )
+    const link = await screen.findByRole("link", { name: "Início" })
+    expect(link).toHaveAttribute("data-active", "true")
+    expect(link).toHaveAttribute("aria-current", "page")
+    expect(link.className).toContain("bg-[var(--active)]")
+    expect(link.className).toContain("[--interactive:var(--color-dark)]")
+  })
+
+  it("a linha desabilitada usa --disabled e bloqueia eventos", async () => {
+    render(
+      <Menu defaultOpen>
+        <MenuContent title="Navegação">
+          <MenuBody>
+            <MenuItem href="/inicio" disabled>
+              Início
+            </MenuItem>
+          </MenuBody>
+        </MenuContent>
+      </Menu>
+    )
+    const link = await screen.findByRole("link", { name: "Início" })
+    expect(link).toHaveAttribute("aria-disabled", "true")
+    expect(link.className).toContain("aria-disabled:[opacity:var(--disabled)]")
+  })
+
+  it("a densidade escolhe o --menu-item-padding do DS", async () => {
+    render(
+      <Menu defaultOpen>
+        <MenuContent title="Navegação" density="large">
+          <MenuBody>
+            <MenuItem href="/inicio">Início</MenuItem>
+          </MenuBody>
+        </MenuContent>
+      </Menu>
+    )
+    const painel = await screen.findByRole("dialog")
+    expect(painel.className).toContain(
+      "[--menu-item-padding:var(--menu-item-large)]"
+    )
+    expect(painel.className).toContain("[--menu-item-large:var(--spacing-scale-3x)]")
+    const link = screen.getByRole("link", { name: "Início" })
+    expect(link.className).toContain("p-[var(--menu-item-padding)]")
+  })
+
   it("não tem violações de acessibilidade quando aberto", async () => {
     const { baseElement } = render(<Sample defaultOpen />)
     expect(await axe(baseElement)).toHaveNoViolations()
