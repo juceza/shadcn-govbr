@@ -528,18 +528,40 @@ function StepDemo() {
 
 function WizardDemo() {
   return (
-    <Wizard
-      steps={["Dados", "Endereço", "Revisão"]}
-      className="w-full max-w-[560px]"
-    >
-      <WizardProgress />
-      <WizardPanels>
-        <WizardPanel>Informe nome e CPF.</WizardPanel>
-        <WizardPanel>Informe CEP e logradouro.</WizardPanel>
-        <WizardPanel>Confira os dados e conclua.</WizardPanel>
-      </WizardPanels>
-      <WizardActions />
-    </Wizard>
+    <div className="flex w-full flex-col gap-[var(--spacing-scale-4x)]">
+      <DemoRow titulo="Horizontal">
+        <Wizard
+          steps={["Dados", "Endereço", "Revisão", { label: "Envio", disabled: true }]}
+          onCancel={() => {}}
+          className="w-full max-w-[720px]"
+        >
+          <WizardProgress />
+          <WizardPanels>
+            <WizardPanel>Informe nome e CPF.</WizardPanel>
+            <WizardPanel>Informe CEP e logradouro.</WizardPanel>
+            <WizardPanel>Confira os dados e conclua.</WizardPanel>
+            <WizardPanel>Acompanhe o envio.</WizardPanel>
+          </WizardPanels>
+          <WizardActions />
+        </Wizard>
+      </DemoRow>
+      <DemoRow titulo="Vertical">
+        <Wizard
+          steps={["Dados", "Endereço", "Revisão"]}
+          orientation="vertical"
+          onCancel={() => {}}
+          className="w-full max-w-[720px]"
+        >
+          <WizardProgress />
+          <WizardPanels>
+            <WizardPanel>Informe nome e CPF.</WizardPanel>
+            <WizardPanel>Informe CEP e logradouro.</WizardPanel>
+            <WizardPanel>Confira os dados e conclua.</WizardPanel>
+          </WizardPanels>
+          <WizardActions />
+        </Wizard>
+      </DemoRow>
+    </div>
   )
 }
 

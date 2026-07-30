@@ -1,20 +1,36 @@
-// Wizard — shadcn-govbr · geração 1
-// Fluxo multi-etapas do Design System gov.br (.br-wizard). Extraído do core.css;
-// estilo lastreado em token. Combina um indicador de progresso (marcadores
-// numerados: ativa = --active, concluídas = --interactive, futuras = borda), os
-// painéis (apenas o ativo é exibido) e a navegação (Voltar/Avançar/Concluir).
-// Números e botões de texto → sem Font Awesome. Ver CHANGELOG.md (item "wizard").
+// Wizard — shadcn-govbr · geração 2 (alinhado ao UIKIT do Figma)
+// Fluxo multi-etapas do Design System gov.br (.br-wizard). Anatomia conferida no
+// UIKIT (nó 84:2483 — variantes horizontal, vertical, mobile-horizontal e
+// mobile-vertical) e no
+// node_modules/@govbr-ds/core/dist/components/wizard/wizard.css + examples.html.
+// No UIKIT o progresso do wizard é o próprio componente `step` (nós 190:2872 /
+// 84:2281): aqui ele é composto a partir do item `step` do registry, e a
+// navegação a partir do item `button` — nada é reimplementado. A raiz serve os
+// tokens do wizard (--wizard-min-height, --wizard-max-height, --wizard-rail…) e
+// as partes apenas consomem. Ver CHANGELOG.md (item "wizard").
 "use client"
 
 import * as React from "react"
+import { faAngleLeft, faAngleRight } from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 import { cn } from "@/lib/utils"
+import { Button } from "@/registry/new-york/ui/button"
+import { Step, Steps } from "@/registry/new-york/ui/step"
+
+/** Etapa do wizard: só o rótulo, ou rótulo + situação desabilitada. */
+type WizardStepItem = string | { label: string; disabled?: boolean }
 
 type WizardContextValue = {
-  steps: string[]
+  steps: { label: string; disabled?: boolean }[]
   current: number
   setCurrent: (index: number) => void
+  orientation: "horizontal" | "vertical"
+  collapsed: boolean
   onFinish?: () => void
+  onCancel?: () => void
+  stepId: (index: number) => string
+  panelId: (index: number) => string
 }
 
 const WizardContext = React.createContext<WizardContextValue | null>(null)
@@ -25,13 +41,23 @@ function useWizard() {
   return ctx
 }
 
+function normalize(steps: WizardStepItem[]) {
+  return steps.map((s) => (typeof s === "string" ? { label: s } : s))
+}
+
 type WizardProps = React.ComponentProps<"div"> & {
-  steps: string[]
+  steps: WizardStepItem[]
   /** Etapa controlada (0-based). */
   step?: number
   defaultStep?: number
   onStepChange?: (index: number) => void
   onFinish?: () => void
+  /** Quando definido, exibe a ação "Cancelar" do DS no rodapé. */
+  onCancel?: () => void
+  /** `.br-wizard[vertical]`: progresso em trilho lateral. */
+  orientation?: "horizontal" | "vertical"
+  /** `.br-wizard[collapsed]`: progresso reduzido, sem os rótulos visíveis. */
+  collapsed?: boolean
 }
 
 function Wizard({
@@ -41,26 +67,63 @@ function Wizard({
   defaultStep = 0,
   onStepChange,
   onFinish,
+  onCancel,
+  orientation = "horizontal",
+  collapsed = false,
   children,
   ...props
 }: WizardProps) {
+  const uid = React.useId()
+  const items = React.useMemo(() => normalize(steps), [steps])
   const [internal, setInternal] = React.useState(defaultStep)
   const current = step ?? internal
   const setCurrent = React.useCallback(
     (index: number) => {
-      const clamped = Math.max(0, Math.min(steps.length - 1, index))
+      const clamped = Math.max(0, Math.min(items.length - 1, index))
       if (step === undefined) setInternal(clamped)
       onStepChange?.(clamped)
     },
-    [step, steps.length, onStepChange]
+    [step, items.length, onStepChange]
   )
+  const stepId = React.useCallback((index: number) => `${uid}-step-${index}`, [uid])
+  const panelId = React.useCallback((index: number) => `${uid}-panel-${index}`, [uid])
+  const vertical = orientation === "vertical"
 
   return (
-    <WizardContext.Provider value={{ steps, current, setCurrent, onFinish }}>
+    <WizardContext.Provider
+      value={{
+        steps: items,
+        current,
+        setCurrent,
+        orientation,
+        collapsed,
+        onFinish,
+        onCancel,
+        stepId,
+        panelId,
+      }}
+    >
       <div
         data-slot="wizard"
+        data-orientation={orientation}
+        data-collapsed={collapsed ? "" : undefined}
         className={cn(
-          "flex flex-col min-h-[300px] mb-[var(--spacing-scale-4x)]",
+          // Tokens do .br-wizard servidos na raiz (as partes só consomem). O DS
+          // fixa estas medidas sem lhes dar nome — aqui elas viram token.
+          "[--wizard-min-height:300px] [--wizard-max-height:800px]",
+          "[--wizard-progress-width:260px]",
+          "[--wizard-progress-mobile-width:110px]",
+          "[--wizard-progress-collapsed-width:60px]",
+          "[--wizard-rail:var(--wizard-progress-width)]",
+          "max-[576px]:[--wizard-rail:var(--wizard-progress-mobile-width)]",
+          collapsed && "[--wizard-rail:var(--wizard-progress-collapsed-width)]",
+          collapsed &&
+            "max-[576px]:[--wizard-rail:var(--wizard-progress-collapsed-width)]",
+          "min-h-[var(--wizard-min-height)] max-h-[var(--wizard-max-height)]",
+          "mb-[var(--spacing-scale-4x)] bg-[var(--background)]",
+          vertical
+            ? "grid grid-cols-[var(--wizard-rail)_1fr] [grid-template-rows:1fr_auto]"
+            : "flex flex-col",
           className
         )}
         {...props}
@@ -71,64 +134,75 @@ function Wizard({
   )
 }
 
-function WizardProgress({ className, ...props }: React.ComponentProps<"ol">) {
-  const { steps, current, setCurrent } = useWizard()
+type WizardProgressProps = Omit<React.ComponentProps<typeof Steps>, "children"> & {
+  /** Nome acessível da lista de etapas. */
+  label?: string
+}
+
+function WizardProgress({ className, label = "Progresso", ...props }: WizardProgressProps) {
+  const { steps, current, setCurrent, orientation, collapsed, stepId, panelId } =
+    useWizard()
+  const vertical = orientation === "vertical"
+  // O DS esconde o rótulo no modo reduzido (e no mobile) com display:none, o que
+  // apagaria o nome acessível do controle: aqui ele fica visualmente oculto, mas
+  // presente na árvore de acessibilidade.
+  // As classes são escritas por extenso (nada de template literal): o Tailwind
+  // varre o código-fonte e só gera o CSS das classes que enxerga literalmente.
+  const clipLabel = [
+    "[&_[data-slot=step-info]]:absolute",
+    "[&_[data-slot=step-info]]:h-0",
+    "[&_[data-slot=step-info]]:w-0",
+    "[&_[data-slot=step-info]]:overflow-hidden",
+    "[&_[data-slot=step-info]]:p-0",
+  ]
+  const clipLabelOnMobile = [
+    "max-[576px]:[&_[data-slot=step-info]]:absolute",
+    "max-[576px]:[&_[data-slot=step-info]]:h-0",
+    "max-[576px]:[&_[data-slot=step-info]]:w-0",
+    "max-[576px]:[&_[data-slot=step-info]]:overflow-hidden",
+    "max-[576px]:[&_[data-slot=step-info]]:p-0",
+  ]
+
   return (
-    <ol
+    <Steps
       data-slot="wizard-progress"
-      aria-label="Progresso"
+      currentStep={current}
+      orientation={orientation}
+      labelPosition={vertical ? "left" : "bottom"}
+      aria-label={label}
       className={cn(
-        "m-0 grid list-none p-[var(--spacing-scale-2x)]",
-        "grid-cols-[repeat(auto-fit,minmax(0,1fr))]",
-        "bg-[var(--background-alternative)]",
+        "bg-[var(--background-alternative)] p-[var(--spacing-scale-2x)]",
+        vertical
+          ? [
+              "row-span-2 overflow-x-hidden overflow-y-auto",
+              "[border-right-width:var(--surface-width-sm)]",
+              "[border-right-style:solid]",
+              "[border-right-color:var(--border-color)]",
+            ]
+          : [
+              "overflow-x-auto overflow-y-hidden",
+              "[border-bottom-width:var(--surface-width-sm)]",
+              "[border-bottom-style:solid]",
+              "[border-bottom-color:var(--border-color)]",
+            ],
+        clipLabelOnMobile,
+        collapsed && clipLabel,
         className
       )}
       {...props}
     >
-      {steps.map((label, index) => {
-        const state =
-          index < current ? "completed" : index === current ? "active" : "upcoming"
-        return (
-          <li
-            key={index}
-            data-state={state}
-            aria-current={state === "active" ? "step" : undefined}
-            className="relative flex flex-col items-center text-center gap-[var(--spacing-scale-base)]"
-          >
-            {index < steps.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="absolute left-1/2 top-[calc(var(--spacing-scale-5x)/2)] z-[1] h-[var(--surface-width-sm)] w-full bg-[var(--interactive)]"
-              />
-            )}
-            <button
-              type="button"
-              onClick={() => setCurrent(index)}
-              aria-label={`Etapa ${index + 1}: ${label}`}
-              className={cn(
-                "relative z-[2] inline-flex size-[var(--spacing-scale-5x)] items-center justify-center rounded-full cursor-pointer",
-                "[font-size:var(--font-size-scale-up-03)] [font-weight:var(--font-weight-medium)]",
-                "[border:var(--surface-width-sm)_solid_var(--interactive)]",
-                "transition-colors [transition-duration:var(--duration-fast)]",
-                "outline-none focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
-                "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",
-                "focus-visible:[outline-color:var(--focus-color)]",
-                state === "upcoming" && "bg-[var(--background)] text-[var(--interactive)]",
-                state === "completed" &&
-                  "bg-[var(--interactive)] text-[var(--background)]",
-                state === "active" &&
-                  "bg-[var(--active)] [border-color:var(--active)] text-[var(--background)]"
-              )}
-            >
-              {index + 1}
-            </button>
-            <span className="text-[var(--color)] [font-size:var(--font-size-scale-base)]">
-              {label}
-            </span>
-          </li>
-        )
-      })}
-    </ol>
+      {steps.map((item, index) => (
+        <Step
+          key={index}
+          id={stepId(index)}
+          aria-controls={panelId(index)}
+          disabled={item.disabled}
+          onSelect={setCurrent}
+        >
+          {item.label}
+        </Step>
+      ))}
+    </Steps>
   )
 }
 
@@ -137,8 +211,11 @@ function WizardPanels({ className, children, ...props }: React.ComponentProps<"d
   const panels = React.Children.toArray(children)
   return (
     <div
-      data-slot="wizard-panels"
-      className={cn("flex-1 py-[var(--spacing-scale-2x)]", className)}
+      data-slot="wizard-form"
+      className={cn(
+        "relative flex min-h-0 flex-1 overflow-hidden bg-[var(--background)]",
+        className
+      )}
       {...props}
     >
       {panels.map((child, index) =>
@@ -164,16 +241,48 @@ function WizardPanel({
   active = false,
   ...props
 }: WizardPanelProps) {
+  const { stepId, panelId } = useWizard()
+  const ref = React.useRef<HTMLElement>(null)
+  const mounted = React.useRef(false)
+
+  // O DS move o foco para o conteúdo do painel ao trocar de etapa — mas não na
+  // montagem inicial, que roubaria o foco da página.
+  React.useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true
+      return
+    }
+    if (active) ref.current?.focus()
+  }, [active])
+
   return (
     <section
+      ref={ref}
       data-slot="wizard-panel"
-      role="tabpanel"
-      aria-label={`Etapa ${index + 1}`}
+      role="region"
+      id={panelId(index)}
+      aria-labelledby={stepId(index)}
       hidden={!active}
-      className={cn("outline-none", className)}
+      tabIndex={-1}
+      className={cn(
+        "flex w-full flex-col overflow-x-hidden overflow-y-auto outline-none",
+        "p-[var(--spacing-scale-2x)]",
+        "focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
+        "focus-visible:[outline-width:var(--focus-width)]",
+        "focus-visible:[outline-offset:var(--focus-offset)]",
+        "focus-visible:[outline-color:var(--focus-color)]",
+        className
+      )}
       {...props}
     />
   )
+}
+
+type WizardActionsProps = React.ComponentProps<"div"> & {
+  backLabel?: string
+  nextLabel?: string
+  finishLabel?: string
+  cancelLabel?: string
 }
 
 function WizardActions({
@@ -181,62 +290,72 @@ function WizardActions({
   backLabel = "Voltar",
   nextLabel = "Avançar",
   finishLabel = "Concluir",
+  cancelLabel = "Cancelar",
+  children,
   ...props
-}: React.ComponentProps<"div"> & {
-  backLabel?: string
-  nextLabel?: string
-  finishLabel?: string
-}) {
-  const { steps, current, setCurrent, onFinish } = useWizard()
+}: WizardActionsProps) {
+  const { steps, current, setCurrent, onFinish, onCancel } = useWizard()
   const isFirst = current === 0
   const isLast = current === steps.length - 1
+  const advanceLabel = isLast ? finishLabel : nextLabel
 
-  const buttonBase = cn(
-    "inline-flex h-[var(--spacing-scale-5x)] items-center justify-center cursor-pointer",
-    "rounded-[var(--surface-rounder-pill)] px-[var(--spacing-scale-3x)]",
-    "[font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-semi-bold)]",
-    "transition-[background-image] [transition-duration:var(--duration-fast)]",
-    "outline-none focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
-    "focus-visible:[outline-width:var(--focus-width)] focus-visible:[outline-offset:var(--focus-offset)]",
-    "focus-visible:[outline-color:var(--focus-color)]",
-    "disabled:cursor-not-allowed disabled:[opacity:var(--disabled)]"
-  )
+  // Abaixo de 576px o UIKIT troca "Voltar"/"Avançar" por botões circulares com
+  // as setas — o rótulo some da tela, mas continua como nome acessível.
+  const responsiveCircle =
+    "max-[576px]:aspect-square max-[576px]:px-0 max-[576px]:rounded-full"
 
   return (
     <div
       data-slot="wizard-actions"
       className={cn(
-        "flex items-center justify-between gap-[var(--spacing-scale-2x)] py-[var(--spacing-scale-2x)]",
+        "flex flex-wrap items-center justify-end",
+        "gap-[var(--spacing-scale-3x)] p-[var(--spacing-scale-2x)]",
+        "bg-[var(--background-alternative)]",
+        "[border-top-width:var(--surface-width-sm)] [border-top-style:solid]",
+        "[border-top-color:var(--border-color)]",
         className
       )}
       {...props}
     >
-      <button
-        type="button"
-        onClick={() => setCurrent(current - 1)}
+      {onCancel && (
+        <Button
+          data-slot="wizard-cancel"
+          variant="tertiary"
+          onClick={onCancel}
+          className="mr-auto"
+        >
+          {cancelLabel}
+        </Button>
+      )}
+      <Button
+        data-slot="wizard-prev"
+        variant="secondary"
+        aria-label={backLabel}
         disabled={isFirst}
-        className={cn(
-          buttonBase,
-          "border-0 bg-transparent text-[var(--interactive)]",
-          "enabled:hover:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]"
-        )}
+        onClick={() => setCurrent(current - 1)}
+        className={responsiveCircle}
       >
-        {backLabel}
-      </button>
-      <button
-        type="button"
+        <span aria-hidden="true" className="hidden max-[576px]:inline-flex">
+          <FontAwesomeIcon icon={faAngleLeft} />
+        </span>
+        <span className="max-[576px]:hidden">{backLabel}</span>
+      </Button>
+      <Button
+        data-slot="wizard-next"
+        variant="primary"
+        aria-label={advanceLabel}
         onClick={() => (isLast ? onFinish?.() : setCurrent(current + 1))}
-        className={cn(
-          buttonBase,
-          "border-0 bg-[var(--interactive-light)] text-[var(--color-dark)]",
-          "[--interactive-rgb:var(--color-dark-rgb)]",
-          "enabled:hover:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]"
-        )}
+        className={responsiveCircle}
       >
-        {isLast ? finishLabel : nextLabel}
-      </button>
+        <span aria-hidden="true" className="hidden max-[576px]:inline-flex">
+          <FontAwesomeIcon icon={faAngleRight} />
+        </span>
+        <span className="max-[576px]:hidden">{advanceLabel}</span>
+      </Button>
+      {children}
     </div>
   )
 }
 
 export { Wizard, WizardProgress, WizardPanels, WizardPanel, WizardActions }
+export type { WizardProps, WizardPanelProps, WizardActionsProps, WizardStepItem }

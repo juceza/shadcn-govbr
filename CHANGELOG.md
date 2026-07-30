@@ -24,6 +24,74 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- **`wizard` (geração 2):** alinhado ao UIKIT (nó `84:2483` — variantes
+  `horizontal`, `vertical`, `mobile-horizontal` e `mobile-vertical`) e ao
+  `wizard.css`/`wizard.js` do core. A mudança de fundo é que **o progresso
+  deixou de ser markup próprio**: no UIKIT o topo do wizard é o próprio
+  componente **`step`** (instâncias dos nós `190:2872` / `84:2281`), então o
+  `WizardProgress` passou a compor `Steps`/`Step` do registry, e o rodapé passou
+  a compor `Button`. A raiz **serve os tokens** do `.br-wizard`
+  (`--wizard-min-height`, `--wizard-max-height`, `--wizard-progress-width`,
+  `--wizard-progress-mobile-width`, `--wizard-progress-collapsed-width` e o
+  `--wizard-rail` resolvido), e as partes só consomem. Correções e ganhos:
+  - **o estado "concluída" era invenção nossa** e saiu. O DS só conhece a etapa
+    **atual** (`--active`) e a **desabilitada** (`--disabled`); no UIKIT as
+    etapas anteriores e as futuras são desenhadas iguais. A situação de
+    conclusão, quando existir, é o selo `data-alert="success"` do `step` — a
+    mesma correção feita no item `step`;
+  - entrou a prop **`orientation`** (`.br-wizard[vertical]`): trilho lateral de
+    260px com os rótulos à esquerda, e o rodapé ao lado do trilho, na coluna do
+    conteúdo — exatamente o que o UIKIT desenha;
+  - entrou a prop **`collapsed`** (`.br-wizard[collapsed]`), que reduz o trilho
+    e recolhe os rótulos;
+  - entrou a ação **"Cancelar"** (`.wizard-btn-canc`), que existe nas quatro
+    variantes do UIKIT e não existia aqui. Ela só aparece quando `onCancel` é
+    passado;
+  - **responsivo:** abaixo de 576px os rótulos das etapas somem e
+    "Voltar"/"Avançar" viram **botões circulares com as setas**
+    (`angle-left`/`angle-right`), como nas variantes mobile do UIKIT. Por isso o
+    item passou a declarar Font Awesome (que já vinha junto pelo `step`);
+  - o shorthand `[border:…]` — que o tailwind-merge não resolve — não foi usado:
+    as bordas do trilho e do rodapé são **longhands**;
+  - o `steps` aceita `{ label, disabled }` além de `string`, para a etapa
+    desabilitada do DS;
+  - a11y: a etapa atual continua com `aria-current="step"` (agora também
+    `aria-selected`), cada etapa aponta o painel por `aria-controls`, cada painel
+    é uma **região rotulada pela etapa** (`aria-labelledby`) e o **foco vai para
+    o painel** a cada troca de etapa — o `setFocusOnFirstElementPanel` do
+    `wizard.js` —, menos na montagem inicial. Os botões de navegação levam
+    `aria-label` fixo (o rótulo some da tela no mobile, o nome acessível não) e
+    os ícones são decorativos (`aria-hidden`).
+
+  **Divergências entre as fontes, e a escolha:**
+  - **Progresso: `step` (UIKIT) × markup próprio (core).** O `wizard.css` não
+    usa `.br-step` — ele redesenha os círculos e a linha em
+    `.wizard-progress-btn::before/::after`. O UIKIT, ao contrário, instancia o
+    componente `step`. Escolhemos o **UIKIT**, porque é a regra do projeto:
+    estender o item existente em vez de manter uma cópia do mesmo desenho.
+  - **ARIA: `listbox`/`option` × `tablist`/`tab`/`tabpanel`.** O core usa
+    `role="tablist"`, `role="tab"` e `role="tabpanel"`. Reaproveitar o `step`
+    traz o `listbox`/`option` que aquele item passou a servir na geração 2, e
+    misturar os dois produziria um `tab` sem `tablist` (violação de
+    `aria-required-parent`). Ficamos com **`listbox`/`option`**, e os painéis
+    viraram `role="region"` rotuladas pela etapa — nome acessível garantido e
+    sem `tabpanel` órfão.
+  - **Breakpoint: 991px (core) × 576px (projeto/UIKIT).** O `wizard.css` quebra
+    em `max-width: 991px`, um resquício de grade Bootstrap que não é breakpoint
+    do DS; os quadros mobile do UIKIT têm 480px de largura. Ficamos com
+    **576px**, o breakpoint do DS já usado no resto do registry.
+  - **Rodapé no mobile: circular (UIKIT) × bloco de largura total (core).** O
+    core empilha os botões a 90% de largura; o UIKIT 4.2.0 desenha botões
+    circulares com seta. Ficamos com o **UIKIT**, que é a versão mais nova.
+  - **Fundo do trilho/rodapé:** `--background-alternative` (`gray-5`, do core) —
+    o UIKIT pinta `gray-01`, que não tem token exposto no `core.css`.
+
+  **Fora desta geração:** a rolagem por gesto (o `Swipe` do `wizard.js`), o
+  recolher/expandir automático do trilho por toque, a animação de deslize entre
+  painéis (`slide-left`, e o `style.left` que o `wizard.js` escreve inline — o
+  projeto não usa tamanho travado em `style`) e a superfície escura
+  (`.br-wizard.inverted`), que o UIKIT não desenha para este componente.
+
 - **`upload` (geração 2):** alinhado ao UIKIT (nó `75:736` — estados `default`,
   `upload` (arrastando), `hover`, `pressed`, `loading`, `sucess`, `danger` e
   `disabled`) e ao `upload.css`/`upload.js` do core. A raiz passou a **servir os

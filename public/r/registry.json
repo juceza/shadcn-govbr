@@ -581,12 +581,21 @@
       "name": "wizard",
       "type": "registry:ui",
       "title": "Wizard gov.br",
-      "description": "Fluxo multi-etapas do Design System gov.br (geração 1): indicador de progresso (marcadores numerados navegáveis), painéis (apenas o ativo visível) e navegação Voltar/Avançar/Concluir. Números e botões de texto (sem Font Awesome); controlado ou não.",
+      "description": "Fluxo multi-etapas do Design System gov.br (geração 2): progresso composto com o item `step` (etapa atual em --active, etapas desabilitadas, linha conectora), painéis roláveis com foco movido a cada troca de etapa e rodapé de navegação Cancelar/Voltar/Avançar/Concluir com o item `button`. Orientação horizontal ou vertical, modo reduzido (sem rótulos) e, abaixo de 576px, navegação em botões circulares com setas. Controlado ou não.",
       "files": [
         {
           "path": "registry/new-york/ui/wizard.tsx",
           "type": "registry:ui"
         }
+      ],
+      "dependencies": [
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/step.json",
+        "https://juceza.github.io/shadcn-govbr/r/button.json"
       ]
     },
     {
