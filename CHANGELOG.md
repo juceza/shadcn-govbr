@@ -27,6 +27,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **`step`:** `StepProps` passa a omitir o `onSelect` do DOM, que conflitava com
   o `onSelect(index)` do componente. Só tipagem — sem mudança de comportamento.
 
+- **`tabs` (geração 2):** alinhado ao UIKIT e ao `tab.css` — a raiz passou a
+  servir os tokens de densidade do DS (o `cva` interno saiu, e com ele a
+  dependência `class-variance-authority`), o shorthand `[border-bottom:…]`
+  virou longhands, entraram o estado **pressed** e a barra de rolagem do
+  `.tab-nav`, e o item ganhou `icon`, `count`/`countLabel`, `counter` e
+  `inverted`. Sem quebra de API: `size` e a composição
+  `Tabs`/`TabsList`/`TabsTrigger`/`TabsContent` continuam iguais. Detalhes na
+  entrada do item, abaixo.
+
 - **`switch` (geração 2):** alinhado ao UIKIT e ao `switch.css` — a raiz passou a
   servir os tokens de medida do DS, entraram hover/pressed por gradiente na cor
   do estado, o foco virou borda `--focus` + anel (não mais outline tracejado), e
@@ -236,17 +245,88 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - Sem ícone → **não** declara Font Awesome. Testes de estrutura/semântica +
     axe em `registry/new-york/ui/table.test.tsx`.
 
-- **`tabs` — Tabs gov.br (geração 1).** Estende o Tabs do shadcn/ui (Radix Tabs)
-  com a anatomia do `.br-tab` (extraída do `core.css`).
-  - **Estrutura:** `Tabs` (Root, com `size`), `TabsList`, `TabsTrigger`,
-    `TabsContent`.
-  - **Anatomia gov.br:** navegação com borda inferior (`--border-color`); aba
-    **ativa** com borda inferior de 4px e cor `--active`; hover por sobreposição;
-    foco tracejado dourado interno; tamanhos `small`/`medium`/`large`.
-  - **Acessibilidade herdada do Radix:** `tablist`/`tab`/`tabpanel`,
-    `aria-selected` e navegação por teclado. Sem ícone → **não** declara Font
-    Awesome. Testes de troca/teclado/disabled + axe em
+- **`tabs` — Tabs gov.br (geração 2).** Abas (`.br-tab`), conferidas contra o
+  UIKIT no Figma (nós `78:888` — a tab montada — e `78:852` — o `tab-item` nas
+  oito combinações `horizontal`/`vertical` × `default`/`hover`/`pressed`/
+  `activated`) e contra o `components/tab/tab.css` + `examples.html` do
+  `@govbr-ds/core`. Estende o Tabs do shadcn/ui (Radix Tabs) — a navegação por
+  setas continua sendo a do Radix (padrão WAI-ARIA).
+  - **Estrutura:** `Tabs` (Root, com `size`/`counter`/`inverted`), `TabsList`,
+    `TabsTrigger` (com `icon`/`count`/`countLabel`), `TabsContent`.
+  - **Tokens na raiz:** a raiz passou a **servir** os tokens do `.br-tab`
+    (`--tab-padding`, `--tab-small`/`--tab-medium`/`--tab-large` → `--tab-size`,
+    além de `--tab-gap`, `--tab-direction`, `--tab-active-border`,
+    `--tab-active-color` e `--tab-counter-offset`) e as partes só consomem.
+    Sumiu o `cva` de padding que vivia no `TabsTrigger` lendo o tamanho por
+    contexto — e, com ele, a dependência `class-variance-authority`.
+  - **Shorthand de borda eliminado:** `[border-bottom:…]` na lista e no gatilho
+    virou `border-bottom-width`/`-style`/`-color` separados, porque o
+    tailwind-merge não resolve o shorthand e ele vazava para quem tentasse
+    sobrescrever a borda via `className`. A espessura da lista é
+    `--surface-width-sm` (1px) e a do indicador é `--surface-width-lg` (4px) —
+    os tokens que valem exatamente os literais do `tab.css`.
+  - **Estados novos:** **pressed** por sobreposição de gradiente
+    (`rgba(var(--color-rgb), var(--pressed))`), que o UIKIT desenha (overlay a
+    45%) e o `tab.css` esqueceu de publicar; o **foco** passou a usar o
+    `--focus-offset` do próprio DS (`calc(var(--spacing-scale-half) * -1)`) e a
+    cor `--focus` (não `--focus-color`), para que o `inverted` o remapeie.
+  - **API nova:**
+    - `icon` (`React.ReactNode`, `aria-hidden`): o ícone decorativo do
+      `tab-item`. Fica ao lado do rótulo a partir de 576px e **empilhado acima
+      dele** abaixo disso — é o `d-flex flex-column flex-sm-row` +
+      `mb-1`/`mr-sm-1` do `examples.html`, que é também o par
+      `vertical`/`horizontal` do UIKIT. Como no `menu`, o ícone é um nó
+      recebido por prop: o item continua **sem** declarar Font Awesome;
+    - `count` + `countLabel`: o `.results` do DS (ex.: `(124)`), posicionado
+      fora do fluxo (`top: 100%`) para não empurrar a borda inferior das abas,
+      em `--font-size-scale-base` e em semibold quando a aba está ativa.
+      `countLabel` dá o texto acessível ("124 resultados") e torna o número
+      visível decorativo; sem ele, o número entra no nome da aba;
+    - `counter` na raiz: o `[data-counter=true]` do DS, que reserva na
+      navegação a faixa ocupada pelos contadores;
+    - `inverted`: o `.br-tab.inverted` / `.dark-mode` — só remapeia tokens
+      (nunca classes `dark:`), inclusive a aba ativa, que no fundo escuro passa
+      a `--background-light` na borda e `--color` no texto.
+  - **Rolagem:** `TabsList` passou a render o par do DS — uma caixa que rola
+    (`data-slot="tabs-nav"`, o `.tab-nav`, com a barra de rolagem estilizada em
+    `--gray-10`/`--gray-30`/`--gray-40`) em volta da lista que carrega a borda
+    (`data-slot="tabs-list"`, o `ul`). Sem isso o contador, que fica fora do
+    fluxo, era recortado pela própria caixa de rolagem. A prop
+    `containerClassName` estiliza a caixa externa; `className` continua indo
+    para o `tablist`.
+  - **Divergências resolvidas (UIKIT × core):**
+    - o UIKIT pinta o **contador** de `#888` (= `--gray-40`) em todos os
+      estados; o `tab.css` deixa o contador herdar `--color` e o repinta com
+      `--active` + semibold quando a aba está ativa. Ficou o **core**, que é o
+      CSS que o DS publica — e o `#888` do UIKIT não está vinculado a nenhuma
+      variável do arquivo, é literal solto;
+    - o UIKIT dá **8px** de espaço entre ícone e rótulo; o `examples.html` usa
+      `mr-sm-1`/`mb-1`, que valem **4px**. Ficou 8px (`--spacing-scale-base`)
+      no arranjo horizontal, do UIKIT, e 4px (`--spacing-scale-half`) quando o
+      ícone empilha, do core — que é o único dos dois que descreve o empilhado;
+    - o UIKIT **não** desenha o estado de **foco** nem o **desabilitado**;
+      seguimos o core (`:focus-visible` tracejado, `:not(:disabled)` no hover);
+    - o `tab.css` pinta o painel com `--text-color`, que o DS define no `body`
+      como `var(--color)` mas o tema deste registry não serve; ficou
+      `var(--text-color, var(--color))`, que honra os dois;
+    - o `pt-[var(--spacing-scale-2x)]` do painel não existe em nenhuma das duas
+      fontes (o DS confia nas margens do conteúdo). Ficou como estava na
+      geração 1, para não mexer no desenho de quem já consome.
+  - **Acessibilidade:** `tablist`/`tab`/`tabpanel` e `aria-selected` do Radix,
+    foco visível, ícone com `aria-hidden` e contador com texto acessível.
+    Testes de troca/teclado/`disabled`, tokens de densidade, longhands de
+    borda, `inverted`, ícone e contador + axe em
     `registry/new-york/ui/tabs.test.tsx`.
+  - **Fora desta geração:** o `.tab-item:first-child { padding-left: 0 }` /
+    `:last-child { padding-right: 0 }` do `tab.css` — os `<li>` do DS não têm
+    padding próprio, então as regras não têm efeito e aqui não há `<li>` (o
+    Radix põe o `button` direto na `tablist`). A caixa de rolagem também não é
+    um `<nav>`: é uma `div`, porque um landmark de navegação em volta de um
+    `tablist` seria redundante para leitores de tela. E a reserva de espaço do
+    contador virou `padding-bottom` na caixa que rola, no lugar do
+    `margin-bottom` na lista que o `tab.css` usa — mesma geometria, mas a
+    margem escapava da área rolável (e some se o consumidor tiver qualquer
+    regra de reset de margem mais específica).
 
 - **`switch` — Switch gov.br (geração 2).** Interruptor (`.br-switch`), conferido
   contra o UIKIT no Figma (nó `78:1250` — as oito combinações de

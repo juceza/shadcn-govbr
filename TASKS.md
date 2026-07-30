@@ -254,9 +254,10 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       teclado); CSS (sem FA); tokens; teste + a11y. **Desbloqueia o Cookiebar.**
     - Documentação: https://www.gov.br/ds/components/switch
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/switch?ref_type=heads
-- [x] **Tab** — geração 1 (`tabs`). Estende o Tabs do shadcn (Radix); `.br-tab`
-      (nav com borda inferior, aba ativa com borda 4px + --active, tamanhos,
-      teclado); tokens; teste + a11y. Compõe o painel do Notification.
+- [x] **Tab** — geração 2 (`tabs`). Estende o Tabs do shadcn (Radix); `.br-tab`
+      (nav com borda inferior + rolagem, aba ativa com borda 4px + --active,
+      hover/pressed, densidades, ícone, contador, inverted); tokens servidos na
+      raiz; teste + a11y. Compõe o painel do Notification.
     - Documentação: https://www.gov.br/ds/components/tab
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tab?ref_type=heads
 - [x] **Table** — geração 1. Estende o Table do shadcn (semântico); `.br-table`
@@ -381,7 +382,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=84-2281&t=gTlWkJ56nt7xpHYI-4
 - [x] **Switch**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1250&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Tab**
+- [x] **Tab**
     - Figma:
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-888&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-852&t=gTlWkJ56nt7xpHYI-4

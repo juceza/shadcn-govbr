@@ -8,6 +8,9 @@ import {
   faFileLines,
   faHeadset,
   faHouse,
+  faLayerGroup,
+  faNewspaper,
+  faScrewdriverWrench,
 } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
@@ -373,18 +376,78 @@ function PaginationContextualDemo() {
 
 function TabsDemo() {
   return (
-    <Tabs defaultValue="dados" className="w-full max-w-[520px]">
-      <TabsList aria-label="Seções do cadastro">
-        <TabsTrigger value="dados">Dados pessoais</TabsTrigger>
-        <TabsTrigger value="endereco">Endereço</TabsTrigger>
-        <TabsTrigger value="revisao" disabled>
-          Revisão
-        </TabsTrigger>
-      </TabsList>
-      <TabsContent value="dados">Nome, CPF e data de nascimento.</TabsContent>
-      <TabsContent value="endereco">CEP, logradouro e município.</TabsContent>
-      <TabsContent value="revisao">Confira antes de enviar.</TabsContent>
-    </Tabs>
+    <>
+      <DemoRow titulo="Padrão (com aba desabilitada)" className="w-full">
+        <Tabs defaultValue="dados" className="w-full max-w-[520px]">
+          <TabsList aria-label="Seções do cadastro">
+            <TabsTrigger value="dados">Dados pessoais</TabsTrigger>
+            <TabsTrigger value="endereco">Endereço</TabsTrigger>
+            <TabsTrigger value="revisao" disabled>
+              Revisão
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="dados">
+            Nome, CPF e data de nascimento.
+          </TabsContent>
+          <TabsContent value="endereco">
+            CEP, logradouro e município.
+          </TabsContent>
+          <TabsContent value="revisao">Confira antes de enviar.</TabsContent>
+        </Tabs>
+      </DemoRow>
+      <DemoRow titulo="Com ícone e contador (densidade alta)" className="w-full">
+        <Tabs
+          defaultValue="todos"
+          size="small"
+          counter
+          className="w-full max-w-[520px]"
+        >
+          <TabsList aria-label="Resultados da busca">
+            <TabsTrigger
+              value="todos"
+              icon={<FontAwesomeIcon icon={faLayerGroup} />}
+              count="(124)"
+              countLabel="124 resultados"
+            >
+              Todos
+            </TabsTrigger>
+            <TabsTrigger
+              value="noticias"
+              icon={<FontAwesomeIcon icon={faNewspaper} />}
+              count="(74)"
+              countLabel="74 resultados"
+            >
+              Notícias
+            </TabsTrigger>
+            <TabsTrigger
+              value="servicos"
+              icon={<FontAwesomeIcon icon={faScrewdriverWrench} />}
+              count="(16)"
+              countLabel="16 resultados"
+            >
+              Serviços
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="todos">Painel Todos</TabsContent>
+          <TabsContent value="noticias">Painel Notícias</TabsContent>
+          <TabsContent value="servicos">Painel Serviços</TabsContent>
+        </Tabs>
+      </DemoRow>
+      <DemoRow titulo="Fundo escuro (inverted)" className="w-full">
+        <div className="w-full max-w-[520px] bg-[var(--gray-60)] p-[var(--spacing-scale-2x)]">
+          <Tabs defaultValue="sobre" inverted>
+            <TabsList aria-label="Seções do portal">
+              <TabsTrigger value="sobre">Sobre</TabsTrigger>
+              <TabsTrigger value="todos">Todos</TabsTrigger>
+              <TabsTrigger value="midias">Mídias</TabsTrigger>
+            </TabsList>
+            <TabsContent value="sobre">Painel Sobre</TabsContent>
+            <TabsContent value="todos">Painel Todos</TabsContent>
+            <TabsContent value="midias">Painel Mídias</TabsContent>
+          </Tabs>
+        </div>
+      </DemoRow>
+    </>
   )
 }
 
