@@ -373,7 +373,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-393&t=gTlWkJ56nt7xpHYI-4
 - [x] **Sign-in**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=126-2013&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Skip-Link**
+- [x] **Skip-Link**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=152-2533&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Step**
     - Figma:

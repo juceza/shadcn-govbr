@@ -260,14 +260,72 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     Font Awesome. Testes de estados/navegação + axe em
     `registry/new-york/ui/step.test.tsx`.
 
-- **`skip-link` — Skip Link gov.br (geração 1).** Link de pular navegação
-  (`.br-skiplink`, extraído do `core.css`): fica fora da tela (transform) até
-  receber foco e desliza para o topo, permitindo ao usuário de teclado/leitor de
-  tela pular direto ao conteúdo principal.
-  - Fundo `--background`, cor `--interactive`, sombra `--surface-shadow-lg`, foco
-    tracejado dourado. Permanece na árvore de acessibilidade (não usa
-    `display:none`). Sem ícone → **não** declara Font Awesome. Testes de
-    comportamento/foco + axe em `registry/new-york/ui/skip-link.test.tsx`.
+- **`skip-link` — Skip Link gov.br (geração 1).** Barra de atalhos de navegação
+  (`.br-skiplink`): fica fora da tela até receber foco e desliza do topo,
+  permitindo ao usuário de teclado/leitor de tela pular direto ao conteúdo, à
+  navegação ou à busca. Estrutura, geometria e ARIA conferidas contra o UIKIT no
+  Figma (nó `152:2533`, única variante `type=Default`) e contra o `skiplink.css`
+  + `examples.html` do `@govbr-ds/core`.
+  - **Estrutura (mudança de API).** No DS o `.br-skiplink` é o **container**
+    (`<nav role="menubar">`) e cada atalho é um `.br-item`
+    (`<a role="menuitem" accesskey>`) com a tecla de acesso numa `.br-tag` — não
+    um link solto. Então `SkipLink` passou a ser a barra e os atalhos vêm em
+    `SkipLinkItem`, que **reaproveita** os itens `item` (linha, hover, foco) e
+    `tag` (etiqueta da tecla) do registry via `registryDependencies`, em vez de
+    reimplementar estilo de linha ou de etiqueta.
+  - **Duas variantes, as duas do core.** Padrão: os atalhos ficam **empilhados**
+    no mesmo ponto (`position:absolute`) e cada um desliza sozinho ao receber
+    foco, com `min-width` de 300px. `full`: barra **horizontal** única (a que o
+    UIKIT desenha), com a sombra no container e os atalhos no fluxo, que desliza
+    inteira via `:focus-within`.
+  - **Como esconde.** `top: -100vh` com transição de `top` em `150ms ease-out`, o
+    truque do próprio DS — nunca `display:none`/`visibility:hidden`, que tirariam
+    o link da ordem de foco. Substitui o `translateY(-150%)` da versão anterior,
+    que não vinha do core. Os atalhos seguem tabuláveis um a um e permanecem na
+    árvore de acessibilidade; o estado é espelhado em `data-state`
+    (`visible`/`hidden`) para ficar observável sem CSS computado.
+  - **Tokens do DS servidos na raiz e apenas consumidos:** `--skiplink-layer`
+    (`--z-index-layer-4`), `--skiplink-margin` (`--spacing-scale-2x`),
+    `--skiplink-min-width`, `--skiplink-shadow` (`--surface-shadow-lg`),
+    `--skiplink-duration` e `--skiplink-timing-function`.
+  - **Divergências UIKIT × `core.css`** (escolhas documentadas):
+    - **Tinta e peso do texto.** O `core.css` deixa o atalho com a cor do
+      `.br-item` (`--color`, cinza, peso regular), porque `.br-item` vence o
+      `a { color: var(--interactive) }` por especificidade; o UIKIT desenha
+      **azul `--interactive` em semibold**. Ficamos com o **UIKIT** — um atalho
+      precisa se ler como link. Feito por token: a linha aponta `--color` para
+      `--interactive` e `--color-rgb` para `--interactive-rgb`, então a
+      sobreposição de hover/pressed do `.br-item` continua correta sem repintar
+      nada à mão.
+    - **Corpo do texto.** O `.br-item` herda `--font-size-scale-base` (14px); o
+      UIKIT desenha 16.8px. Ficamos com o **UIKIT**
+      (`--font-size-scale-up-01`), como já se decidiu no `button`. A etiqueta
+      acompanha, para o par não ficar desalinhado.
+    - **Altura da linha.** Com `--item-padding-y` do core (8px) a linha fica em
+      44px; o UIKIT desenha **60px**, que é exatamente a etiqueta de 28px mais
+      `--spacing-scale-2x` acima e abaixo. Ficamos com o **UIKIT**, servindo
+      `--item-padding-y: var(--spacing-scale-2x)` (o UIKIT mostra 15px/14px, que
+      não existem na escala de espaçamento do DS).
+    - **Afastamento texto ↔ etiqueta.** O `examples.html` usa `ml-1` (4px); o
+      UIKIT desenha 16px. Ficamos com o **UIKIT** (`--spacing-scale-2x`).
+    - **Sombra.** O UIKIT desenha `0 9px 3px rgba(0,0,0,.16)`; o token
+      `--surface-shadow-lg` dá `0 6px 6px` na **mesma** opacidade. Ficamos com o
+      **token**, pela regra de não usar medida literal.
+  - **Fora desta geração:** o `padding` horizontal e o corpo da própria `Tag`
+    (o UIKIT desenha 8px/16.8px, o `tag.css` usa `--spacing-scale-baseh` e
+    `base`) ficam para o item **Tag** do checklist; aqui só o corpo é ajustado
+    por `className`. O `role="menubar"`/`role="menuitem"` é o do DS oficial e foi
+    mantido, embora o core não implemente navegação por setas — os atalhos
+    continuam alcançáveis um a um por Tab. Os rótulos também divergem (o UIKIT
+    tem "Mapa do Site", o `examples.html` tem "Rodapé"), mas isso é conteúdo do
+    consumidor. Não há variante em fundo escuro no UIKIT → nenhuma prop de
+    inversão.
+  - Sem ícone → **não** declara Font Awesome. Testes de comportamento (ciclo
+    foco → visível → blur → oculto nas duas variantes, `menubar`/`menuitem`,
+    tecla de acesso, etiqueta decorativa) + axe em
+    `registry/new-york/ui/skip-link.test.tsx`. A demo da vitrine passou a mostrar
+    as duas variantes, e o `<main>` da casca ganhou `tabIndex={-1}` para o atalho
+    mover o foco de fato.
 
 - **`sign-in` — Sign In gov.br (geração 2).** Botão de login (`.br-sign-in` /
   `.br-button.sign-in`). Geometria e variantes conferidas contra o UIKIT no Figma

@@ -433,7 +433,11 @@
       "name": "skip-link",
       "type": "registry:ui",
       "title": "Skip Link gov.br",
-      "description": "Link de pular navegação do Design System gov.br (geração 1): fica fora da tela até receber foco e desliza para o topo, permitindo pular direto ao conteúdo principal (a11y de teclado). Cores em token; sem Font Awesome.",
+      "description": "Barra de atalhos de navegação do Design System gov.br (geração 1): um menubar de links que fica fora da tela até receber foco e desliza do topo, permitindo pular direto ao conteúdo, à navegação ou à busca (a11y de teclado). Reaproveita item e tag; a tecla de acesso aparece numa etiqueta. Variante full (barra horizontal única) e o padrão empilhado do core. Cores e medidas em token; sem Font Awesome.",
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/item.json",
+        "https://juceza.github.io/shadcn-govbr/r/tag.json"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/skip-link.tsx",

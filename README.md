@@ -115,7 +115,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 | `scrim` | `registry:ui`  | Sobreposição utilitária gov.br: `foco` (backdrop), `inibicao` (esmaece área) e `legibilidade` (faixa de texto sobre imagem). |
 | `select` | `registry:ui` | Seleção gov.br: gatilho tipo input + seta, painel com sombra e opção selecionada com check. Estende o Select do shadcn (Radix). |
 | `sign-in` | `registry:ui` | Botão de login gov.br: botão "Entrar" (transparente, pill, semibold) com tamanhos, `block`, `asChild` e slot de ícone/marca. |
-| `skip-link` | `registry:ui` | Link de pular navegação gov.br: oculto até o foco, desliza para o topo para pular ao conteúdo principal (a11y de teclado). |
+| `skip-link` | `registry:ui` | Barra de atalhos de navegação gov.br: `menubar` de links oculto até o foco, desliza do topo; tecla de acesso em etiqueta, variante `full` e empilhada (a11y de teclado). |
 | `step` | `registry:ui`  | Indicador de etapas gov.br: círculos numerados (concluída/ativa/futura), linha conectora, horizontal/vertical, marcadores navegáveis. |
 | `switch` | `registry:ui` | Interruptor gov.br: trilha com thumb que desliza mudando de cor (off/on); tamanhos `small`/`medium`/`large`, foco e teclado. Estende o Switch do shadcn (Radix). |
 | `tabs` | `registry:ui`  | Abas gov.br: navegação com borda inferior e aba ativa em `--active` (borda 4px); tamanhos e teclado. Estende o Tabs do shadcn (Radix). |

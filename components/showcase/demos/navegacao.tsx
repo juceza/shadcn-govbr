@@ -83,7 +83,7 @@ import {
   SelectValue,
 } from "@/registry/new-york/ui/select"
 import { SignIn } from "@/registry/new-york/ui/sign-in"
-import { SkipLink } from "@/registry/new-york/ui/skip-link"
+import { SkipLink, SkipLinkItem } from "@/registry/new-york/ui/skip-link"
 import { Step, Steps } from "@/registry/new-york/ui/step"
 import {
   Tabs,
@@ -433,20 +433,50 @@ function WizardDemo() {
 }
 
 function SkipLinkDemo() {
-  const ref = React.useRef<HTMLAnchorElement>(null)
+  const barra = React.useRef<HTMLAnchorElement>(null)
+  const empilhado = React.useRef<HTMLAnchorElement>(null)
 
   return (
     <>
-      <SkipLink ref={ref} href="#conteudo">
-        Ir para o conteúdo principal
+      {/* `full`: a barra horizontal do UIKIT — desliza inteira ao receber foco. */}
+      <SkipLink full>
+        <SkipLinkItem ref={barra} href="#conteudo" accessKey="1">
+          Ir para o Conteúdo
+        </SkipLinkItem>
+        <SkipLinkItem href="#conteudo" accessKey="2">
+          Ir para Navegação
+        </SkipLinkItem>
+        <SkipLinkItem href="#conteudo" accessKey="3">
+          Ir para Busca
+        </SkipLinkItem>
+        <SkipLinkItem href="#conteudo" accessKey="4">
+          Ir para o Mapa do Site
+        </SkipLinkItem>
       </SkipLink>
+
+      {/* Padrão do core: os atalhos ficam empilhados e cada um desliza sozinho. */}
+      <SkipLink>
+        <SkipLinkItem ref={empilhado} href="#conteudo" accessKey="5">
+          Ir para o Conteúdo (empilhado)
+        </SkipLinkItem>
+        <SkipLinkItem href="#conteudo" accessKey="6">
+          Ir para Navegação (empilhado)
+        </SkipLinkItem>
+      </SkipLink>
+
       <p className="m-0 [font-size:var(--font-size-scale-down-01)]">
-        O link fica fora da tela até receber foco. Acione o botão abaixo (ou
-        pressione Tab a partir do topo da página) para vê-lo deslizar do topo.
+        Os atalhos ficam fora da tela até receber foco. Acione os botões abaixo
+        (ou pressione Tab a partir do topo da página) para vê-los deslizar do
+        topo. A etiqueta mostra a tecla de acesso (<kbd>accesskey</kbd>).
       </p>
-      <Button variant="secondary" onClick={() => ref.current?.focus()}>
-        Focar o skip link
-      </Button>
+      <DemoRow titulo="Variantes">
+        <Button variant="secondary" onClick={() => barra.current?.focus()}>
+          Focar a barra (full)
+        </Button>
+        <Button variant="secondary" onClick={() => empilhado.current?.focus()}>
+          Focar o atalho empilhado
+        </Button>
+      </DemoRow>
     </>
   )
 }

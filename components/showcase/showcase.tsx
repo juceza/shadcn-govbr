@@ -37,7 +37,7 @@ import {
   MenuItem,
   MenuTrigger,
 } from "@/registry/new-york/ui/menu"
-import { SkipLink } from "@/registry/new-york/ui/skip-link"
+import { SkipLink, SkipLinkItem } from "@/registry/new-york/ui/skip-link"
 
 const CATEGORIAS: Categoria[] = [
   FUNDACAO,
@@ -59,7 +59,11 @@ function Showcase({ descricoes, registryUrl }: ShowcaseProps) {
 
   return (
     <>
-      <SkipLink href="#conteudo">Ir para o conteúdo principal</SkipLink>
+      <SkipLink full>
+        <SkipLinkItem href="#conteudo" accessKey="1">
+          Ir para o conteúdo
+        </SkipLinkItem>
+      </SkipLink>
 
       <Header sticky>
         <HeaderTop>
@@ -101,6 +105,8 @@ function Showcase({ descricoes, registryUrl }: ShowcaseProps) {
 
       <main
         id="conteudo"
+        // Focável por programa para que o atalho realmente mova o foco.
+        tabIndex={-1}
         className="mx-auto w-full max-w-[var(--grid-desktop-maxwidth)] px-[var(--spacing-scale-2x)] py-[var(--spacing-scale-4x)]"
       >
         <section className="flex flex-col gap-[var(--spacing-scale-2x)]">
