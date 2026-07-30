@@ -479,6 +479,22 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider gov.br",
+      "description": "Controle deslizante do Design System gov.br (geração 1, desenhado só a partir do UIKIT no Figma — o @govbr-ds/core não tem este componente): trilha de 4px em --off com preenchimento em --selected a 50%, manípulo circular em --selected com véu branco no hover (16%) e no pressionado (65%), densidades high/medium/low (16/20/24px), faixa única ou dupla, orientação horizontal ou vertical (mínimo em cima, como o UIKIT desenha), variante com passos (`steps`) recortando a trilha, régua de referência decorativa (`SliderScale`) e rótulo por aria-labelledby (`SliderLabel`). Estende o Slider do shadcn (Radix): arrastar, teclado e faixa dupla vêm do Radix. Sem Font Awesome.",
+      "dependencies": [
+        "@radix-ui/react-slider",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs gov.br",

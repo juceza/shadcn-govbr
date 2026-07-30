@@ -425,7 +425,16 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       token (o próprio `core.css` os escreve literalmente), e o único consumo
       que faltava — o cursor de soltar da área do `upload` — foi corrigido.
       Ver `CHANGELOG.md`, entrada "Cursores".
-- [ ] **Slider**
+- [x] **Slider**
+    - Item **criado** (geração 1). Os dois nós são **conclusivos**: `348:2333`
+      traz as oito variantes do slider (`type=simples|composto` ×
+      `position=horizontal|vertical` × `steps=true|false`) e `355:2301` traz as
+      nove do manípulo (`density=high|medium|low` ×
+      `states=default|hover|pressed`). O `@govbr-ds/core` **não tem** este
+      componente (nem em `dist/components/`, nem uma ocorrência sequer de
+      "slider" no `core.css`), então o **Figma foi a única fonte de verdade** —
+      cada medida virou token cunhado e documentado. Ver `CHANGELOG.md`, item
+      "slider".
     - Figma:
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=348-2333&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=355-2301&t=gTlWkJ56nt7xpHYI-4

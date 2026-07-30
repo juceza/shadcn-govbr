@@ -22,6 +22,11 @@ import {
   SelectValue,
 } from "@/registry/new-york/ui/select"
 import { SignIn } from "@/registry/new-york/ui/sign-in"
+import {
+  Slider,
+  SliderLabel,
+  SliderScale,
+} from "@/registry/new-york/ui/slider"
 import { Switch, SwitchStatus } from "@/registry/new-york/ui/switch"
 import { Textarea } from "@/registry/new-york/ui/textarea"
 import { Upload } from "@/registry/new-york/ui/upload"
@@ -302,6 +307,154 @@ function SwitchDemo() {
   )
 }
 
+const REGUA = [0, 20, 40, 60, 80, 100]
+
+function SliderDemo() {
+  const [simples, setSimples] = React.useState([40])
+  const [faixa, setFaixa] = React.useState([40, 80])
+  const [vertical, setVertical] = React.useState([40])
+
+  return (
+    <>
+      <DemoRow
+        titulo="Faixa única, com passos (steps)"
+        className="w-full max-w-[420px] items-start"
+      >
+        <div className="flex w-full items-center gap-[var(--spacing-scale-2x)]">
+          <div className="flex-1">
+            <SliderLabel id="sl-simples">Percentual</SliderLabel>
+            <Slider
+              aria-labelledby="sl-simples"
+              value={simples}
+              onValueChange={setSimples}
+              step={20}
+              steps
+              formatValue={(valor) => `${valor} por cento`}
+            />
+            <SliderScale>
+              {REGUA.map((n) => (
+                <span key={n}>{n}</span>
+              ))}
+            </SliderScale>
+          </div>
+          <Input
+            aria-label="Valor selecionado"
+            inputSize="small"
+            className="w-[var(--spacing-scale-9x)] text-center"
+            readOnly
+            value={simples[0]}
+          />
+        </div>
+      </DemoRow>
+
+      <DemoRow
+        titulo="Faixa única, contínua"
+        className="w-full max-w-[420px] items-start"
+      >
+        <div className="flex w-full items-center gap-[var(--spacing-scale-2x)]">
+          <div className="flex-1">
+            <SliderLabel id="sl-continuo">Volume</SliderLabel>
+            <Slider aria-labelledby="sl-continuo" defaultValue={[40]} />
+            <SliderScale>
+              <span>0</span>
+              <span>100</span>
+            </SliderScale>
+          </div>
+        </div>
+      </DemoRow>
+
+      <DemoRow
+        titulo="Faixa dupla (dois manípulos)"
+        className="w-full max-w-[520px] items-start"
+      >
+        <div className="flex w-full items-center gap-[var(--spacing-scale-2x)]">
+          <Input
+            aria-label="Início da faixa"
+            inputSize="small"
+            className="w-[var(--spacing-scale-9x)] text-center"
+            readOnly
+            value={faixa[0]}
+          />
+          <div className="flex-1">
+            <SliderLabel id="sl-faixa">Faixa de preço</SliderLabel>
+            <Slider
+              aria-labelledby="sl-faixa"
+              value={faixa}
+              onValueChange={setFaixa}
+              step={20}
+              steps
+              thumbLabels={["Valor mínimo", "Valor máximo"]}
+              formatValue={(valor) => `R$ ${valor}`}
+            />
+            <SliderScale>
+              {REGUA.map((n) => (
+                <span key={n}>{n}</span>
+              ))}
+            </SliderScale>
+          </div>
+          <Input
+            aria-label="Fim da faixa"
+            inputSize="small"
+            className="w-[var(--spacing-scale-9x)] text-center"
+            readOnly
+            value={faixa[1]}
+          />
+        </div>
+      </DemoRow>
+
+      <DemoRow
+        titulo="Densidades do manípulo"
+        className="w-full max-w-[420px] items-start gap-[var(--spacing-scale-3x)]"
+      >
+        <div className="w-full">
+          <SliderLabel id="sl-high">Alta (16px)</SliderLabel>
+          <Slider aria-labelledby="sl-high" density="high" defaultValue={[40]} />
+        </div>
+        <div className="w-full">
+          <SliderLabel id="sl-medium">Média (20px, padrão)</SliderLabel>
+          <Slider aria-labelledby="sl-medium" defaultValue={[40]} />
+        </div>
+        <div className="w-full">
+          <SliderLabel id="sl-low">Baixa (24px)</SliderLabel>
+          <Slider aria-labelledby="sl-low" density="low" defaultValue={[40]} />
+        </div>
+        <div className="w-full">
+          <SliderLabel id="sl-off">Desabilitado</SliderLabel>
+          <Slider aria-labelledby="sl-off" disabled defaultValue={[40]} />
+        </div>
+      </DemoRow>
+
+      <DemoRow titulo="Vertical (mínimo em cima, como o UIKIT desenha)">
+        <div className="flex flex-col items-center gap-[var(--spacing-scale-base)]">
+          <SliderLabel id="sl-vertical">Nível</SliderLabel>
+          <div className="flex h-[240px] items-stretch gap-[var(--spacing-scale-base)]">
+            <Slider
+              aria-labelledby="sl-vertical"
+              orientation="vertical"
+              value={vertical}
+              onValueChange={setVertical}
+              step={20}
+              steps
+            />
+            <SliderScale orientation="vertical">
+              {REGUA.map((n) => (
+                <span key={n}>{n}</span>
+              ))}
+            </SliderScale>
+          </div>
+          <Input
+            aria-label="Nível selecionado"
+            inputSize="small"
+            className="w-[var(--spacing-scale-9x)] text-center"
+            readOnly
+            value={vertical[0]}
+          />
+        </div>
+      </DemoRow>
+    </>
+  )
+}
+
 const UFS = [
   { valor: "df", nome: "Distrito Federal" },
   { valor: "sp", nome: "São Paulo" },
@@ -569,6 +722,13 @@ export const FORMULARIOS: Categoria = {
       nome: "Switch",
       doc: "https://www.gov.br/ds/components/switch",
       demo: <SwitchDemo />,
+    },
+    {
+      id: "slider",
+      nome: "Slider",
+      // O gov.br/ds não publica página para o slider — o componente só existe
+      // no UIKIT do Figma (nós 348:2333 e 355:2301).
+      demo: <SliderDemo />,
     },
     {
       id: "select",

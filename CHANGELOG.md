@@ -10,6 +10,123 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`slider` (geração 1):** controle deslizante do gov.br. **Estende o `Slider`
+  do shadcn/ui** (Radix Slider) — mesma anatomia e os mesmos `data-slot`
+  (`slider`/`slider-track`/`slider-range`/`slider-thumb`) — trocando o tema do
+  shadcn pelos tokens do `@govbr-ds/core`. Arrastar, teclado (setas, Home/End,
+  PageUp/PageDown), faixa dupla e orientação vertical vêm do Radix; **nada
+  disso foi reimplementado**.
+
+  **O Figma é a única fonte de verdade neste item.** O `@govbr-ds/core`
+  instalado **não tem** o componente: `dist/components/` não traz uma pasta
+  `slider` e `grep -c slider dist/core.css` devolve **0**. Não há, portanto,
+  `slider.css` de onde extrair classe, medida ou estado — tudo abaixo foi
+  medido nos nós do UIKIT.
+
+  **O que os nós do UIKIT mostraram:**
+  - **`348:2333` (`slider`)** — oito variantes, o produto de três eixos:
+    `type=simples|composto` (um ou dois manípulos), `position=horizontal|
+    vertical` e `steps=true|false`. A anatomia é sempre a mesma: rótulo
+    (`font-type`, 14px semibold, `Gray/gray-80`) → controle (trilha + manípulo)
+    → régua de referência (`0 · 20 · 40 · 60 · 80 · 100`, 14px regular) → e uma
+    caixa `input` ao lado mostrando o valor (à direita na faixa única; uma de
+    cada lado na faixa dupla; embaixo na vertical).
+  - **`355:2301` (`slider-control`)** — nove variantes, o produto de
+    `density=high|medium|low` (círculo de **16 / 20 / 24 px**) por
+    `states=default|hover|pressed`. Não há estado de foco desenhado.
+  - **A régua vertical tem o mínimo em cima** (0 no topo, 100 embaixo) e o
+    preenchimento desce do topo até o manípulo.
+
+  **Medidas lidas do Figma (e conferidas por amostragem de pixel na renderização
+  do nó, para não depender do gerador de código):**
+  - trilha: **4px** de altura, cantos `rx=2` (ou seja, totalmente arredondada),
+    cor **`#CCCCCC` = `Gray/gray-20`**;
+  - preenchimento: **`#2670E8` = `Blue Warm Vivid/blue-warm-vivid-50` a 50%**
+    (amostra `rgb(133,170,230)` sobre fundo `rgb(229,229,229)` → α = 0,5026);
+  - manípulo: círculo cheio na mesma `blue-warm-vivid-50`;
+  - hover do manípulo: véu **branco a 0,16** (o SVG do overlay traz
+    `opacity="0.16"`; amostra `rgb(73,135,236)` → α = 0,161);
+  - pressionado: véu **branco a 0,65** (`opacity="0.65"`; amostra
+    `rgb(179,205,247)` → α = 0,65);
+  - variante `steps=true`: a trilha é **recortada** por vãos de **1px** a cada
+    passo (no Figma isso é um `mask-image`, não um traço pintado por cima).
+
+  **Tokens cunhados — e de onde veio cada valor.** Como não há `slider.css`, os
+  nomes foram cunhados aqui seguindo a nomenclatura do DS; a raiz **serve**
+  todos eles e trilha/preenchimento/manípulo apenas **consomem**:
+  - `--slider-thumb-high: var(--spacing-scale-2x)` (16px) — densidade alta do
+    `slider-control`;
+  - `--slider-thumb-medium: var(--spacing-scale-2xh)` (20px) — densidade média,
+    a que todas as variantes do nó `slider` usam; é o padrão;
+  - `--slider-thumb-low: var(--spacing-scale-3x)` (24px) — densidade baixa;
+  - `--slider-thumb-size` — o valor escolhido pela variante `density`;
+  - `--slider-track-size: var(--spacing-scale-half)` (4px) — altura da trilha
+    na horizontal, largura na vertical;
+  - `--slider-step-gap: var(--surface-width-sm)` (1px) — o vão entre passos;
+  - `--slider-fill-opacity: 0.5` — **o único valor sem token de origem**: a
+    escala `--surface-opacity-*` do tema vai de `0.45` (`md`) a `0.65` (`lg`) e
+    **não tem 0,5**. Arredondar para `0.45` mudaria a cor do preenchimento, que
+    é o traço mais visível do componente, então o valor medido ficou declarado
+    como token do próprio componente;
+  - `--slider-steps` — **contagem** de passos (`(max - min) / step`), não é
+    medida. É o único dado que precisa viajar do JavaScript para o CSS (a
+    máscara precisa saber em quantos pedaços cortar), e por isso vai como custom
+    property no `style` da raiz — e **só** quando `steps` está ligado.
+
+  **Tokens do tema reaproveitados:** `--off` (= `gray-20`) na trilha vazia,
+  `--selected` (= `blue-warm-vivid-50`) no preenchimento e no manípulo,
+  `--color-dark-rgb` + `--hover` (0,16) e `--pressed-dark` (0,65) nos véus de
+  hover/pressed, `--surface-rounder-pill` nos cantos, `--focus` +
+  `--surface-width-md` no anel de foco, `--disabled` no desabilitado,
+  `--draggable-cursor`/`--ondrag-cursor` nos cursores de arrastar,
+  `--font-size-scale-base` + `--font-weight-semi-bold`/`--font-weight-regular`
+  no rótulo e na régua.
+
+  **Decisões em cima da base do shadcn:**
+  - **todo o tema do shadcn saiu**: `bg-muted`, `bg-primary`, `border-primary`,
+    `ring-ring/50`, `size-4`, `h-1.5`, `rounded-full`, `shadow-sm`,
+    `hover:ring-4` e `opacity-50` viraram token do DS. O manípulo do gov.br é
+    um **disco cheio**, não um círculo branco com borda — então a borda e a
+    sombra do shadcn não existem aqui;
+  - **o `min-h-44` do shadcn na orientação vertical saiu.** É uma medida fora
+    da escala do DS; quem usa o slider vertical define a altura do contêiner
+    (a vitrine faz isso);
+  - **os passos são uma máscara, não um desenho por cima.** A máscara é 1 vão
+    mais larga que a trilha (`mask-size: calc(100% + var(--slider-step-gap))`)
+    para que o último vão do padrão caia fora da área visível e os dois extremos
+    da trilha fiquem inteiros — como no Figma, que tem 5 passos e 4 vãos. O
+    `#000`/`transparent` da máscara é canal alfa, não cor pintada;
+  - **na vertical, `inverted` passou a ser o padrão**, porque o UIKIT desenha a
+    régua com o mínimo em cima. Isso também acerta o teclado: a seta para cima
+    anda para o topo, ou seja, diminui. Quem quiser o eixo padrão do Radix passa
+    `inverted={false}`;
+  - **o anel de foco não é animado.** O véu de hover/pressed tem
+    `transition-duration: var(--duration-fast)`, mas o `box-shadow` ficou fora
+    da lista: uma transição de 0,3s atrasaria o indicador de foco;
+  - **o foco é uma adição consciente.** O nó `slider-control` desenha só
+    `default`, `hover` e `pressed` — não há estado de foco no UIKIT. Como foco
+    visível é requisito de acessibilidade, o manípulo usa o padrão de foco do
+    próprio DS (anel por `box-shadow` em `--focus`), o mesmo do `switch` e do
+    `input`.
+
+  **Acessibilidade:** quem carrega `role="slider"` é o **manípulo**, não a raiz
+  — então `aria-label`/`aria-labelledby` passados ao componente são repassados
+  ao manípulo. Na faixa dupla, `thumbLabels` nomeia cada manípulo
+  (`["Valor mínimo", "Valor máximo"]`). `formatValue` vira `aria-valuetext`,
+  para quando o número cru não for compreensível ("R$ 40", "40 por cento"). A
+  régua (`SliderScale`) é decorativa e sai da árvore de acessibilidade
+  (`aria-hidden`) — quem anuncia o valor é o manípulo.
+
+  **Fora de escopo (e por quê):** a **caixa de valor** que o UIKIT desenha ao
+  lado do controle é uma instância do componente `input` (nó `20:1025`), que
+  este registry já publica — então ela é **composta**, não embutida, como já
+  acontece com o rótulo do `checkbox`, do `radio` e do `switch`. A vitrine
+  mostra as três composições do UIKIT (valor à direita, um valor de cada lado na
+  faixa dupla, valor embaixo na vertical).
+
+  Arquivo: `registry/new-york/ui/slider.tsx` (+ teste). Depende de
+  `@radix-ui/react-slider` e `class-variance-authority`. **Sem Font Awesome.**
+
 - **`empty` (geração 1):** estado vazio ("não encontramos o que você está
   procurando") com os tokens do gov.br. **Estende o `Empty` do shadcn/ui** —
   mesma anatomia e os mesmos `data-slot`
@@ -110,6 +227,14 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     registry segue em `/r/*.json`, na mesma origem.
 
 ### Alterado
+
+- **`jsdom` subiu de 30.0.0 para 30.0.1 (só ambiente de teste).** A 30.0.0 quebra
+  `getComputedStyle()` em qualquer elemento com um comprimento em `calc()` no
+  `style` inline (`TypeError: object null is not iterable`, em
+  `css/helpers/font-sizes.js`). O Radix posiciona o manípulo do slider com
+  `left: calc(40% + 2px)`, então **todo** `getByRole` em cima do componente
+  estourava. Não é código nosso — a 30.0.1 corrige. Nada muda no que é publicado
+  pelo registry.
 
 - **Cursores (item "UI Cursor" do UIKIT, nó `143:758`) — auditoria + `upload`
   (geração 3).** O nó **não é um componente**: é a folha de referência dos
