@@ -453,17 +453,30 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **`breadcrumb` — Breadcrumb gov.br (geração 1).** Estende o Breadcrumb do
   shadcn/ui (componentes semânticos `nav`/`ol`/`li` + `Slot`) com a anatomia do
   `.br-breadcrumb` (extraída do `core.css`).
-  - **Estrutura:** `Breadcrumb`, `BreadcrumbList`, `BreadcrumbItem`,
-    `BreadcrumbLink` (com `asChild`), `BreadcrumbPage`, `BreadcrumbSeparator`,
-    `BreadcrumbEllipsis`.
-  - **Anatomia gov.br:** `font-size-scale-down-01`, peso medium; links com
-    truncamento (`max-w-[180px]`) e cor `--interactive`; página atual em
-    `--color` com `aria-current="page"`; separadores em **chevron (Font Awesome
-    `faChevronRight`)** na cor `--border-color`, tamanho `--icon-size-sm`.
-  - **Acessibilidade:** `nav[aria-label="breadcrumb"]`; separadores e ellipsis
-    decorativos (`aria-hidden`, `role="presentation"`); foco tracejado dourado
-    nos links. Testes de comportamento + axe em
+  - **Estrutura:** `Breadcrumb`, `BreadcrumbList`, `BreadcrumbHome`,
+    `BreadcrumbItem`, `BreadcrumbLink` (com `asChild`), `BreadcrumbPage`,
+    `BreadcrumbSeparator`, `BreadcrumbEllipsis`.
+  - **Anatomia gov.br:** a raiz carrega `font-size-scale-down-01`, peso medium,
+    `inline-grid`, `position: relative` e `min-height: --spacing-scale-7x`, como
+    o `.br-breadcrumb`; a lista **rola na horizontal** (`overflow-x: auto`) em
+    vez de quebrar linha; links com truncamento (`max-w-[180px]`) e cor
+    `--interactive`; página atual em `--color` com `aria-current="page"`;
+    separadores em **`angle-right` (Font Awesome `faAngleRight`)** na cor
+    `--border-color`, tamanho `--icon-size-sm`, com o `margin-right: -6px` do DS.
+  - **`BreadcrumbHome`:** o `.crumb.home` do DS — só o espaçamento e o
+    `--focus-offset` negativo; o botão circular com o ícone de casa e o nome
+    acessível é composto pelo consumidor (a vitrine usa o `Button circle`).
+  - **Acessibilidade:** `nav[aria-label="breadcrumb"]`; `role="list"` explícito
+    na `ol` (o `list-style: none` apaga a semântica em alguns leitores);
+    separadores e ellipsis decorativos (`aria-hidden`, `role="presentation"`);
+    página atual focalizável (`tabindex="0"`), como no DS; foco tracejado dourado
+    nos links e na página atual. Testes de comportamento + axe em
     `registry/new-york/ui/breadcrumb.test.tsx`.
+  - Ícone do separador, cores e espaçamentos conferidos contra o UIKIT no Figma
+    (nó `80:983`), que desenha o separador como `angle-right` — o exemplo HTML do
+    `@govbr-ds/core` usa `fa-chevron-right`, e aqui seguimos o UIKIT. O
+    truncamento por `menu-mobil` (botão que abre um card com os níveis
+    escondidos) segue fora desta geração.
   - **Font Awesome:** embute ícone (separador/ellipsis) → traz o FA (SVG) como
     dependência do item.
 

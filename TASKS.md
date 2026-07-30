@@ -306,7 +306,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
 ### Revisar e ajustar componentes/blocks/tokens de acordo com o figma
 - [x] **Avatar**
     - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1452&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Breadcrumb**
+- [x] **Breadcrumb**
     - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-983&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Card**
     - Figma: 

@@ -69,7 +69,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb gov.br",
-      "description": "Trilha de navegação do Design System gov.br (geração 1): nav > ol semântico, links com truncamento, página atual com aria-current e separadores em chevron (Font Awesome). Estende o Breadcrumb do shadcn. Embute ícone — traz o Font Awesome como dependência.",
+      "description": "Trilha de navegação do Design System gov.br (geração 1): nav > ol semântico com rolagem horizontal (sem quebra de linha), slot BreadcrumbHome para o botão circular de página inicial, links com truncamento, página atual focalizável com aria-current e separadores em angle-right (Font Awesome). Estende o Breadcrumb do shadcn. Embute ícone — traz o Font Awesome como dependência.",
       "dependencies": [
         "@radix-ui/react-slot",
         "@fortawesome/fontawesome-svg-core",

@@ -5,6 +5,7 @@ import { axe } from "vitest-axe"
 import {
   Breadcrumb,
   BreadcrumbList,
+  BreadcrumbHome,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbPage,
@@ -60,6 +61,35 @@ describe("Breadcrumb (shadcn-govbr)", () => {
     )
     expect(separators.length).toBe(2)
     separators.forEach((s) => expect(s).toHaveAttribute("aria-hidden", "true"))
+  })
+
+  it("a página atual é focalizável, como no DS", () => {
+    render(<Sample />)
+    expect(screen.getByText("Consulta")).toHaveAttribute("tabindex", "0")
+  })
+
+  it("a lista rola na horizontal em vez de quebrar linha", () => {
+    render(<Sample />)
+    const list = document.querySelector('[data-slot="breadcrumb-list"]')!
+    expect(list.className).toContain("overflow-x-auto")
+    expect(list.className).not.toContain("flex-wrap")
+  })
+
+  it("BreadcrumbHome carrega o espaçamento e o recuo de foco do .crumb.home", () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbHome data-testid="home">
+            <a href="/">Início</a>
+          </BreadcrumbHome>
+        </BreadcrumbList>
+      </Breadcrumb>
+    )
+    const home = screen.getByTestId("home")
+    expect(home.className).toContain("mr-[var(--spacing-scale-base)]")
+    expect(home.className).toContain(
+      "[--focus-offset:calc(var(--spacing-scale-half)*-1)]"
+    )
   })
 
   it("BreadcrumbLink com asChild delega o elemento", () => {

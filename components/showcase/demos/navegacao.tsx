@@ -15,6 +15,7 @@ import { DemoRow } from "@/components/showcase/demo-section"
 import type { Categoria } from "@/components/showcase/tipos"
 import {
   Breadcrumb,
+  BreadcrumbHome,
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
@@ -215,9 +216,13 @@ function BreadcrumbDemo() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="#breadcrumb">Início</BreadcrumbLink>
-        </BreadcrumbItem>
+        <BreadcrumbHome>
+          <Button asChild variant="tertiary" circle aria-label="Página inicial">
+            <a href="#breadcrumb">
+              <FontAwesomeIcon icon={faHouse} aria-hidden="true" />
+            </a>
+          </Button>
+        </BreadcrumbHome>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbLink href="#breadcrumb">Serviços</BreadcrumbLink>
