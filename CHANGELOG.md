@@ -24,6 +24,23 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- **`tag` (geração 2):** alinhada ao UIKIT e ao `tag.css` — a raiz passou a
+  servir os tokens do DS (`--tag-size`, `--tag-background`, `--tag-radius`,
+  `--tag-padding-x`, `--tag-border-*`, `--tag-font-size`), cada tipo ganhou a
+  **sua** escala de densidade (a antiga era única para todos), entraram os tipos
+  `status` e `icon`, as ênfases `success`/`danger`/`warning`/`info`, o estado
+  `disabled`, as props `icon`/`srLabel` e o componente `TagSelect` (etiqueta
+  selecionável). O botão de remover passou a ser o `Button` do registry. Sem
+  quebra de API: `variant` (`default`/`interactive`/`count`), `size`, `onRemove`
+  e `removeLabel` continuam iguais — mas as medidas mudam, porque agora seguem a
+  escala do tipo. Detalhes na entrada do item, abaixo.
+
+- **`skip-link`:** a etiqueta da tecla de acesso deixou de precisar do paliativo
+  de `font-size` (a `Tag` já nasce com o corpo do UIKIT) e passou a ser pintada
+  pelo gancho de ênfase (`--tag-background: var(--interactive)`), no tipo de
+  texto — que é o que o UIKIT desenha: 28px de altura, azul, número branco. Sem
+  mudança de API.
+
 - **`step`:** `StepProps` passa a omitir o `onSelect` do DOM, que conflitava com
   o `onSelect(index)` do componente. Só tipagem — sem mudança de comportamento.
 
@@ -216,14 +233,84 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   Testes de comportamento (digitação multilinha, tamanhos, invalid, disabled) +
   axe em `registry/new-york/ui/textarea.test.tsx`.
 
-- **`tag` — Tag gov.br (geração 1).** Etiqueta/chip (`.br-tag`, extraída do
-  `core.css`).
-  - **Variantes:** `default` (cinza `--background-dark`), `interactive` (azul
-    `--interactive`, dispensável) e `count` (badge numérico arredondado com borda);
-    tamanhos `small`/`medium`/`large`.
-  - **Removível:** com `onRemove`, exibe um botão de remover (× em SVG inline, com
-    nome acessível) — **sem** Font Awesome; ícones de conteúdo vêm por `children`.
-    Testes de variantes/remoção + axe em `registry/new-york/ui/tag.test.tsx`.
+- **`tag` — Tag gov.br (geração 2).** Etiqueta/chip (`.br-tag`). Tipos, estados e
+  geometria conferidos contra o UIKIT no Figma (nó `75:1228` —
+  `type=text|interactive|status|score|icon` × `state=default|hover|selected|
+  pressed|disabled|dragged`) e contra o `tag.css` + `examples.html` do
+  `@govbr-ds/core`.
+  - **Tipos (`variant`), cada um com a sua escala de densidade** (é o
+    `--tag-small/-medium/-large` do core, que muda por tipo): `default` (texto,
+    20/28/36), `interactive` (dispensável, 32/40/44), `count` (contagem,
+    20/24/28), `status` (bolinha decorativa, 12/16/24) e `icon` (redonda só com
+    ícone, 28/32/44). Antes a escala era única para todos os tipos — quem usava
+    `interactive`/`count` verá a altura mudar.
+  - **Tokens do DS servidos na raiz e apenas consumidos:** `--tag-size` (que o
+    tamanho aponta para `--tag-small|-medium|-large`), `--tag-background`,
+    `--tag-color`, `--tag-radius`, `--tag-padding-x`, `--tag-border-width`,
+    `--tag-border-color` e `--tag-font-size`. `--tag-background` é o gancho de
+    ênfase do próprio core (`.br-tag.support-01 { --tag-background: … }`, que o
+    core declara mas não consome): trocar a tinta de uma etiqueta é redefinir
+    esse token — foi assim que o `skip-link` deixou de precisar de paliativo.
+    Cada custom property é declarada em **um** grupo de classes (o do tipo *ou* o
+    da ênfase), porque classes de propriedade arbitrária empatam em
+    especificidade e a ordem que vale seria a da folha gerada, não a da string.
+  - **Ênfases:** `success`/`danger`/`warning`/`info` (`.br-tag.success` etc.), com
+    a tinta do texto que o DS usa em cada fundo (o amarelo leva `--color-light`).
+  - **Dispensável:** com `onRemove`, o × passa a ser o **`Button` do registry**
+    (`variant="primary"` + `circle`, 28px = `--spacing-scale-3xh`, foco em
+    `--focus-color-dark`), como o core faz com `.br-tag.interaction .br-button` —
+    em vez do botão à parte da geração 1. O glifo continua em SVG inline
+    (**sem** Font Awesome); ícones de conteúdo vêm pela prop `icon`, decorativa
+    (`aria-hidden`).
+  - **`TagSelect` (novo):** `.br-tag.interaction-select` — etiqueta selecionável.
+    É um `input` (`checkbox` ou `radio`) fora da vista (`sr-only`, que mantém a
+    ordem de foco) com um `label` estilizado, então a superfície inteira é o
+    controle, com papel e nome acessível de verdade. Hover/pressed por
+    sobreposição branca, foco tracejado vindo do input (`peer-focus-visible`),
+    `--selected` quando marcada e a marca de seleção como elemento
+    `aria-hidden` (o core usa `::after`).
+  - **`srLabel`:** nas etiquetas sem texto legível (status/contagem/ícone), o
+    conteúdo visível vira `aria-hidden` e o nome acessível sai de um `sr-only` —
+    o mesmo papel do `title` dos exemplos do core, mas sem depender de `title`
+    em `<span>`.
+  - **Divergências UIKIT × `core.css`** (escolhas documentadas):
+    - **Corpo do texto.** O `.br-tag` base usa `--font-size-scale-base` (14px); o
+      UIKIT desenha **16.8px** nos tipos `text` e `interactive` (o core já usa
+      16.8px no `interaction`). Ficamos com o **UIKIT**
+      (`--font-size-scale-up-01`), como no `button` e no `skip-link`. `count` e
+      `status` seguem em 14px, onde as duas fontes concordam.
+    - **Padding horizontal.** O `tag.css` usa `--spacing-scale-baseh` (12px); o
+      UIKIT desenha **8px** em todos os tipos (e o próprio core já usa 8px no
+      `count`). Ficamos com o **UIKIT** (`--spacing-scale-base`). Isto e o item
+      anterior resolvem a pendência aberta na revisão do `skip-link`.
+    - **Afastamento ícone ↔ rótulo.** O core usa `margin-right` no primeiro
+      ícone Font Awesome (12px); o UIKIT usa **gap de 8px**. Ficamos com o
+      **UIKIT** (`gap`), que não depende de classe do Font Awesome.
+    - **Onde hover/pressed acendem.** O UIKIT clareia a etiqueta **inteira**
+      (branco a 30% e 65% — que são `--hover-dark` e `--pressed-dark`); o core
+      só clareia o botão de remover no tipo dispensável, e a superfície inteira
+      no selecionável. Ficamos com o **core**: no dispensável o corpo da
+      etiqueta não é controle, e acendê-lo prometeria um clique que não existe.
+      Os estados do UIKIT (`hover`/`pressed`/`selected`, este com a marca de
+      seleção) descrevem justamente a etiqueta **selecionável**, onde a
+      superfície inteira acende — e lá as duas fontes concordam.
+    - **Desabilitada.** O `tag.css` só troca o cursor; o UIKIT esmaece a
+      etiqueta. Ficamos com o **UIKIT** (`--disabled`, como o resto do DS), e a
+      prop `disabled` também desabilita o dispensador.
+    - **Raio dos tipos redondos.** O core mistura `50%` e `100em`; usamos
+      `--surface-rounder-pill` nos dois (mesmo desenho num quadrado, e sem
+      medida literal).
+  - **Fora desta geração:** o estado **`dragged`** do UIKIT (borda, sombra e
+    inclinação) — não existe no core nem há arrastar-e-soltar no registry; as
+    ênfases `support-01..11`/`primary-*`/`secondary-*` do core, que são cores
+    literais e não tokens semânticos (quem precisar delas redefine
+    `--tag-background`); e o `.br-tag-input` (campo que produz etiquetas), que é
+    outro componente. **Não há variante em fundo escuro** — nem no UIKIT nem no
+    core —, então nenhuma prop de inversão foi inventada.
+  - Testes de tipos/densidade/ênfase/`srLabel`/remoção/desabilitada e do
+    `TagSelect` (seleção múltipla, seleção única, foco, desabilitada) + axe em
+    `registry/new-york/ui/tag.test.tsx`. A demo da vitrine passou a mostrar os
+    cinco tipos, as ênfases e a seleção múltipla.
 
 - **`table` — Table gov.br (geração 1).** Estende o Table do shadcn/ui (elementos
   semânticos de tabela) com a anatomia do `.br-table` (extraída do `core.css`).
@@ -491,9 +578,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
       `--surface-shadow-lg` dá `0 6px 6px` na **mesma** opacidade. Ficamos com o
       **token**, pela regra de não usar medida literal.
   - **Fora desta geração:** o `padding` horizontal e o corpo da própria `Tag`
-    (o UIKIT desenha 8px/16.8px, o `tag.css` usa `--spacing-scale-baseh` e
-    `base`) ficam para o item **Tag** do checklist; aqui só o corpo é ajustado
-    por `className`. O `role="menubar"`/`role="menuitem"` é o do DS oficial e foi
+    (o UIKIT desenha 8px/16.8px, o `tag.css` usava `--spacing-scale-baseh` e
+    `base`) ficaram para o item **Tag** do checklist, que decidiu pelo UIKIT —
+    com isso o paliativo de `font-size` que estava aqui saiu, e a etiqueta agora
+    só escolhe a tinta (`--tag-background`). O `role="menubar"`/`role="menuitem"` é o do DS oficial e foi
     mantido, embora o core não implemente navegação por setas — os atalhos
     continuam alcançáveis um a um por Tab. Os rótulos também divergem (o UIKIT
     tem "Mapa do Site", o `examples.html` tem "Rodapé"), mas isso é conteúdo do

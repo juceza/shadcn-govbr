@@ -266,8 +266,10 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       busca/top-bar ficam como composição.
     - Documentação: https://www.gov.br/ds/components/table
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/table?ref_type=heads
-- [x] **Tag** — geração 1. `.br-tag` (variantes default/interactive/count,
-      tamanhos small/medium/large, removível com × em SVG); tokens; teste + a11y.
+- [x] **Tag** — geração 2. `.br-tag` (tipos default/interactive/count/status/icon,
+      cada um com a sua escala small/medium/large; ênfases success/danger/warning/
+      info pelo gancho --tag-background; dispensável reaproveitando o `button`;
+      `TagSelect` selecionável); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/tag
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tag?ref_type=heads
 - [x] **Textarea** — geração 1. Substituiu o textarea-template; `.br-textarea`
@@ -390,7 +392,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma:
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=106-767&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=91-218&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Tag**
+- [x] **Tag**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1228&t=gTlWkJ56nt7xpHYI-4
 - [x] **Textarea**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=72-9&t=gTlWkJ56nt7xpHYI-4

@@ -153,8 +153,9 @@ function SkipLinkItem({
         {comTag && (
           <Tag
             aria-hidden="true"
-            variant="interactive"
-            className="[font-size:var(--font-size-scale-up-01)]"
+            // Etiqueta de texto (28px, como o UIKIT desenha), pintada de azul
+            // pelo gancho de ênfase do DS — o mesmo papel do `bg-*` do core.
+            className="[--tag-background:var(--interactive)] [--tag-color:var(--color-dark)]"
           >
             {accessKey}
           </Tag>

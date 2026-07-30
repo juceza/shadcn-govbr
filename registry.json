@@ -509,9 +509,12 @@
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag gov.br",
-      "description": "Etiqueta/chip do Design System gov.br (geração 1): variantes default (cinza), interactive (azul, removível) e count (badge numérico); tamanhos small/medium/large. Botão de remover em SVG; sem Font Awesome.",
+      "description": "Etiqueta/chip do Design System gov.br (geração 2): tipos default (texto), interactive (dispensável, com botão de remover), count (contagem), status (bolinha) e icon (redonda só com ícone), cada um com sua escala de densidade small/medium/large; ênfases success/danger/warning/info pelo gancho --tag-background; ícone decorativo e nome acessível por srLabel; estado desabilitado. TagSelect traz a etiqueta selecionável (checkbox/radio) com hover/pressed, foco tracejado e marca de seleção. Reaproveita o Button do registry no dispensador. Sem Font Awesome.",
       "dependencies": [
         "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/button.json"
       ],
       "files": [
         {

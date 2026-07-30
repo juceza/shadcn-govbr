@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import { faCar, faUser } from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 import { DemoRow } from "@/components/showcase/demo-section"
 import type { Categoria } from "@/components/showcase/tipos"
@@ -35,7 +37,7 @@ import {
   NotificationHeader,
   NotificationStatus,
 } from "@/registry/new-york/ui/notification"
-import { Tag } from "@/registry/new-york/ui/tag"
+import { Tag, TagSelect } from "@/registry/new-york/ui/tag"
 import {
   Tooltip,
   TooltipContent,
@@ -203,15 +205,37 @@ function TagDemo() {
 
   return (
     <>
-      <DemoRow titulo="Variantes">
-        <Tag>Padrão</Tag>
+      <DemoRow titulo="Tipos">
+        <Tag>Texto</Tag>
         <Tag variant="interactive">Interativa</Tag>
-        <Tag variant="count">12</Tag>
+        <Tag variant="count" emphasis="danger" srLabel="12 não lidas">
+          12
+        </Tag>
+        <Tag variant="status" emphasis="success" srLabel="Status: online" />
+        <Tag
+          variant="icon"
+          emphasis="info"
+          icon={<FontAwesomeIcon icon={faUser} />}
+          srLabel="Usuário"
+        />
+      </DemoRow>
+      <DemoRow titulo="Ênfases">
+        <Tag emphasis="success">Sucesso</Tag>
+        <Tag emphasis="danger">Erro</Tag>
+        <Tag emphasis="warning">Atenção</Tag>
+        <Tag emphasis="info">Informação</Tag>
       </DemoRow>
       <DemoRow titulo="Tamanhos">
         <Tag size="small">Small</Tag>
         <Tag size="medium">Medium</Tag>
         <Tag size="large">Large</Tag>
+      </DemoRow>
+      <DemoRow titulo="Seleção múltipla">
+        <TagSelect defaultChecked icon={<FontAwesomeIcon icon={faCar} />}>
+          Bicicleta
+        </TagSelect>
+        <TagSelect>Barco</TagSelect>
+        <TagSelect disabled>Carro</TagSelect>
       </DemoRow>
       <DemoRow titulo="Removíveis">
         {etiquetas.map((etiqueta) => (
