@@ -67,6 +67,69 @@ describe("RadioGroup (shadcn-govbr)", () => {
     expect(onValueChange).not.toHaveBeenCalled()
   })
 
+  it("o tamanho medium serve anel de 24px e bolinha de 16px", () => {
+    render(<Sample defaultValue="manha" />)
+    const manha = screen.getByRole("radio", { name: "Manhã" })
+    expect(manha.className).toContain("[--radio-size:var(--spacing-scale-3x)]")
+    expect(manha.className).toContain(
+      "[--radio-bullet-size:var(--spacing-scale-2x)]"
+    )
+    // A bolinha consome o token servido pela raiz do item.
+    expect(manha.querySelector("span[aria-hidden]")?.className).toContain(
+      "size-[var(--radio-bullet-size)]"
+    )
+  })
+
+  it("o tamanho small reduz anel e bolinha pelos tokens", () => {
+    render(
+      <RadioGroup aria-label="Opções" defaultValue="a">
+        <label>
+          <RadioGroupItem value="a" size="small" /> A
+        </label>
+      </RadioGroup>
+    )
+    const a = screen.getByRole("radio", { name: "A" })
+    expect(a.className).toContain("[--radio-size:var(--spacing-scale-2xh)]")
+    expect(a.className).toContain(
+      "[--radio-bullet-size:calc(var(--spacing-scale-2xh)/2)]"
+    )
+  })
+
+  it("marca aria-invalid e leva a borda para --danger", () => {
+    render(
+      <RadioGroup aria-label="Opções">
+        <label>
+          <RadioGroupItem value="a" aria-invalid /> A
+        </label>
+      </RadioGroup>
+    )
+    const a = screen.getByRole("radio", { name: "A" })
+    expect(a).toHaveAttribute("aria-invalid")
+    expect(a.className).toContain("aria-invalid:[--border-color:var(--danger)]")
+  })
+
+  it("o estado válido leva a borda para --success", () => {
+    render(
+      <RadioGroup aria-label="Opções">
+        <label>
+          <RadioGroupItem value="a" valid /> A
+        </label>
+      </RadioGroup>
+    )
+    const a = screen.getByRole("radio", { name: "A" })
+    expect(a).toHaveAttribute("data-valid")
+    expect(a.className).toContain("data-[valid]:[--border-color:var(--success)]")
+  })
+
+  it("orientation horizontal muda o aria-orientation (e o layout segue)", () => {
+    render(<Sample orientation="horizontal" />)
+    const grupo = screen.getByRole("radiogroup", { name: "Turno" })
+    expect(grupo).toHaveAttribute("aria-orientation", "horizontal")
+    expect(grupo.className).toContain(
+      "[&[aria-orientation=horizontal]]:flex-row"
+    )
+  })
+
   it("não tem violações de acessibilidade", async () => {
     const { container } = render(<Sample defaultValue="manha" />)
     expect(await axe(container)).toHaveNoViolations()

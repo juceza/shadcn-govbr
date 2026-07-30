@@ -307,14 +307,61 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - **`radio-group` — Radio Group gov.br (geração 1).** Estende o RadioGroup do
   shadcn/ui (Radix) com a anatomia do `.br-radio` (extraída do `core.css`).
+  Geometria e estados conferidos contra o UIKIT no Figma (nós `78:1239` — o
+  grupo com rótulo e mensagem de feedback —, `78:1210` — `control-option` — e
+  `78:1174`, com os sete estados do `control-radio`: default, hover, selected,
+  focused, danger, sucess e disabled).
   - **Estrutura:** `RadioGroup` (Root) e `RadioGroupItem`.
-  - **Anatomia gov.br:** anel 24px (`--spacing-scale-3x`) com borda
-    `--border-color`; marcado exibe bolinha interna 16px preenchida com
-    `--selected`; borda `--danger` quando `aria-invalid`; foco tracejado dourado.
+  - **Tamanhos** (novos, do `.br-radio.is-small`): `medium` (anel 24px
+    `--spacing-scale-3x`, bolinha 16px `--spacing-scale-2x`) e `small` (anel 20px
+    `--spacing-scale-2xh`, bolinha na metade dele — o `calc` deriva os 10px do DS
+    do próprio token, em vez de fixar o literal). A raiz do item **serve**
+    `--radio-size`/`--radio-bullet-size` (como o `.br-radio` faz) e a bolinha só
+    **consome**.
+  - **Anatomia gov.br:** anel `--background` com borda `--border-color`; marcado
+    exibe a bolinha preenchida com `--selected`.
+    - **Hover** (novo): sobreposição por `--hover-effect` sobre o anel quando não
+      está desabilitado, como no `::before` do DS. O `.br-radio` não redeclara
+      `--interactive-rgb` (o checkbox redeclara para `--interactive-light-rgb`),
+      mas o resultado é o mesmo: na raiz do tema `--interactive-rgb` **já** é
+      `--interactive-light-rgb`.
+    - **Validação:** `aria-invalid` e a prop `valid` (`.br-radio.is-valid`, nova)
+      trocam o **token** `--border-color` para `--danger`/`--success`, então a cor
+      do estado sobrevive ao estado marcado — é o que o UIKIT desenha (anel
+      vermelho/verde com a bolinha azul dentro).
+    - **Foco:** passa a ser borda `--focus` com anel por `box-shadow`
+      (`--surface-width-md`), o padrão do DS para o radio — e não mais o outline
+      tracejado. As duas fontes concordam: é o que o `radio.css` faz e o anel
+      dourado sólido que o UIKIT desenha no estado *focused*.
+    - **Desabilitado** com `--disabled` e cursor bloqueado.
+  - **Orientação:** o layout do grupo segue o `orientation` do Radix — vertical
+    (padrão) com o afastamento de `.br-radio + .br-radio`
+    (`--spacing-scale-base`), horizontal em linha com `--spacing-scale-4x`, que é
+    o recuo que o UIKIT desenha à direita de cada `control-option`.
+  - **Divergências UIKIT × core (e a escolha):**
+    - *bolinha marcada* — o UIKIT a desenha com o ícone `circle` do Font Awesome
+      em `--blue-warm-vivid-50`; o `radio.css` a desenha em CSS (`::after`
+      circular em `--selected`, que é o mesmo `blue-warm-vivid-50`). Ficamos com o
+      **core**: mesmo resultado visual sem obrigar o consumidor a instalar Font
+      Awesome por causa de um disco.
+    - *afastamento vertical entre opções* — o UIKIT dá 16px de recuo inferior a
+      cada `control-option`; o `.br-radio + .br-radio` usa 8px
+      (`--spacing-scale-base`). Ficamos com o **core**, que é o markup
+      autoritativo e mantém o rádio coerente com a família do checkbox.
+    - *peso do rótulo* — o `radio.css` põe o label em
+      `--font-weight-medium`; o UIKIT desenha Rawline Regular. Como o rótulo é
+      composto pelo consumidor (item `label`), a escolha fica com ele — fora
+      desta geração.
+  - **Fora desta geração:** o `hidden-label` (o `.br-radio` não o tem, só o
+    checkbox), a variante `inverted`/`dark-mode` (classes `dark:` são proibidas no
+    projeto) e a mensagem de feedback que o nó `78:1239` desenha abaixo do grupo —
+    ela é o item `message`, composto pelo consumidor. O `checkbox` segue com o
+    foco tracejado; harmonizar os dois é assunto de outro item.
   - **Bolinha em CSS** (o DS a desenha, não com ícone) → **não** declara Font
     Awesome. Seleção exclusiva e teclado herdados do Radix; rótulo composto à
     parte (item `label`). Testes de comportamento (exclusividade, teclado,
-    disabled) + axe em `registry/new-york/ui/radio-group.test.tsx`.
+    disabled, tamanhos, válido, inválido, orientação) + axe em
+    `registry/new-york/ui/radio-group.test.tsx`.
 
 - **`pagination` — Pagination gov.br (geração 2).** Estende o Pagination do
   shadcn/ui (nav/ul/li semânticos) com a anatomia do `.br-pagination`. Geometria,

@@ -362,7 +362,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma:
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1399&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1302&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Radio**
+- [x] **Radio**
     - Figma:
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1239&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1174&t=gTlWkJ56nt7xpHYI-4

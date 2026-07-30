@@ -368,9 +368,10 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group gov.br",
-      "description": "Grupo de opções exclusivas do Design System gov.br (geração 1): anel 24px com bolinha interna (--selected) quando marcado, estado inválido, foco tracejado, navegação por teclado. Estende o RadioGroup do shadcn (Radix). Bolinha em CSS — sem Font Awesome.",
+      "description": "Grupo de opções exclusivas do Design System gov.br (geração 1): anel de 24px (ou small 20px) com bolinha interna em --selected quando marcado, hover por sobreposição, estados válido/inválido pela troca do token --border-color, foco com borda --focus e anel por box-shadow, layout vertical ou em linha por orientation, navegação por teclado. Estende o RadioGroup do shadcn (Radix). Bolinha em CSS — sem Font Awesome. Componha o rótulo com o item `label`.",
       "dependencies": [
-        "@radix-ui/react-radio-group"
+        "@radix-ui/react-radio-group",
+        "class-variance-authority"
       ],
       "files": [
         {

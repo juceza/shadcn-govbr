@@ -199,26 +199,67 @@ function CheckboxDemo() {
   )
 }
 
+const TURNOS = [
+  ["manha", "Manhã"],
+  ["tarde", "Tarde"],
+  ["noite", "Noite"],
+] as const
+
 function RadioDemo() {
   return (
-    <RadioGroup
-      defaultValue="manha"
-      aria-label="Turno de atendimento"
-      className="flex flex-col gap-[var(--spacing-scale-base)]"
-    >
-      {[
-        ["manha", "Manhã"],
-        ["tarde", "Tarde"],
-        ["noite", "Noite"],
-      ].map(([valor, rotulo]) => (
-        <label
-          key={valor}
-          className="flex items-center gap-[var(--spacing-scale-base)]"
+    <>
+      <DemoRow titulo="Vertical (padrão)">
+        <RadioGroup defaultValue="manha" aria-label="Turno de atendimento">
+          {TURNOS.map(([valor, rotulo]) => (
+            <label
+              key={valor}
+              className="flex items-center gap-[var(--spacing-scale-base)]"
+            >
+              <RadioGroupItem value={valor} /> {rotulo}
+            </label>
+          ))}
+        </RadioGroup>
+      </DemoRow>
+      <DemoRow titulo="Horizontal">
+        <RadioGroup
+          orientation="horizontal"
+          defaultValue="tarde"
+          aria-label="Turno em linha"
         >
-          <RadioGroupItem value={valor} /> {rotulo}
-        </label>
-      ))}
-    </RadioGroup>
+          {TURNOS.map(([valor, rotulo]) => (
+            <label
+              key={valor}
+              className="flex items-center gap-[var(--spacing-scale-base)]"
+            >
+              <RadioGroupItem value={valor} /> {rotulo}
+            </label>
+          ))}
+        </RadioGroup>
+      </DemoRow>
+      <DemoRow titulo="Tamanhos">
+        <RadioGroup defaultValue="md" aria-label="Tamanhos do rádio">
+          <label className="flex items-center gap-[var(--spacing-scale-base)]">
+            <RadioGroupItem value="sm" size="small" /> Small
+          </label>
+          <label className="flex items-center gap-[var(--spacing-scale-base)]">
+            <RadioGroupItem value="md" /> Medium
+          </label>
+        </RadioGroup>
+      </DemoRow>
+      <DemoRow titulo="Estados">
+        <RadioGroup defaultValue="valido" aria-label="Estados do rádio">
+          <label className="flex items-center gap-[var(--spacing-scale-base)]">
+            <RadioGroupItem value="valido" valid /> Válido
+          </label>
+          <label className="flex items-center gap-[var(--spacing-scale-base)]">
+            <RadioGroupItem value="invalido" aria-invalid /> Inválido
+          </label>
+          <label className="flex items-center gap-[var(--spacing-scale-base)]">
+            <RadioGroupItem value="desabilitado" disabled /> Desabilitado
+          </label>
+        </RadioGroup>
+      </DemoRow>
+    </>
   )
 }
 
