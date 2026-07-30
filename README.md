@@ -25,7 +25,12 @@ Todo o valor de design vem do trabalho do **SERPRO** e da comunidade gov.br:
   dos tokens e do comportamento reproduzidos aqui.
 - **Fonte Rawline** — licença **SIL Open Font License (OFL)**, que permite o
   self-host feito neste registry (arquivo `OFL.txt` incluído em
-  `public/fonts/rawline/`).
+  `public/fonts/rawline/`). Ver
+  [`docs/decisoes/tipografia-rawline.md`](./docs/decisoes/tipografia-rawline.md)
+  — que também documenta a **fundação Font Type**: a escala
+  `--font-size-scale-*`/`--font-weight-*`/`--font-line-height-*` e os papéis
+  `h1`–`h6`/`p` servidos pelo tema (não há item `typography` no registry, e o
+  porquê).
 - **[Font Awesome Free](https://fontawesome.com/)** — ícones sob **CC BY 4.0**,
   código sob **MIT**. Distribuído no modo SVG via npm (`@fortawesome/react-fontawesome`)
   como dependência dos itens que embutem ícone (ex.: `accordion`). Ver
@@ -43,7 +48,8 @@ Os itens são servidos pelo GitHub Pages do projeto:
 
 ### 1. Tema (obrigatório primeiro)
 
-O tema traz os tokens do gov.br e os `@font-face` da Rawline. Todos os componentes
+O tema traz os tokens do gov.br, os `@font-face` da Rawline e os papéis
+tipográficos do DS (`h1`–`h6`, `p` e o corpo em 14px/1,45). Todos os componentes
 dependem dele.
 
 ```bash
@@ -93,7 +99,7 @@ pnpm dlx shadcn@latest add @shadcn-govbr/theme @shadcn-govbr/button
 
 | Item     | Tipo            | Descrição                                                                 |
 | -------- | --------------- | ------------------------------------------------------------------------- |
-| `theme`  | `registry:theme`| Tokens do `@govbr-ds/core@3.7.0` como tema shadcn (camada canônica + ponte semântica + utilitários Tailwind v4) e 18 `@font-face` da Rawline. |
+| `theme`  | `registry:theme`| Tokens do `@govbr-ds/core@3.7.0` como tema shadcn (camada canônica + ponte semântica + utilitários Tailwind v4), 18 `@font-face` da Rawline e os papéis tipográficos do gov.br (`body`, `p`, `h1`–`h6` e as classes `.h1`–`.h6`, responsivos em 576px). |
 | `button` | `registry:ui`   | Botão gov.br: variantes `primary`/`secondary`/`tertiary`/`danger`/`success`/`warning`/`info`; densidades `xsmall`–`large`; formas `block`/`circle`; estados `loading`, `disabled` e foco tracejado. |
 | `accordion` | `registry:ui` | Sanfona gov.br: itens expansíveis (`single`/`multiple`, `collapsible`) com seta que gira ao abrir, título semibold quando ativo e foco tracejado. Estende o Accordion do shadcn (Radix). Traz o Font Awesome (SVG) como dependência. |
 | `avatar` | `registry:ui`  | Avatar gov.br: imagem, iniciais ou ícone em círculo; tamanhos `small`/`medium`/`large`; cores e tipografia via token. Estende o Avatar do shadcn (Radix). |

@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------------
  * Tema gov.br para shadcn/ui — GERADO, NÃO EDITAR À MÃO.
  * Fonte: @govbr-ds/core@3.7.0 · dist/core-tokens.min.css
- * Gerador: scripts/generate-theme.mjs · Geração 1
+ * Gerador: scripts/generate-theme.mjs · Geração 2
  * O core-tokens decide TOKEN; a ponte shadcn é curada (só var()).
  * ------------------------------------------------------------------- */
 
@@ -136,7 +136,7 @@
 :root {
   /* Marcadores de proveniência */
   --govbr-core-version: "3.7.0";
-  --govbr-theme-generation: "1";
+  --govbr-theme-generation: "2";
 
   /* === Tokens canônicos gov.br (@govbr-ds/core) === */
   --blue-90: #11181d;
@@ -1442,10 +1442,118 @@
   --radius-lg: calc(var(--radius) + 4px);
 }
 
+/* Corpo do texto: reproduz o `body` do @govbr-ds/core (core.css). Os três
+ * aliases contextuais (--font-size/--font-weight/--line-height) são os
+ * nomes que o DS lê nos componentes; sem eles, quem escrever
+ * `var(--font-weight)` cai em declaração inválida. Sem as três
+ * propriedades, o texto herda 16px/1.5 do navegador em vez dos
+ * 14px/1.45 da escala gov.br. */
 @layer base {
   body {
+    --font-size: var(--font-size-scale-base);
+    --font-weight: var(--font-weight-regular);
+    --line-height: var(--font-line-height-medium);
     font-family: var(--font-family-base);
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    line-height: var(--line-height);
     color: var(--color);
     background-color: var(--background);
+  }
+
+  /* Papéis tipográficos do gov.br (UIKIT nó 20:824 = core.css). Ficam em
+   * `@layer base` de propósito: qualquer utilitário Tailwind do consumidor
+   * sobrescreve sem precisar de !important. */
+  p {
+    color: var(--color);
+    font-size: var(--font-size-scale-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--font-line-height-medium);
+    margin-top: 0;
+    margin-bottom: var(--spacing-scale-2x);
+  }
+  h1, .h1 {
+    color: var(--color);
+    font-size: var(--font-size-scale-up-04);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--font-line-height-low);
+    margin-top: 0;
+    margin-bottom: var(--spacing-scale-2xh);
+  }
+  h2, .h2 {
+    color: var(--color);
+    font-size: var(--font-size-scale-up-03);
+    font-weight: var(--font-weight-semi-bold);
+    line-height: var(--font-line-height-low);
+    margin-top: var(--spacing-scale-3xh);
+    margin-bottom: var(--spacing-scale-2xh);
+    padding-bottom: var(--spacing-scale-2xh);
+  }
+  h3, .h3 {
+    color: var(--color);
+    font-size: var(--font-size-scale-up-02);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-height-low);
+    margin-top: var(--spacing-scale-3xh);
+    margin-bottom: var(--spacing-scale-2xh);
+  }
+  h4, .h4 {
+    color: var(--color);
+    font-size: var(--font-size-scale-up-01);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-line-height-low);
+    margin-top: var(--spacing-scale-2x);
+    margin-bottom: var(--spacing-scale-2xh);
+  }
+  h5, .h5 {
+    color: var(--color);
+    font-size: var(--font-size-scale-base);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: var(--font-line-height-low);
+    margin-top: var(--spacing-scale-2x);
+    margin-bottom: var(--spacing-scale-2x);
+    padding-bottom: var(--spacing-scale-base);
+    text-transform: uppercase;
+  }
+  h6, .h6 {
+    color: var(--color);
+    font-size: var(--font-size-scale-down-01);
+    font-weight: var(--font-weight-extra-bold);
+    line-height: var(--font-line-height-low);
+    margin-top: var(--spacing-scale-2x);
+    margin-bottom: var(--spacing-scale-2x);
+    padding-bottom: var(--spacing-scale-base);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 576px) {
+    h1, .h1 {
+      font-size: var(--font-size-scale-up-06);
+      font-weight: var(--font-weight-light);
+      margin-bottom: var(--spacing-scale-4x);
+    }
+    h2, .h2 {
+      font-size: var(--font-size-scale-up-05);
+      font-weight: var(--font-weight-regular);
+    }
+    h3, .h3 {
+      font-size: var(--font-size-scale-up-04);
+      font-weight: var(--font-weight-medium);
+    }
+    h4, .h4 {
+      font-size: var(--font-size-scale-up-03);
+      font-weight: var(--font-weight-semi-bold);
+      margin-top: var(--spacing-scale-3xh);
+    }
+    h5, .h5 {
+      font-size: var(--font-size-scale-up-02);
+      font-weight: var(--font-weight-bold);
+      margin-top: var(--spacing-scale-3xh);
+    }
+    h6, .h6 {
+      font-size: var(--font-size-scale-up-01);
+      font-weight: var(--font-weight-extra-bold);
+      margin-top: var(--spacing-scale-3xh);
+    }
   }
 }

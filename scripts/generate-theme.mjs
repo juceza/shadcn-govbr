@@ -7,7 +7,8 @@
 //   1. registry/new-york/theme/theme.css  → CSS autossuficiente do tema
 //        - :root com TODOS os tokens gov.br (verbatim) + ponte semântica shadcn
 //        - @theme inline mapeando os tokens shadcn para utilitários Tailwind v4
-//        - @layer base aplicando a família Rawline ao body
+//        - @layer base reproduzindo o `body` do DS (família Rawline + corpo em
+//          --font-size-scale-base/--font-weight-regular/--font-line-height-medium)
 //   2. upsert do item "theme" em registry.json (com `files`, para o `shadcn build`
 //        emitir public/r/theme.json — itens sem `files` são pulados pelo build)
 //
@@ -48,7 +49,7 @@ const FONTS_BASE_URL =
   "https://juceza.github.io/shadcn-govbr/fonts/rawline";
 
 // Marcador da GERAÇÃO do tema (responde "que geração de tema este projeto tem?").
-const THEME_GENERATION = "1";
+const THEME_GENERATION = "2";
 
 // ---------------------------------------------------------------------------
 // 1. Extrai TODOS os tokens canônicos do gov.br, em ordem, verbatim.
@@ -117,6 +118,131 @@ const THEME_INLINE = [
   ["--radius-md", "var(--radius)"],
   ["--radius-lg", "calc(var(--radius) + 4px)"],
 ];
+
+// ---------------------------------------------------------------------------
+// 2.4. Papéis tipográficos (h1–h6 + p) — transcrição fiel do `core.css` do DS.
+//
+// Por que aqui e não num componente <Heading>: o gov.br entrega tipografia como
+// CSS DE ELEMENTO, não como componente. Quem instala este registry escreve
+// `<h1>` normal e recebe o papel certo — o que preserva a hierarquia semântica
+// (nível de cabeçalho é decisão de estrutura, nunca de aparência). As classes
+// `.h1`–`.h6` existem para o caso "precisa parecer h2 mas o nível correto é h3",
+// que é justamente como se corrige um salto de nível sem quebrar a a11y.
+//
+// Conferido contra o UIKIT do Figma (nó 20:824, componente `font-type`): a
+// coluna "4col" do Figma é o retrato (< 576px) e a coluna larga é o ≥ 576px.
+// Toda medida abaixo é `var(--token)`; nenhum literal — exceto o breakpoint,
+// que media query não aceita em `var()` (mesmo 576px já usado nos componentes).
+const TYPO_BREAKPOINT = "576px";
+
+// [seletor, { propriedade: token }] para o retrato (mobile-first, sem media).
+const TYPO_ROLES_BASE = [
+  ["p", {
+    color: "var(--color)",
+    "font-size": "var(--font-size-scale-base)",
+    "font-weight": "var(--font-weight-regular)",
+    "line-height": "var(--font-line-height-medium)",
+    "margin-top": "0",
+    "margin-bottom": "var(--spacing-scale-2x)",
+  }],
+  ["h1, .h1", {
+    color: "var(--color)",
+    "font-size": "var(--font-size-scale-up-04)",
+    "font-weight": "var(--font-weight-medium)",
+    "line-height": "var(--font-line-height-low)",
+    "margin-top": "0",
+    "margin-bottom": "var(--spacing-scale-2xh)",
+  }],
+  ["h2, .h2", {
+    color: "var(--color)",
+    "font-size": "var(--font-size-scale-up-03)",
+    "font-weight": "var(--font-weight-semi-bold)",
+    "line-height": "var(--font-line-height-low)",
+    "margin-top": "var(--spacing-scale-3xh)",
+    "margin-bottom": "var(--spacing-scale-2xh)",
+    "padding-bottom": "var(--spacing-scale-2xh)",
+  }],
+  ["h3, .h3", {
+    color: "var(--color)",
+    "font-size": "var(--font-size-scale-up-02)",
+    "font-weight": "var(--font-weight-bold)",
+    "line-height": "var(--font-line-height-low)",
+    "margin-top": "var(--spacing-scale-3xh)",
+    "margin-bottom": "var(--spacing-scale-2xh)",
+  }],
+  ["h4, .h4", {
+    color: "var(--color)",
+    "font-size": "var(--font-size-scale-up-01)",
+    "font-weight": "var(--font-weight-bold)",
+    "line-height": "var(--font-line-height-low)",
+    "margin-top": "var(--spacing-scale-2x)",
+    "margin-bottom": "var(--spacing-scale-2xh)",
+  }],
+  ["h5, .h5", {
+    color: "var(--color)",
+    "font-size": "var(--font-size-scale-base)",
+    "font-weight": "var(--font-weight-extra-bold)",
+    "line-height": "var(--font-line-height-low)",
+    "margin-top": "var(--spacing-scale-2x)",
+    "margin-bottom": "var(--spacing-scale-2x)",
+    "padding-bottom": "var(--spacing-scale-base)",
+    "text-transform": "uppercase",
+  }],
+  ["h6, .h6", {
+    color: "var(--color)",
+    "font-size": "var(--font-size-scale-down-01)",
+    "font-weight": "var(--font-weight-extra-bold)",
+    "line-height": "var(--font-line-height-low)",
+    "margin-top": "var(--spacing-scale-2x)",
+    "margin-bottom": "var(--spacing-scale-2x)",
+    "padding-bottom": "var(--spacing-scale-base)",
+    "text-transform": "uppercase",
+  }],
+];
+
+// Só o que muda a partir de --grid-breakpoint-sm (576px).
+const TYPO_ROLES_WIDE = [
+  ["h1, .h1", {
+    "font-size": "var(--font-size-scale-up-06)",
+    "font-weight": "var(--font-weight-light)",
+    "margin-bottom": "var(--spacing-scale-4x)",
+  }],
+  ["h2, .h2", {
+    "font-size": "var(--font-size-scale-up-05)",
+    "font-weight": "var(--font-weight-regular)",
+  }],
+  ["h3, .h3", {
+    "font-size": "var(--font-size-scale-up-04)",
+    "font-weight": "var(--font-weight-medium)",
+  }],
+  ["h4, .h4", {
+    "font-size": "var(--font-size-scale-up-03)",
+    "font-weight": "var(--font-weight-semi-bold)",
+    "margin-top": "var(--spacing-scale-3xh)",
+  }],
+  ["h5, .h5", {
+    "font-size": "var(--font-size-scale-up-02)",
+    "font-weight": "var(--font-weight-bold)",
+    "margin-top": "var(--spacing-scale-3xh)",
+  }],
+  ["h6, .h6", {
+    "font-size": "var(--font-size-scale-up-01)",
+    "font-weight": "var(--font-weight-extra-bold)",
+    "margin-top": "var(--spacing-scale-3xh)",
+  }],
+];
+
+/** Serializa [seletor, decls] em CSS com a indentação dada. */
+function typoRulesCss(roles, indent) {
+  return roles
+    .map(([sel, decls]) => {
+      const body = Object.entries(decls)
+        .map(([p, v]) => `${indent}  ${p}: ${v};`)
+        .join("\n");
+      return `${indent}${sel} {\n${body}\n${indent}}`;
+    })
+    .join("\n");
+}
 
 // ---------------------------------------------------------------------------
 // 2.5. Gera os @font-face da Rawline a partir dos .woff2 hospedados.
@@ -191,12 +317,31 @@ function buildThemeCss(tokens, coreVersion, fontFacesCss) {
     `@theme inline {\n` +
     themeInline +
     `\n}\n\n` +
+    `/* Corpo do texto: reproduz o \`body\` do @govbr-ds/core (core.css). Os três\n` +
+    ` * aliases contextuais (--font-size/--font-weight/--line-height) são os\n` +
+    ` * nomes que o DS lê nos componentes; sem eles, quem escrever\n` +
+    ` * \`var(--font-weight)\` cai em declaração inválida. Sem as três\n` +
+    ` * propriedades, o texto herda 16px/1.5 do navegador em vez dos\n` +
+    ` * 14px/1.45 da escala gov.br. */\n` +
     `@layer base {\n` +
     `  body {\n` +
+    `    --font-size: var(--font-size-scale-base);\n` +
+    `    --font-weight: var(--font-weight-regular);\n` +
+    `    --line-height: var(--font-line-height-medium);\n` +
     `    font-family: var(--font-family-base);\n` +
+    `    font-size: var(--font-size);\n` +
+    `    font-weight: var(--font-weight);\n` +
+    `    line-height: var(--line-height);\n` +
     `    color: var(--color);\n` +
     `    background-color: var(--background);\n` +
-    `  }\n` +
+    `  }\n\n` +
+    `  /* Papéis tipográficos do gov.br (UIKIT nó 20:824 = core.css). Ficam em\n` +
+    `   * \`@layer base\` de propósito: qualquer utilitário Tailwind do consumidor\n` +
+    `   * sobrescreve sem precisar de !important. */\n` +
+    typoRulesCss(TYPO_ROLES_BASE, "  ") +
+    `\n\n  @media (min-width: ${TYPO_BREAKPOINT}) {\n` +
+    typoRulesCss(TYPO_ROLES_WIDE, "    ") +
+    `\n  }\n` +
     `}\n`
   );
 }

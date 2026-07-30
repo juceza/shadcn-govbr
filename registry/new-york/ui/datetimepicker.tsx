@@ -171,7 +171,7 @@ function GovBrCalendar({
         // .flatpickr-weekday: cor --color, peso medium, 14px.
         weekday: cn(
           defaults.weekday,
-          "h-[var(--spacing-scale-4x)] w-[var(--spacing-scale-5x)] align-middle font-normal",
+          "h-[var(--spacing-scale-4x)] w-[var(--spacing-scale-5x)] align-middle",
           "text-[color:var(--color)] [font-size:var(--font-size-scale-base)]",
           "[font-weight:var(--font-weight-medium)]"
         ),

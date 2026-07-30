@@ -482,7 +482,46 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       poderia decidir a regra de a11y, que é do contexto. Conferência, convenções
       e receita em `docs/decisoes/icones-font-awesome.md`; ver `CHANGELOG.md`.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-473&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Font Type**
+- [x] **Font Type**
+    - **Nenhum item novo no registry**, mas o item `theme` sobe para a **geração
+      2** (decisão de escopo justificada abaixo). O nó `20:824` é **conclusivo**:
+      *component set* `font-type` com 20 variantes — os papéis do DS em duas
+      colunas (a `-4col` é o retrato, < 576px; a larga é o ≥ 576px). Toda medida
+      cai exatamente num `--font-size-scale-*` e todo peso num `--font-weight-*`:
+      `h1` Medium `up-04` → Light `up-06`; `h2` SemiBold `up-03` → Regular
+      `up-05`; `h3` Bold `up-02` → Medium `up-04`; `h4` Bold `up-01` → SemiBold
+      `up-03`; `h5` ExtraBold `base` → Bold `up-02` (caixa alta); `h6` ExtraBold
+      `down-01` → ExtraBold `up-01` (caixa alta); mais `legend`, `input`,
+      `label`, `placeholder`, `mark` e `code`. O nó **não** define entrelinha
+      (tudo em `line-height` automático) e `get_variable_defs` traz só as quatro
+      cores de amostra — tipografia no UIKIT é *text style*, não variável.
+    - **Auditoria de token: a escala está certa, o tema é que não a aplicava.**
+      Os 9 `--font-weight-*`, 15 `--font-size-scale-*` e 3
+      `--font-line-height-*` (theme.css 1286–1312) reproduzem literalmente o
+      `core-tokens.css` (1152–1178). Mas o `@layer base` só aplicava
+      `font-family`: medido no navegador, o corpo renderizava a **16px/1.5** em
+      vez dos **14px/1,45** do gov.br, e `<h1>` não recebia papel nenhum.
+      Corrigido no **gerador**: `body` completo (com os aliases `--font-size`/
+      `--font-weight`/`--line-height` que o DS lê — sem eles o
+      `[font-weight:var(--font-weight)]` de `pagination.tsx` era declaração
+      inválida) e os papéis `h1`–`h6`/`p` + classes `.h1`–`.h6`, com a media
+      query em 576px. Divergência registrada: o UIKIT desenha `paragraph` em
+      `up-01` na coluna larga, o `core.css` o define em `base` — seguimos o
+      `core.css`.
+    - **Auditoria dos componentes: duas correções.** `label.tsx` ainda tinha o
+      CSS bruto do shadcn (`text-sm … font-medium`) e o UIKIT pede SemiBold em
+      `base`; `datetimepicker.tsx` (174) tinha `font-normal` concorrendo com
+      `[font-weight:var(--font-weight-medium)]` na mesma classe. Todo o resto do
+      registry e a vitrine já usavam token, sem salto de nível de cabeçalho.
+    - **Auditoria da Rawline: sem divergência.** 18 `@font-face` ↔ 18 `.woff2`,
+      correspondência exata (100–900, normal e itálico); nenhum peso sem
+      arquivo, nenhum arquivo órfão, e todo peso usado existe.
+    - **Escopo: auditar, corrigir o tema e documentar.** O gov.br entrega
+      tipografia como **CSS de elemento**, não como componente — o lugar fiel é
+      o item de tema. Um `<Heading level size>` tornaria o nível do cabeçalho
+      uma escolha visual (é assim que nasce salto de nível) e não alcançaria
+      Markdown/CMS/HTML de terceiro. Conferência, divergência e receita em
+      `docs/decisoes/tipografia-rawline.md`; ver `CHANGELOG.md`.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-824&t=gTlWkJ56nt7xpHYI-4
 
 ## Regras não negociáveis (checklist por componente)

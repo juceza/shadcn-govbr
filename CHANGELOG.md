@@ -323,6 +323,74 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- **Fundação `font-type` (tipografia): conferida contra o UIKIT — sem novo item
+  no registry, mas o item `theme` sobe para a geração 2.** O nó `20:824` é
+  **conclusivo**: é um *component set* `font-type` com 20 variantes — os papéis
+  do DS, cada um em duas colunas (a coluna `-4col` é o retrato, abaixo de 576px;
+  a coluna larga é o ≥ 576px). Toda medida desenhada cai **exatamente** num
+  `--font-size-scale-*` e todo peso num `--font-weight-*`: `h1` Medium `up-04` →
+  Light `up-06`; `h2` SemiBold `up-03` → Regular `up-05`; `h3` Bold `up-02` →
+  Medium `up-04`; `h4` Bold `up-01` → SemiBold `up-03`; `h5` ExtraBold `base` →
+  Bold `up-02` (caixa alta); `h6` ExtraBold `down-01` → ExtraBold `up-01` (caixa
+  alta); mais `legend` SemiBold `up-02`, `input` Medium `up-01`, `label`
+  SemiBold `base`, `placeholder` Italic `base`, `mark` e `code` Regular/Medium
+  `base`. O nó **não** define entrelinha (todas as variantes em `line-height`
+  automático) e `get_variable_defs` devolve só as quatro cores de amostra — no
+  UIKIT tipografia é *text style*, não variável.
+
+  **Auditoria de token: a escala está correta, mas o tema não a aplicava.** Os 9
+  `--font-weight-*`, 15 `--font-size-scale-*` e 3 `--font-line-height-*` do
+  `registry/new-york/theme/theme.css` (linhas 1286–1312) reproduzem
+  literalmente o `@govbr-ds/core/dist/core-tokens.css` (1152–1178) — nada a
+  corrigir aí. O defeito era outro: o `@layer base` só aplicava `font-family` ao
+  `body`. Medido no navegador, o corpo do texto renderizava a **16px/1.5** (o
+  padrão do navegador com o *preflight* do Tailwind) em vez dos **14px/1,45** do
+  gov.br, e um `<h1>` do consumidor não recebia papel nenhum.
+
+  **Correção em `scripts/generate-theme.mjs`** (o `theme.css` é gerado): (a) o
+  `body` passou a trazer os três aliases contextuais do DS — `--font-size`,
+  `--font-weight`, `--line-height` — **e** as três propriedades que os consomem;
+  sem os aliases, o `[font-weight:var(--font-weight)]` que `pagination.tsx` já
+  escrevia (linhas 60 e 270) era declaração inválida, descartada em silêncio;
+  (b) os papéis `h1`–`h6` e `p` (mais as classes `.h1`–`.h6`) foram transcritos
+  do `core.css` (16407–16513), com a media query em 576px. Conferido no
+  navegador nas duas faixas: bate casa a casa com a tabela do Figma.
+
+  **Divergência registrada:** o UIKIT desenha `paragraph` em `up-01` (16,8px) na
+  coluna larga, mas o `core.css` define `p` em `base` (14px) sem media query.
+  Seguimos o `core.css` — é a implementação oficial, é coerente com o `body` e
+  com todos os componentes já alinhados em `--font-size-scale-base` nos itens
+  anteriores do checklist.
+
+  **Auditoria dos componentes: duas correções.** `label.tsx` era o único arquivo
+  ainda com o CSS bruto do shadcn (`text-sm leading-none font-medium`): o UIKIT
+  define `label` como SemiBold em 14px, e `text-sm` só dá 14px por coincidência
+  do `font-size` raiz — passou a `[font-size:var(--font-size-scale-base)]` +
+  `[font-weight:var(--font-weight-semi-bold)]`. Em `datetimepicker.tsx` (174) o
+  `weekday` tinha `font-normal` concorrendo com
+  `[font-weight:var(--font-weight-medium)]` na mesma classe; o literal foi
+  removido (o `.flatpickr-weekday` do DS é `medium`). Todo o resto do registry e
+  a vitrine inteira já usavam token, sem salto de nível de cabeçalho, e o
+  `leading-none` de `tabs.tsx` é fiel ao `line-height: 1` do `core.css`.
+
+  **Auditoria da Rawline: sem divergência.** 18 `@font-face` declarados e 18
+  `.woff2` presentes em `public/fonts/rawline/`, correspondência exata (100–900
+  em `normal` e `italic`); nenhum peso sem arquivo, nenhum arquivo órfão. Todos
+  os pesos usados existem — o registry usa 400/500/600/700/800 e os papéis
+  acrescentam 300; 100, 200 e 900 ficam disponíveis sem uso, como manda a escala.
+
+  **Por que não publicar um item `typography`.** O gov.br entrega tipografia
+  como **CSS de elemento**, não como componente — o lugar fiel para isso é o
+  item de tema, que é justamente o CSS que o consumidor importa. Um
+  `<Heading level size>` transformaria "que nível é este cabeçalho" numa escolha
+  visual, que é exatamente como nasce um salto de nível (um `h2` → `h4` desses
+  já foi corrigido na vitrine no item **Empty**); com CSS de elemento, quem
+  precisa de "parece `h2`, mas o nível é `h3`" escreve `<h3 className="h2">`.
+  E o CSS de elemento alcança o que componente nenhum alcança: Markdown
+  renderizado, conteúdo de CMS, HTML de terceiro. A conferência, a divergência e
+  a receita de uso ficaram em `docs/decisoes/tipografia-rawline.md`, com
+  ponteiro no `README.md`.
+
 - **Fundação `icon`: conferida contra o UIKIT e documentada — sem novo item no
   registry.** O nó `24:473` é **conclusivo**, mas mostra que não há componente a
   publicar: é um *component set* cuja única propriedade é `size`, e cada uma das
