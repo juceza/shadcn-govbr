@@ -210,9 +210,12 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/notification
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/notification?ref_type=heads
-- [x] **Pagination** — geração 1. Estende o Pagination do shadcn (nav/ul/li);
-      `.br-pagination` (páginas circulares small/medium/large, ativa com --active +
-      aria-current, prev/next em setas FA, ellipsis); tokens; teste + a11y.
+- [x] **Pagination** — geração 2. Estende o Pagination do shadcn (nav/ul/li);
+      `.br-pagination` (páginas circulares small/medium/large escolhidos no nav,
+      ativa com --active + aria-current, prev/next circulares em setas FA, ellipsis
+      que abre a lista das páginas omitidas via Popover) + blocos da paginação
+      contextual (itens por página, informação, atalho de página, setas); tokens;
+      teste + a11y.
     - Documentação: https://www.gov.br/ds/components/pagination
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/pagination?ref_type=heads
 - [x] **Radio** — geração 1 (`radio-group`). Estende o RadioGroup do shadcn (Radix);
@@ -305,109 +308,109 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
 
 ### Revisar e ajustar componentes/blocks/tokens de acordo com o figma
 - [x] **Avatar**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1452&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1452&t=gTlWkJ56nt7xpHYI-4
 - [x] **Breadcrumb**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-983&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-983&t=gTlWkJ56nt7xpHYI-4
 - [x] **Card**
     - Figma: 
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=191-6752&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=191-6454&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=191-6752&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=191-6454&t=gTlWkJ56nt7xpHYI-4
 - [x] **Carousel**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=263-2999&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=263-2999&t=gTlWkJ56nt7xpHYI-4
 - [x] **Checkbox**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1171&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=66-48&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1104&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1171&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=66-48&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1104&t=gTlWkJ56nt7xpHYI-4
 - [x] **Cookiebar**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=174-230&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=174-230&t=gTlWkJ56nt7xpHYI-4
 - [x] **DateTimePicker**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-1048&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-1032&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-1048&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-1032&t=gTlWkJ56nt7xpHYI-4
 - [x] **Divider**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=13-164&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=13-164&t=gTlWkJ56nt7xpHYI-4
 - [x] **Footer**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=120-410&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=120-410&t=gTlWkJ56nt7xpHYI-4
 - [x] **Header**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=118-480&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=118-480&t=gTlWkJ56nt7xpHYI-4
 - [x] **Input**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-1025&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=67-2&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-1025&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=67-2&t=gTlWkJ56nt7xpHYI-4
 - [x] **Item**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=26-633&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=26-633&t=gTlWkJ56nt7xpHYI-4
 - [x] **List**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=26-807&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=26-807&t=gTlWkJ56nt7xpHYI-4
 - [x] **Menu**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=118-100&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=118-100&t=gTlWkJ56nt7xpHYI-4
 - [x] **Loading**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-819&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-819&t=gTlWkJ56nt7xpHYI-4
 - [x] **Magic Button**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-32&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-32&t=gTlWkJ56nt7xpHYI-4
 - [x] **Message**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=74-634&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-886&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=74-634&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-886&t=gTlWkJ56nt7xpHYI-4
 - [x] **Modal**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1355&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1355&t=gTlWkJ56nt7xpHYI-4
 - [x] **Notification**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=27-4192&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=87-11&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Pagination**
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=27-4192&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=87-11&t=gTlWkJ56nt7xpHYI-4
+- [x] **Pagination**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1399&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1302&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1399&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1302&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Radio**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1239&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1174&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1210&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1239&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1174&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1210&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Select**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-393&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-393&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Sign-in**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=126-2013&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=126-2013&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Skip-Link**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=152-2533&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=152-2533&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Step**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=190-2872&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=84-2281&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=190-2872&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=84-2281&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Switch**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1250&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1250&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Tab**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-888&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-852&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-888&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-852&t=gTlWkJ56nt7xpHYI-4
 - [x] **Table**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=106-767&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=91-218&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=106-767&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=91-218&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Tag**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1228&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1228&t=gTlWkJ56nt7xpHYI-4
 - [x] **Textarea**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=72-9&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=72-9&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Tooltip**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-673&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-673&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Upload**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-736&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-736&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Wizard**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=84-2483&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=84-2483&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Empty**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=136-923&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=136-923&t=gTlWkJ56nt7xpHYI-4
 - [ ] **UI Cursor**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=143-758&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=143-758&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Slider**
     - Figma:
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=348-2333&t=gTlWkJ56nt7xpHYI-4
-      - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=355-2301&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=348-2333&t=gTlWkJ56nt7xpHYI-4
+      - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=355-2301&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Grid**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=542-2594&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=542-2594&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Icon**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-473&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-473&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Font Type**
-    - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-824&t=gTlWkJ56nt7xpHYI-4
+    - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-824&t=gTlWkJ56nt7xpHYI-4
 
 ## Regras não negociáveis (checklist por componente)
 - [ ] Token decide estilo — **nenhum valor literal** de cor/medida (nem cor derivada

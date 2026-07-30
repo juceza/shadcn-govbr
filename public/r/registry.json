@@ -349,9 +349,10 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination gov.br",
-      "description": "Paginação do Design System gov.br (geração 1): nav semântico com páginas circulares nos tamanhos do DS (--pagination-small/medium/large = 24/32/40px) afastadas por --pagination-margin, página ativa (--active) com aria-current, prev/next em setas (Font Awesome) e ellipsis. Estende o Pagination do shadcn. Embute ícone — traz o Font Awesome.",
+      "description": "Paginação do Design System gov.br (geração 2): nav semântico com páginas circulares nos tamanhos do DS (--pagination-small/medium/large = 24/32/40px, escolhidos no nav como .br-pagination.small|medium|large) afastadas por --pagination-margin, página ativa (--active) com aria-current, prev/next circulares em setas (Font Awesome) e ellipsis que abre a lista das páginas omitidas (Popover do shadcn, role=menu, rolagem em --gray-10/30/40). Traz também os blocos da paginação contextual — itens por página, informação do intervalo, atalho de página (largura em --pagination-select-width, corte em 576px) e par de setas. Estende o Pagination do shadcn. Embute ícone — traz o Font Awesome.",
       "dependencies": [
         "@radix-ui/react-slot",
+        "@radix-ui/react-popover",
         "@fortawesome/fontawesome-svg-core",
         "@fortawesome/free-solid-svg-icons",
         "@fortawesome/react-fontawesome"

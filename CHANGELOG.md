@@ -316,30 +316,75 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     parte (item `label`). Testes de comportamento (exclusividade, teclado,
     disabled) + axe em `registry/new-york/ui/radio-group.test.tsx`.
 
-- **`pagination` — Pagination gov.br (geração 1).** Estende o Pagination do
-  shadcn/ui (nav/ul/li semânticos) com a anatomia do `.br-pagination`.
-  - **Estrutura:** `Pagination`, `PaginationContent`, `PaginationItem`,
-    `PaginationLink` (com `isActive`/`size`/`asChild`), `PaginationPrevious`,
-    `PaginationNext`, `PaginationEllipsis`.
-  - **Anatomia gov.br:** páginas circulares nos tamanhos do DS —
-    `--pagination-small/medium/large` (24/32/40px) servidos na raiz e consumidos
-    por `--pagination-size` —, afastadas por `--pagination-margin`; página ativa
-    com fundo `--active`, `--color-dark` e semibold + `aria-current`; hover por
-    sobreposição em `:not(:disabled)` (e respeitando `aria-disabled`, porque a
-    página costuma ser um `<a>`); prev/next em setas (Font Awesome
-    `faAngleLeft/Right`).
-  - **Pendente da revisão contra o UIKIT:** a paginação do DS também traz um
-    **seletor de itens por página** (`--pagination-select-width`, 88px, já servido
-    como token) e uma **ellipsis interativa** — um botão que abre a lista das
-    páginas escondidas, com rolagem em `--gray-10/30/40` e `max-height` de 220px.
-    Aqui a ellipsis segue decorativa. Os ajustes acima foram conferidos contra o
-    `.br-pagination` do `core.css`; a conferência visual contra o UIKIT (nós
-    `75:1399` e `75:1302`) ficou para depois, porque o MCP do Figma atingiu o
-    limite de chamadas do plano.
+- **`pagination` — Pagination gov.br (geração 2).** Estende o Pagination do
+  shadcn/ui (nav/ul/li semânticos) com a anatomia do `.br-pagination`. Geometria,
+  estados e composição conferidos contra o UIKIT no Figma (nós `75:1399` —
+  variantes *default* e *contextual* — e `75:1302` — `pagination-page` nos
+  estados default/hover/pressed/actived) e contra
+  `components/pagination/pagination.css` + `examples/` do core.
+  - **Estrutura:** `Pagination` (agora com `size`), `PaginationContent`,
+    `PaginationItem`, `PaginationLink` (com `isActive`/`asChild`),
+    `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis` +
+    `PaginationEllipsisItem`, e os blocos da paginação contextual
+    `PaginationPerPage`, `PaginationInformation`, `PaginationGoToPage` e
+    `PaginationArrows`.
+  - **O tamanho passou a ser do nav (mudança de API).** No DS o modificador é
+    `.br-pagination.small|medium|large`, que serve `--pagination-size` para todas
+    as partes; `size` saiu do `PaginationLink` e virou prop de `Pagination`
+    (default `medium`), refletido também em `data-size`. Quem usava
+    `<PaginationLink size="large">` passa a usar `<Pagination size="large">`.
+  - **Ellipsis interativa.** Como no UIKIT (onde ela é um `button`) e no markup do
+    core (`li.pagination-ellipsis > button[data-toggle=dropdown]` +
+    `div.br-list[role=menu]`), `PaginationEllipsis` **com filhos** vira o gatilho
+    que abre a lista das páginas omitidas: painel com `role="menu"`,
+    `PaginationEllipsisItem` com `role="menuitem"`, rolagem em
+    `--gray-10/30/40`, `z-index: var(--z-index-layer-1)` e altura máxima de 220px.
+    **Sem filhos ela segue decorativa** (`aria-hidden` + texto oculto), então o uso
+    da geração 1 continua valendo. O painel reaproveita o **Popover** do
+    shadcn/Radix (já dependência do `datetimepicker`) em vez do DropdownMenu, para
+    não introduzir `@radix-ui/react-dropdown-menu`; o teclado é o do Popover
+    (Tab/Escape/clique fora), sem navegação por setas.
+  - **Paginação contextual.** Os blocos são só layout + token: o controle de dentro
+    é o `select`/`input` do próprio registry e o divisor vertical é o `divider`.
+    `PaginationPerPage`/`PaginationGoToPage` servem a largura
+    `--pagination-select-width` (88px) e a altura `--pagination-medium` ao controle
+    descendente (por `data-slot`, não por `style` inline) e achatam o rótulo como
+    o DS faz; `PaginationInformation` e `PaginationGoToPage` só aparecem de
+    **576px** para cima (`d-none d-sm-flex` do DS).
+  - **Prev/next circulares.** No DS são `.br-button.circle`: sem padding lateral e
+    com largura igual à altura. Passam a consumir `--pagination-size`.
+  - **Tokens cunhados:** `--pagination-list-max-height` (220px) e
+    `--pagination-list-min-width` (4em) — nomes que este item cria porque o core
+    traz esses dois valores literais, para que o consumidor possa sobrescrevê-los
+    por `className`.
+  - **Divergências UIKIT × core (e a escolha):**
+    - *afastamento entre páginas* — o UIKIT desenha as páginas num auto-layout com
+      `gap: 4px`; o core dá `margin: 0 calc(var(--pagination-margin) * 0.5)` a cada
+      página, o que soma **8px** entre vizinhas. Ficamos com o **core**, que é a
+      implementação publicada, e mantivemos o token.
+    - *fundo da página em repouso* — no UIKIT o `pagination-page` tem fundo branco
+      (`--pure-0`); no core `.page` é transparente e o hover/pressed são
+      sobreposições de `--interactive-rgb`. Ficamos com o **core**: sobre a
+      superfície clara do DS o resultado visual é o mesmo e a página não fica com
+      um disco branco sobre fundos coloridos.
+    - *tamanho de prev/next* — no core os botões de seta são `.br-button.circle`
+      no tamanho padrão (40px) e só a ellipsis recebe
+      `--button-size: var(--pagination-size)`; o UIKIT desenha os três com 32px, do
+      mesmo tamanho das páginas. Ficamos com o **UIKIT**, porque uma seta maior que
+      a página desalinha a fileira nos tamanhos `small`/`medium`.
+    - *corpo do número* — o core não declara `font-size` em `.page` (herda os 14px
+      do corpo); o UIKIT desenha 16.8px. Ficamos com o **UIKIT**
+      (`--font-size-scale-up-01`), que é também o corpo do `.br-button`.
+  - **Fora desta geração:** o `dark-mode`/`inverted` do `.br-pagination` (o projeto
+    não usa `dark:` e a inversão será tratada junto com o resto do registry) e a
+    navegação por setas dentro da lista da ellipsis.
   - **Acessibilidade:** `nav[aria-label="Paginação"]`, `aria-current="page"` na
-    ativa, controles com nome acessível, ícones decorativos. Testes de
-    comportamento + axe em `registry/new-york/ui/pagination.test.tsx`.
-  - **Font Awesome:** embute setas/ellipsis → traz o FA como dependência.
+    ativa, controles com nome acessível (inclusive o gatilho da ellipsis:
+    "Abrir ou fechar a lista de paginação"), ícones decorativos. Testes de
+    comportamento (abrir/fechar a lista, tokens, breakpoint) + axe em
+    `registry/new-york/ui/pagination.test.tsx`.
+  - **Font Awesome:** embute setas/ellipsis → traz o FA como dependência. Deps npm:
+    `@radix-ui/react-slot`, `@radix-ui/react-popover`.
 
 - **`notification` — Notification gov.br (geração 1).** Painel de notificações
   (`.br-notification`, extraído do `core.css`): a superfície ancorável a um

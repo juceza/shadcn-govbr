@@ -23,6 +23,7 @@ import {
   BreadcrumbSeparator,
 } from "@/registry/new-york/ui/breadcrumb"
 import { Button } from "@/registry/new-york/ui/button"
+import { Divider } from "@/registry/new-york/ui/divider"
 import {
   Footer,
   FooterAssigns,
@@ -62,13 +63,25 @@ import {
 } from "@/registry/new-york/ui/menu"
 import {
   Pagination,
+  PaginationArrows,
   PaginationContent,
   PaginationEllipsis,
+  PaginationEllipsisItem,
+  PaginationGoToPage,
+  PaginationInformation,
   PaginationItem,
   PaginationLink,
   PaginationNext,
+  PaginationPerPage,
   PaginationPrevious,
 } from "@/registry/new-york/ui/pagination"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/new-york/ui/select"
 import { SignIn } from "@/registry/new-york/ui/sign-in"
 import { SkipLink } from "@/registry/new-york/ui/skip-link"
 import { Step, Steps } from "@/registry/new-york/ui/step"
@@ -271,7 +284,19 @@ function PaginationDemo() {
           </PaginationItem>
         ))}
         <PaginationItem>
-          <PaginationEllipsis />
+          {/* Com filhos, a ellipsis vira o botão que abre as páginas omitidas. */}
+          <PaginationEllipsis>
+            {[4, 5, 6, 7, 8, 9, 10, 11].map((n) => (
+              <PaginationEllipsisItem
+                key={n}
+                href="#pagination"
+                aria-label={`Página ${n}`}
+                onClick={irPara(n)}
+              >
+                {n}
+              </PaginationEllipsisItem>
+            ))}
+          </PaginationEllipsis>
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="#pagination" onClick={irPara(12)}>
@@ -285,6 +310,63 @@ function PaginationDemo() {
           />
         </PaginationItem>
       </PaginationContent>
+    </Pagination>
+  )
+}
+
+function PaginationContextualDemo() {
+  const [porPagina, setPorPagina] = React.useState("10")
+  const [pagina, setPagina] = React.useState("1")
+  const total = 100
+  const inicio = (Number(pagina) - 1) * Number(porPagina) + 1
+  const fim = Math.min(total, inicio + Number(porPagina) - 1)
+
+  return (
+    <Pagination className="w-full max-w-[640px] justify-between">
+      <PaginationPerPage>
+        <label htmlFor="pagination-por-pagina">Exibir</label>
+        <Select value={porPagina} onValueChange={setPorPagina}>
+          <SelectTrigger id="pagination-por-pagina">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {["10", "20", "30"].map((n) => (
+              <SelectItem key={n} value={n}>
+                {n}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </PaginationPerPage>
+      <Divider
+        orientation="vertical"
+        className="mx-[var(--spacing-scale-2x)] h-[var(--pagination-size)]"
+      />
+      <PaginationInformation>
+        {inicio}–{fim} de {total} itens
+      </PaginationInformation>
+      <PaginationGoToPage>
+        <label htmlFor="pagination-ir-para">Página</label>
+        <Select value={pagina} onValueChange={setPagina}>
+          <SelectTrigger id="pagination-ir-para">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {Array.from(
+              { length: Math.ceil(total / Number(porPagina)) },
+              (_, i) => String(i + 1)
+            ).map((n) => (
+              <SelectItem key={n} value={n}>
+                {n}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </PaginationGoToPage>
+      <PaginationArrows>
+        <PaginationPrevious href="#pagination" />
+        <PaginationNext href="#pagination" />
+      </PaginationArrows>
     </Pagination>
   )
 }
@@ -421,7 +503,16 @@ export const NAVEGACAO: Categoria = {
       id: "pagination",
       nome: "Pagination",
       doc: "https://www.gov.br/ds/components/pagination",
-      demo: <PaginationDemo />,
+      demo: (
+        <>
+          <DemoRow titulo="Padrão (a ellipsis abre as páginas omitidas)">
+            <PaginationDemo />
+          </DemoRow>
+          <DemoRow titulo="Contextual" className="w-full">
+            <PaginationContextualDemo />
+          </DemoRow>
+        </>
+      ),
     },
     {
       id: "tabs",
