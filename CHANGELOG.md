@@ -269,15 +269,50 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     `display:none`). Sem ícone → **não** declara Font Awesome. Testes de
     comportamento/foco + axe em `registry/new-york/ui/skip-link.test.tsx`.
 
-- **`sign-in` — Sign In gov.br (geração 1).** Botão de login (`.br-sign-in` /
-  `.br-button.sign-in`, extraído do `core.css`): botão especializado transparente
-  com cor `--interactive`, raio pill e `--font-weight-semi-bold` para a ação
-  "Entrar".
-  - **Tamanhos:** `xsmall`/`small`/`medium`/`large`; modificador `block`.
-  - **Estados:** hover por sobreposição, foco tracejado dourado, disabled.
-  - Slot de ícone/marca via `children` (icon-agnóstico → **não** declara Font
-    Awesome); suporta `asChild`. Testes de comportamento + axe em
-    `registry/new-york/ui/sign-in.test.tsx`.
+- **`sign-in` — Sign In gov.br (geração 2).** Botão de login (`.br-sign-in` /
+  `.br-button.sign-in`). Geometria e variantes conferidas contra o UIKIT no Figma
+  (nó `126:2013` — props `type` internal/external/iconic × `density`
+  high/medium/low × `version` standart/alternative) e contra o `signin.css` do
+  `@govbr-ds/core`.
+  - **Compõe o item `button`**, porque no DS o sign-in é literalmente um
+    `.br-button` com a classe `sign-in`: hover/pressed por sobreposição, foco
+    tracejado dourado, `disabled`, densidades, `block`, `circle`, `loading`,
+    `active` e `asChild` vêm de lá. O sign-in só redefine o que o DS redefine.
+  - **Superfície:** o `.br-sign-in` **não** é transparente — serve
+    `--sign-in-background` e pinta o fundo. `variant="default"` (o
+    `.br-sign-in` sem modificador, "Ênfase Secundária" do `examples.html` =
+    `version=standart` do UIKIT) usa `--gray-2` com tinta `--interactive`;
+    `variant="primary"` (= `version=alternative`) usa `--interactive-light` com
+    tinta `--color-dark` e sobreposição nas opacidades *dark*.
+  - **Fundo escuro:** prop `inverted` (`.br-sign-in.inverted` do DS), por troca
+    de token (`--interactive-dark`, `--background-dark`, `--hover-dark`,
+    `--pressed-dark`, `--focus-color-dark`) — sem classes `dark:`.
+  - **Métrica própria:** padding horizontal de `--spacing-scale-2x` (o botão usa
+    `3x`), gap de `--spacing-scale-half` e marca em `<img>` limitada a
+    `--sign-in-img` (`--spacing-scale-2xh`, os 20px do DS) — é assim que sai o
+    "tipo externo" com o logotipo gov.br. O "tipo icônico" do UIKIT é o `circle`
+    do botão. Ícone/marca entram por `children` (icon-agnóstico → **não**
+    declara Font Awesome).
+  - **Divergências UIKIT × core (escolha registrada):**
+    - **Superfície clara:** o UIKIT pinta a pílula em `gray-01` (#fcfcfc) e o
+      ícone circular em `gray-02` (#f8f8f8); o `signin.css` usa `--gray-2` nos
+      dois. Ficou o **core** — é uniforme, a diferença é imperceptível e o token
+      já existe no tema.
+    - **Peso da fonte:** o UIKIT escreve o rótulo em Rawline **Bold**; o core usa
+      `--font-weight-semi-bold`. Ficou o **core**, para o sign-in não desalinhar
+      do `button` (que tomou a mesma decisão).
+    - **Densidade extra:** o UIKIT só desenha 32/40/48px (`small`/`medium`/
+      `large`); o `xsmall` (24px) existe só no core e continua disponível.
+  - **Fora desta geração:** o estado autenticado (avatar + nome + gatilho de
+    menu) não vive neste nó nem no `signin.css` — no DS ele é o `.avatar` de
+    `.header-actions`, já coberto pelos itens `header` e `avatar`. As ênfases
+    `secondary`/`danger`/`success`/`warning`/`info` que o `signin.css` herda do
+    botão não aparecem no UIKIT e não foram expostas na prop `variant`.
+  - **Mudança de API:** o export `signInVariants` saiu. O sign-in não tem mais um
+    `cva` próprio — quem precisava das classes deve usar o `buttonVariants` do
+    item `button`, que agora é `registryDependency` do sign-in.
+  - Testes de comportamento (type=button, ênfases, `inverted`, `circle`, marca em
+    imagem, `loading`) + axe em `registry/new-york/ui/sign-in.test.tsx`.
 
 - **`select` — Select gov.br (geração 1).** Estende o Select do shadcn/ui (Radix
   Select) com a anatomia do `.br-select` (extraída do `core.css`). Geometria e

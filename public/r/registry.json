@@ -418,10 +418,9 @@
       "name": "sign-in",
       "type": "registry:ui",
       "title": "Sign In gov.br",
-      "description": "Botão de login do Design System gov.br (geração 1): botão especializado (transparente, cor interativa, pill, semibold) para a ação Entrar, com tamanhos e slot de ícone/marca. Icon-agnóstico — sem Font Awesome. Suporta asChild e block.",
-      "dependencies": [
-        "@radix-ui/react-slot",
-        "class-variance-authority"
+      "description": "Botão de login do Design System gov.br (geração 1): no DS o sign-in é um `.br-button` com a classe `sign-in`, então ele compõe o item `button` e só redefine o que o DS redefine — superfície clara (--gray-2) ou azul cheia (ênfase `primary`), padding de 16px, gap de 4px e marca em `<img>` limitada a 20px. Densidades xsmall–large, tipo icônico via `circle`, `block`, `loading` e `asChild` vêm do button; a prop `inverted` traz a versão de fundo escuro por troca de token (sem classes `dark:`). Icon-agnóstico — sem Font Awesome.",
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/button.json"
       ],
       "files": [
         {

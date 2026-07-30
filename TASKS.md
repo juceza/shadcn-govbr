@@ -233,9 +233,11 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       FA, teclado); tokens; teste + a11y. Setup ganhou stubs de pointer/scroll.
     - Documentação: https://www.gov.br/ds/components/select
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/select?ref_type=heads
-- [x] **Sign-in** — geração 1. Botão de login `.br-sign-in` (transparente, pill,
-      semibold, tamanhos xsmall–large, block, asChild, slot de ícone); tokens;
-      teste + a11y.
+- [x] **Sign-in** — geração 2. Botão de login `.br-sign-in`: compõe o `button`
+      (no DS é `.br-button.sign-in`) e redefine só o que o DS redefine —
+      superfície `--gray-2` ou `primary` em azul cheio, padding 2x, gap half,
+      marca em `<img>` até 20px; `inverted` por token; tipo icônico = `circle`;
+      tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/sign-in
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/sign-in?ref_type=heads
 - [x] **Skip-Link** — geração 1. `.br-skiplink` (oculto até o foco, desliza para o
@@ -369,7 +371,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1210&t=gTlWkJ56nt7xpHYI-4
 - [x] **Select**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-393&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Sign-in**
+- [x] **Sign-in**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=126-2013&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Skip-Link**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=152-2533&t=gTlWkJ56nt7xpHYI-4

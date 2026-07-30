@@ -449,19 +449,50 @@ function UploadDemo() {
 
 function SignInDemo() {
   return (
-    <DemoRow titulo="Tamanhos">
-      <SignIn size="small">
-        <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
-        Entrar
-      </SignIn>
-      <SignIn>
-        <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
-        Entrar com gov.br
-      </SignIn>
-      <SignIn size="large" disabled>
-        Entrar (desabilitado)
-      </SignIn>
-    </DemoRow>
+    <>
+      <DemoRow titulo="Ênfases (tipo interno)">
+        <SignIn>
+          <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+          Entrar
+        </SignIn>
+        <SignIn variant="primary">
+          <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+          Entrar
+        </SignIn>
+        <SignIn disabled>Entrar (desabilitado)</SignIn>
+      </DemoRow>
+      <DemoRow titulo="Densidades (alta, média e baixa)">
+        <SignIn size="small">Entrar com gov.br</SignIn>
+        <SignIn>Entrar com gov.br</SignIn>
+        <SignIn size="large">Entrar com gov.br</SignIn>
+      </DemoRow>
+      <DemoRow titulo="Tipo icônico (circle)">
+        <SignIn circle size="small" aria-label="Entrar com gov.br">
+          <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+        </SignIn>
+        <SignIn circle aria-label="Entrar com gov.br">
+          <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+        </SignIn>
+        <SignIn circle variant="primary" size="large" aria-label="Entrar com gov.br">
+          <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+        </SignIn>
+      </DemoRow>
+      <DemoRow titulo="Sobre fundo escuro (inverted)">
+        <div className="flex flex-wrap items-center gap-[var(--spacing-scale-2x)] bg-[var(--blue-warm-vivid-90)] p-[var(--spacing-scale-2x)]">
+          <SignIn inverted>
+            <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+            Entrar
+          </SignIn>
+          <SignIn inverted variant="primary">
+            <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+            Entrar
+          </SignIn>
+          <SignIn inverted circle aria-label="Entrar com gov.br">
+            <FontAwesomeIcon icon={faRightToBracket} aria-hidden="true" />
+          </SignIn>
+        </div>
+      </DemoRow>
+    </>
   )
 }
 
