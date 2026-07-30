@@ -247,20 +247,44 @@ function TableDemo() {
 
 function ListDemo() {
   return (
-    <List aria-label="Serviços" className="max-w-[420px]">
-      <ListHeader>Serviços em destaque</ListHeader>
-      <Item asChild interactive>
-        <li>Emitir certidão</li>
-      </Item>
-      <Divider />
-      <Item asChild interactive>
-        <li>Consultar processo</li>
-      </Item>
-      <Divider />
-      <Item asChild interactive>
-        <li>Atualizar cadastro</li>
-      </Item>
-    </List>
+    <>
+      <DemoRow titulo="Vertical">
+        <List aria-label="Serviços" className="w-full max-w-[420px]">
+          <ListHeader>Serviços em destaque</ListHeader>
+          <Item asChild interactive>
+            <li>Emitir certidão</li>
+          </Item>
+          <Divider />
+          <Item asChild interactive>
+            <li>Consultar processo</li>
+          </Item>
+          <Divider />
+          <Item asChild interactive>
+            <li>Atualizar cadastro</li>
+          </Item>
+        </List>
+      </DemoRow>
+      <DemoRow titulo="Horizontal (linhas dividem a fileira)">
+        <List
+          horizontal
+          aria-label="Canais de atendimento"
+          className="w-full max-w-[560px]"
+        >
+          <ListHeader>Canais</ListHeader>
+          <Item asChild interactive>
+            <li>Presencial</li>
+          </Item>
+          <Divider orientation="vertical" />
+          <Item asChild interactive>
+            <li>Telefone</li>
+          </Item>
+          <Divider orientation="vertical" />
+          <Item asChild interactive>
+            <li>Aplicativo</li>
+          </Item>
+        </List>
+      </DemoRow>
+    </>
   )
 }
 

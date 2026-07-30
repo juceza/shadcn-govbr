@@ -32,6 +32,36 @@ describe("List (shadcn-govbr)", () => {
     )
   })
 
+  it("na horizontal o cabeçalho ocupa a fileira e as linhas dividem o espaço", () => {
+    render(<List data-testid="l" horizontal />)
+    const cls = screen.getByTestId("l").className
+    expect(cls).toContain("[&>[data-slot=list-header]]:w-full")
+    expect(cls).toContain("[&>[data-slot=item]]:flex-1")
+    expect(cls).toContain("[&>[data-slot=item]]:min-h-[56px]")
+  })
+
+  it("recua e anima a sublista, como o DS", () => {
+    render(<List data-testid="l" />)
+    const cls = screen.getByTestId("l").className
+    expect(cls).toContain(
+      "[&_[data-slot=list]_[data-slot=item]]:px-[var(--spacing-scale-3x)]"
+    )
+    expect(cls).toContain("[&_[data-slot=list]]:overflow-hidden")
+  })
+
+  it.each(
+    [
+      ["one", "h-[2em]"],
+      ["two", "h-[4em]"],
+      ["three", "h-[6em]"],
+    ] as const
+  )("a densidade %s fixa a altura das linhas", (lines, altura) => {
+    render(<List data-testid="l" lines={lines} />)
+    const el = screen.getByTestId("l")
+    expect(el).toHaveAttribute("data-lines", lines)
+    expect(el.className).toContain(`[&_[data-slot=item]]:${altura}`)
+  })
+
   it("ListHeader exibe o título do grupo", () => {
     render(<ListHeader>Categorias</ListHeader>)
     expect(screen.getByText("Categorias")).toBeInTheDocument()

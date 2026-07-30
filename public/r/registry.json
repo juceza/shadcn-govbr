@@ -240,7 +240,7 @@
       "name": "list",
       "type": "registry:ui",
       "title": "List gov.br",
-      "description": "Lista do Design System gov.br (geração 1): container semântico (.br-list, <ul> por padrão) que agrupa itens, com cabeçalho opcional (ListHeader) e orientação horizontal. Compõe com os itens `item` e `divider`.",
+      "description": "Lista do Design System gov.br (geração 1): container semântico (.br-list, <ul> por padrão) que agrupa itens, com cabeçalho opcional (ListHeader), orientação horizontal (cabeçalho na fileira inteira, linhas em flex:1 com min-height 56px), densidade por linhas (one/two/three) e sublista recuada com transição. Compõe com os itens `item` e `divider`.",
       "dependencies": [
         "@radix-ui/react-slot"
       ],

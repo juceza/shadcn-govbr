@@ -374,11 +374,25 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   do `core.css`) que agrupa itens.
   - **Estrutura:** `List` (semântico `<ul>` por padrão, com `asChild` para
     `<ol>`/`<nav>`) e `ListHeader` (título do grupo, `--font-weight-bold`).
-  - **Orientação:** vertical (padrão) e `horizontal`.
+  - **Orientação:** vertical (padrão) e `horizontal` — nesta, como no DS, o
+    cabeçalho ocupa a **fileira inteira** (`width: 100%` + `flex-grow`) e as linhas
+    dividem o espaço (`flex: 1`, `width: auto`) com a **altura mínima de 56px**.
+  - **Densidade `lines`** (`one`/`two`/`three`, o `.br-list[data-one-line]` e
+    afins): fixa a altura das linhas em 2em/4em/6em e tira o padding vertical
+    delas.
+  - **Sublista:** recolhe com a transição de 400ms do DS e recua as linhas em
+    `--spacing-scale-3x`, como o `.br-item[data-toggle] ~ .br-list`.
+  - **Hover da linha destaca o botão** que ela carrega (sobreposição de
+    `--interactive-rgb`), como o `.br-list .br-item .content:hover button`.
   - Compõe com os itens **`item`** (linhas) e **`divider`** (separadores) —
     declara `item` como `registryDependencies`. Sem ícone → **não** declara Font
-    Awesome. Testes de semântica/composição + axe em
+    Awesome. Testes de semântica/composição/orientação/densidade + axe em
     `registry/new-york/ui/list.test.tsx`.
+  - Conferido contra o UIKIT no Figma (nó `26:807`), que mostra a lista vertical
+    com grupo colapsável e a horizontal com as linhas lado a lado separadas por
+    divisor vertical. As alturas por linha da **horizontal** (56/72px no
+    `.one-line`/`.two-lines` de cada item) ficam a cargo do consumidor: no DS elas
+    vivem no item, não na lista.
 
 - **`item` — Item gov.br (geração 1).** Primitivo de linha de lista (`.br-item`,
   extraído do `core.css`) — a unidade base reutilizada por List, Menu e afins.
