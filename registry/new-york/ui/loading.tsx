@@ -22,8 +22,22 @@ type LoadingProps = React.ComponentProps<"div"> &
     value?: number
   }
 
-// Diâmetros do DS (component-local, sem token semântico): sm 24px
-// (--spacing-scale-3x), md 44px; progresso determinado 84px.
+// Bloco de tokens do .br-loading. O componente serve os valores e as partes
+// apenas os consomem — inclusive a camada e o `position: relative` da raiz.
+const loadingTokens = [
+  "[--loading-diameter:84px]",
+  "[--loading-stroke:5px]",
+  "[--loading-indetermined-color:var(--interactive)]",
+  "[--loading-indetermined-diameter-sm:24px]",
+  "[--loading-indetermined-diameter-md:44px]",
+  "relative z-[var(--z-index-layer-4)]",
+].join(" ")
+
+// O SVG do progresso precisa dos números para calcular a circunferência, então
+// eles espelham --loading-diameter e --loading-stroke declarados acima.
+const DIAMETER = 84
+const STROKE = 5
+
 function Loading({
   className,
   size = "sm",
@@ -34,8 +48,8 @@ function Loading({
   // Modo determinado: progresso circular com porcentagem.
   if (value != null) {
     const clamped = Math.max(0, Math.min(100, value))
-    const diameter = 84
-    const stroke = 5
+    const diameter = DIAMETER
+    const stroke = STROKE
     const r = (diameter - stroke) / 2
     const circumference = 2 * Math.PI * r
     const offset = circumference * (1 - clamped / 100)
@@ -47,11 +61,12 @@ function Loading({
         aria-valuemax={100}
         aria-label={label}
         className={cn(
-          "relative inline-grid place-items-center",
+          loadingTokens,
+          "inline-grid place-items-center",
+          "size-[var(--loading-diameter)]",
           "text-[var(--interactive)] [font-size:var(--font-size-scale-up-02)] [font-weight:var(--font-weight-semi-bold)]",
           className
         )}
-        style={{ width: diameter, height: diameter }}
         {...props}
       >
         <svg
@@ -86,20 +101,33 @@ function Loading({
     )
   }
 
-  // Modo indeterminado: anel girando.
-  const dim = size === "md" ? 44 : "var(--spacing-scale-3x)"
-  const borderWidth = size === "md" ? "4px" : "var(--surface-width-md)"
+  // Modo indeterminado: anel girando. --loading-size vem do diâmetro da
+  // densidade escolhida, e a espessura é a do DS (2px no sm, 4px no md).
   return (
     <div
       role="status"
       aria-label={label}
-      className={cn("inline-block", className)}
+      className={cn(
+        loadingTokens,
+        "inline-block",
+        size === "md"
+          ? "[--loading-size:var(--loading-indetermined-diameter-md)]"
+          : "[--loading-size:var(--loading-indetermined-diameter-sm)]",
+        className
+      )}
       {...props}
     >
       <span
         aria-hidden="true"
-        className="block animate-spin rounded-full border-[var(--interactive)] border-r-transparent"
-        style={{ width: dim, height: dim, borderWidth }}
+        className={cn(
+          "block rounded-full",
+          "size-[var(--loading-size)]",
+          "border-[var(--loading-indetermined-color)] border-r-transparent",
+          size === "md" ? "border-4" : "border-2",
+          // Uma volta a cada 1,3s, como o `spinAround` do DS (o `animate-spin` do
+          // Tailwind gira em 1s).
+          "animate-spin [animation-duration:1.3s] [animation-timing-function:linear]"
+        )}
       />
       <span className="sr-only">{label}</span>
     </div>

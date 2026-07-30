@@ -258,7 +258,7 @@
       "name": "loading",
       "type": "registry:ui",
       "title": "Loading gov.br",
-      "description": "Indicador de carregamento do Design System gov.br (geração 1): spinner indeterminado (sm/md) com role=status e progresso circular determinado (0–100%) com role=progressbar. Cores em token; sem Font Awesome.",
+      "description": "Indicador de carregamento do Design System gov.br (geração 1): spinner indeterminado (sm/md, uma volta a cada 1,3s como o spinAround do DS) com role=status e progresso circular determinado (0–100%) com role=progressbar. Diâmetros, traço e camada servidos por token (--loading-diameter, --loading-stroke, --loading-indetermined-diameter-sm/md); sem Font Awesome.",
       "files": [
         {
           "path": "registry/new-york/ui/loading.tsx",

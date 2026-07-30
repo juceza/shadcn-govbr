@@ -18,10 +18,30 @@ describe("Loading (shadcn-govbr)", () => {
     )
   })
 
-  it("aplica o tamanho md quando pedido", () => {
-    render(<Loading size="md" />)
+  it("aplica o tamanho md escolhendo o diâmetro do DS", () => {
+    render(<Loading size="md" data-testid="l" />)
+    const raiz = screen.getByTestId("l")
+    expect(raiz.className).toContain(
+      "[--loading-size:var(--loading-indetermined-diameter-md)]"
+    )
+    expect(raiz.className).toContain("[--loading-indetermined-diameter-md:44px]")
     const spinner = document.querySelector('[aria-hidden="true"]') as HTMLElement
-    expect(spinner.style.width).toBe("44px")
+    expect(spinner.className).toContain("size-[var(--loading-size)]")
+    expect(spinner.className).toContain("border-4")
+  })
+
+  it("o anel dá uma volta a cada 1,3s, como o spinAround do DS", () => {
+    render(<Loading />)
+    const spinner = document.querySelector('[aria-hidden="true"]') as HTMLElement
+    expect(spinner.className).toContain("[animation-duration:1.3s]")
+    expect(spinner.className).toContain("border-2")
+  })
+
+  it("o progresso determinado usa o diâmetro em token", () => {
+    render(<Loading value={42} data-testid="l" />)
+    const raiz = screen.getByTestId("l")
+    expect(raiz.className).toContain("[--loading-diameter:84px]")
+    expect(raiz.className).toContain("size-[var(--loading-diameter)]")
   })
 
   it("modo determinado expõe role=progressbar com aria-valuenow", () => {

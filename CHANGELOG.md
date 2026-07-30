@@ -377,14 +377,25 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 - **`loading` — Loading gov.br (geração 1).** Indicador de carregamento
   (`.br-loading`, extraído do `core.css`).
-  - **Indeterminado:** anel girando (tamanhos `sm` 24px / `md` 44px), mesma
-    técnica do spinner do Button; `role="status"` com rótulo acessível.
+  - **Indeterminado:** anel girando com **uma volta a cada 1,3s** (o `spinAround`
+    do DS — o `animate-spin` do Tailwind gira em 1s), nos diâmetros
+    `--loading-indetermined-diameter-sm/md` (24/44px) e com a espessura do DS
+    (2px no `sm`, 4px no `md`); `role="status"` com rótulo acessível.
   - **Determinado:** progresso circular 0–100% com `role="progressbar"` e
-    `aria-valuenow`. O DS desenha isso com ~100 regras CSS; aqui foi
-    reinterpretado com **SVG** (mesmo visual, mais robusto e acessível).
+    `aria-valuenow`, no `--loading-diameter` (84px) e traço `--loading-stroke`
+    (5px). O DS desenha isso com ~100 regras CSS; aqui foi reinterpretado com
+    **SVG** (mesmo visual, mais robusto e acessível).
+  - **Tokens do DS:** a raiz serve `--loading-diameter`, `--loading-stroke`,
+    `--loading-indetermined-color`, `--loading-indetermined-diameter-sm/md` e
+    `--loading-size`, além do `position: relative` e da camada
+    `--z-index-layer-4`, e as partes apenas os consomem.
   - Cores em token (`--interactive`, `--border-color`); sem ícone → **não**
     declara Font Awesome. Testes de ambos os modos + axe em
     `registry/new-york/ui/loading.test.tsx`.
+  - Conferido contra o UIKIT no Figma (nó `75:819`). A **legenda visível**
+    ("Carregando…", abaixo no `md` e ao lado no `sm`) e o link de cancelar que o
+    UIKIT desenha são composição do consumidor, como no DS — aqui o `label` é o
+    nome acessível.
 
 - **`list` — List gov.br (geração 1).** Container de lista (`.br-list`, extraído
   do `core.css`) que agrupa itens.
