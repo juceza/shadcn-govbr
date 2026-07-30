@@ -411,6 +411,54 @@ function StepDemo() {
           <Step>Concluído</Step>
         </Steps>
       </DemoRow>
+      <DemoRow titulo="Situações (sucesso, atenção, erro) e etapa desabilitada">
+        <Steps aria-label="Compra" currentStep={1} className="w-full max-w-[520px]">
+          <Step alert="success">Acesse sua conta</Step>
+          <Step alert="warning">Dados da entrega</Step>
+          <Step alert="danger">Pagamento</Step>
+          <Step disabled>Finalizar</Step>
+        </Steps>
+      </DemoRow>
+      <DemoRow titulo="Com ícone">
+        <Steps
+          aria-label="Atendimento"
+          type="icon"
+          currentStep={1}
+          className="w-full max-w-[520px]"
+        >
+          <Step icon={<FontAwesomeIcon icon={faHouse} />}>Início</Step>
+          <Step icon={<FontAwesomeIcon icon={faFileLines} />}>Documentos</Step>
+          <Step icon={<FontAwesomeIcon icon={faHeadset} />}>Atendimento</Step>
+        </Steps>
+      </DemoRow>
+      <DemoRow titulo="Indicador vazio" className="w-full">
+        <Steps
+          aria-label="Vazio"
+          type="void"
+          currentStep={1}
+          className="w-full max-w-[320px]"
+        >
+          <Step>Etapa 1</Step>
+          <Step>Etapa 2</Step>
+          <Step>Etapa 3</Step>
+        </Steps>
+      </DemoRow>
+      <DemoRow titulo="Simples (pontinhos) e textual">
+        <Steps aria-label="Simples" type="simple" currentStep={1}>
+          <Step>Etapa 1</Step>
+          <Step>Etapa 2</Step>
+          <Step>Etapa 3</Step>
+          <Step>Etapa 4</Step>
+          <Step>Etapa 5</Step>
+        </Steps>
+        <Steps aria-label="Textual" type="text" currentStep={1}>
+          <Step>Etapa 1</Step>
+          <Step>Etapa 2</Step>
+          <Step>Etapa 3</Step>
+          <Step>Etapa 4</Step>
+          <Step>Etapa 5</Step>
+        </Steps>
+      </DemoRow>
     </>
   )
 }

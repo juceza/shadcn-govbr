@@ -449,7 +449,12 @@
       "name": "step",
       "type": "registry:ui",
       "title": "Step gov.br",
-      "description": "Indicador de etapas (stepper) do Design System gov.br (geração 1): círculos numerados com estados concluída/ativa/futura, linha conectora, orientação horizontal/vertical, tamanhos e marcadores navegáveis. Números em token (sem Font Awesome).",
+      "description": "Indicador de etapas (stepper) do Design System gov.br (geração 2): tipos numerado, com ícone, vazio, simples (pontinhos) e textual (\"n/total\"); etapa atual em --active, linha conectora, rótulo acima/abaixo/à esquerda/à direita, orientação horizontal/vertical, tamanhos, situações (sucesso/informação/atenção/erro) em selo, hover/pressed/desabilitada, versão rolável e superfície escura por token. Estrutura e ARIA do DS (listbox de opções). Embute ícone nos selos — traz o Font Awesome.",
+      "dependencies": [
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/free-solid-svg-icons",
+        "@fortawesome/react-fontawesome"
+      ],
       "files": [
         {
           "path": "registry/new-york/ui/step.tsx",

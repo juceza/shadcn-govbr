@@ -24,9 +24,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
-- **`step`:** `StepProps` passa a omitir o `onSelect` do DOM (`<li>`), que
-  conflitava com o `onSelect(index)` do componente. Só tipagem — sem mudança de
-  comportamento.
+- **`step`:** `StepProps` passa a omitir o `onSelect` do DOM, que conflitava com
+  o `onSelect(index)` do componente. Só tipagem — sem mudança de comportamento.
+
+- **`step` (geração 2, ⚠ quebra):** ao alinhar ao UIKIT, `Steps` deixou de ser um
+  `<ol>` e passou a ser `nav > div[role=listbox]`, e `Step` deixou de ser um
+  `<li>` para ser o `button[role=option]` do DS. Some o estado `completed`
+  (`data-state` agora é só `active`/`inactive`) — quem marcava etapas concluídas
+  deve usar `alert="success"`, como o DS faz. Detalhes e motivos na entrada do
+  item, abaixo.
 
 ### Removido
 
@@ -247,18 +253,63 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     teclado, controlado, disabled, tamanho) + axe em
     `registry/new-york/ui/switch.test.tsx`.
 
-- **`step` — Step gov.br (geração 1).** Indicador de etapas (stepper, `.br-step`,
-  extraído do `core.css`).
-  - **Estrutura:** `Steps` (Root controlado por `currentStep`) e `Step`.
-  - **Anatomia gov.br:** círculos numerados; etapa **ativa** preenchida com
-    `--active`, **concluídas** com `--interactive`, **futuras** só com borda; linha
-    conectora entre os círculos; orientação `horizontal`/`vertical`; tamanhos
-    `small`/`medium`/`large`.
-  - **Acessibilidade:** `ol[role=list]`, `aria-current="step"` na atual;
-    `data-state` (completed/active/upcoming); marcadores navegáveis via `onSelect`
-    (viram `<button>`). Números mantidos (o DS não usa ícone) → **não** declara
-    Font Awesome. Testes de estados/navegação + axe em
+- **`step` — Step gov.br (geração 2).** Indicador de etapas (stepper, `.br-step`),
+  conferido contra o UIKIT no Figma (nós `190:2872` — os três tipos do stepper — e
+  `84:2281` — o `step-indicator` com os oito estados) e contra o
+  `components/step/step.css` + `examples.html` do `@govbr-ds/core`.
+  - **Estrutura:** `Steps` (Root controlado por `currentStep`, que serve os
+    tokens) e `Step` (cada etapa é um `<button>`). A raiz serve `--step-size`
+    (`--step-small`/`--step-medium`/`--step-large` = 32/40/48), `--step-line`,
+    `--step-empty`, `--step-empty-border`, `--step-simple-size`
+    (`--step-simple-medium`/`--step-simple-large`) e `--step-simple-width`; as
+    partes só consomem. O `carousel` continua servindo o próprio
+    `--step-simple-size` para os pontinhos — nada mudou para ele.
+  - **Tipos (`type`):** `number` (círculo numerado, padrão), `icon` (ícone no
+    lugar do número, via prop `icon`), `void` (indicador vazio de 16px),
+    `simple` (pontinhos de 8px, sem linha) e `text` (só a etapa atual, como
+    `2/5`).
+  - **Estados:** atual em `--active` (`aria-current="step"` + `aria-selected`),
+    **hover** e **pressed** por sobreposição (`--hover`/`--pressed` sobre
+    `--interactive-rgb`), **desabilitada** e **situações** (`alert`:
+    `success`/`info`/`warning`/`danger`) em selo circular com ícone Font Awesome
+    (check, exclamação, triângulo e ×, os mesmos glifos que o core injeta em
+    `--step-alert-*-icon`). Por embutir ícone, o item passa a declarar o Font
+    Awesome em `dependencies`.
+  - **Layout:** `labelPosition` `bottom`/`top`/`left`/`right`, `orientation`
+    `horizontal`/`vertical`, `size` `small`/`medium`/`large`, `scroll` (largura/
+    altura mínima por etapa) e `inverted` (superfície escura só por remapeamento
+    de token — sem classe `dark:`).
+  - **Acessibilidade:** a estrutura passou a ser a do DS —
+    `nav[role=none] > div[role=listbox][aria-orientation][aria-label] >
+    button[role=option][aria-posinset][aria-setsize]`; o rótulo de cada etapa dá
+    o nome acessível do controle e permanece na árvore de a11y mesmo quando o
+    tipo o esconde visualmente. Testes de semântica, navegação, `disabled`,
+    situações e axe (numerado, vertical/invertido, simple e text) em
     `registry/new-york/ui/step.test.tsx`.
+  - **Divergências resolvidas (UIKIT × core × geração 1):**
+    - a geração 1 tinha um estado **"concluída"** preenchido com `--interactive`
+      que **nenhuma** das duas fontes tem: no UIKIT e no core a conclusão é o
+      selo verde de check (`alert="success"`), e o único estado de preenchimento
+      é o da etapa atual. O estado inventado saiu, junto com o `data-state`
+      `completed`/`upcoming`;
+    - o UIKIT preenche a etapa ativa com `blue-warm-vivid-90` e o token `--active`
+      do tema é `blue-warm-vivid-80`; ficou **o token** (`--active`), que é o que
+      o core aplica e o que o `carousel` já usa;
+    - o selo de situação é um retângulo de 4px de raio no UIKIT e um **círculo**
+      no core; ficou o círculo do core, que é o CSS que o DS de fato publica;
+    - o rótulo é preto no UIKIT e `--interactive` no core (tipografia idêntica nos
+      dois: `--font-size-scale-up-01`, peso medium); ficou o **token** do core, e
+      ele assume a cor da situação quando há `alert`;
+    - desabilitada: o UIKIT desbota o indicador inteiro a 45% e o core desbota só
+      a borda; ficou borda **e** número/ícone em
+      `rgba(var(--interactive-rgb), var(--disabled))` — o token de opacidade do
+      core (0.45) com o efeito que o UIKIT mostra;
+    - abaixo de 576px o core **oculta** (`display:none`) o rótulo lateral, o que
+      apagaria o nome acessível do botão; aqui ele fica visualmente oculto mas
+      presente na árvore de a11y.
+  - **Fora desta geração:** a estilização da barra de rolagem
+    (`::-webkit-scrollbar`) da versão rolável e o `data-tooltip-text` que o core
+    usa nos tipos sem rótulo visível (depende do item `tooltip`).
 
 - **`skip-link` — Skip Link gov.br (geração 1).** Barra de atalhos de navegação
   (`.br-skiplink`): fica fora da tela até receber foco e desliza do topo,
