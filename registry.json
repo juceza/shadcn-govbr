@@ -17,6 +17,21 @@
       ]
     },
     {
+      "name": "grid",
+      "type": "registry:ui",
+      "title": "Grid gov.br",
+      "description": "Fundação de layout do Design System gov.br (geração 1): `Container` (margem lateral e largura máxima por faixa) e `Row` (número de colunas e calha por faixa), ambos servindo os tokens --grid-margin/--grid-gutter/--grid-columns/--grid-maxwidth. Faixas do UIKIT: portrait <576px (4 colunas, calha 16px, margem 8px), tablet 576–1279px (8 colunas, 24px, 40px), desktop 1280–1599px (12 colunas, 24px, 40px, conteúdo até 1200px) e tv >=1600px (12 colunas, 40px, 40px, conteúdo até 1520px). Não reimplementa `.col-1..12`: o vão de coluna é o utilitário nativo `col-span-*` do Tailwind. `fluid` remove a trava de largura e `asChild` preserva a semântica do elemento. Sem equivalente no shadcn.",
+      "dependencies": [
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button gov.br",

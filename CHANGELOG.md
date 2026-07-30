@@ -10,6 +10,73 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`grid` (geração 1):** fundação de layout do gov.br. **Não há componente
+  correspondente no shadcn/ui** — não existe o que estender.
+
+  **O que o nó `542:2594` mostrou (conclusivo).** É um conjunto de quatro
+  variantes de *grade de layout*, cada uma desenhada na largura representativa
+  da sua faixa, com os retângulos `margin`, `column` e `gutter` medidos:
+
+  | variante | largura | margem | calha | colunas | conteúdo |
+  | --- | --- | --- | --- | --- | --- |
+  | `type=4col` | 320px | 8px | 16px | 4 × 64px | 304px |
+  | `type=8col` | 768px | 40px | 24px | 8 × 65px | 688px |
+  | `type=12col` | 1280px | 40px | 24px | 12 | 1200px |
+  | `type=tv12col` | 1600px | 40px | 40px | 12 × 90px | 1520px |
+
+  Não há grade aninhada e `get_variable_defs` devolve `{}` (os retângulos são
+  cor crua de anotação, sem variável ligada). Mesmo assim a conferência é
+  conclusiva pela geometria: cada medida bate **exatamente** com um token
+  `--grid-*` que o tema já serve — `--grid-portrait-margin: 8px`,
+  `--grid-portrait-gutter: 16px`, `--grid-portrait-columns: 4`,
+  `--grid-tablet-*` (40/24/8), `--grid-desktop-*` (40/24/12) e `--grid-tv-*`
+  (40/40/12); e `1280 − 2×40 = 1200 = --grid-desktop-maxwidth`,
+  `1600 − 2×40 = 1520 = --grid-tv-maxwidth`.
+
+  **Auditoria de token: o tema está correto, nada a corrigir no gerador.** Os 22
+  tokens `--grid-*` do `registry/new-york/theme/theme.css` reproduzem
+  literalmente o `@govbr-ds/core/dist/core-tokens.css` (linhas 1179–1204).
+
+  **Decisão de escopo (por que só `Container` e `Row`).** O grid do gov.br é um
+  sistema à la Bootstrap (`.container`, `.row`, `.col-1..12`, `.col-sm-*`…) e
+  este registry é sobre Tailwind v4, onde a maior parte disso já é utilitário
+  nativo. Publicar `.col-1..12` seria reimplementar `col-span-*`; publicar nada
+  deixaria o consumidor escrevendo à mão as quatro faixas de margem, calha e
+  colunas. Ficamos no meio: **entregamos só o que não dá para escrever com
+  utilitário** — os valores que trocam por faixa de viewport.
+  - **`Container`** — `mx-auto w-full`, margem lateral `--grid-margin` por faixa
+    e trava de largura por faixa. Serve também `--grid-gutter` e
+    `--grid-columns` como custom properties, para o consumidor usá-los em
+    qualquer utilitário (`gap-y-[var(--grid-gutter)]`). `fluid` = o
+    `.container-fluid` do DS (mantém a margem, tira a trava). `asChild`
+    (Radix Slot) para o container ser um `<main>`/`<section>` sem `<div>` extra.
+  - **`Row`** — `display: grid` com
+    `grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr))` e
+    `column-gap: var(--grid-gutter)`. Serve os tokens de densidade sozinho, para
+    funcionar fora de um `Container`. **Não** usa a margem negativa + padding do
+    `.row` do core.css: `gap` faz o mesmo sem vazar para fora da linha. Os
+    filhos usam `col-span-*` nativo — como só existem 4 colunas abaixo de 576px
+    e 8 até 1279px, vãos maiores precisam ser responsivos
+    (`col-span-4 min-[1280px]:col-span-8`). Nada de `order-*`: a ordem do DOM é
+    a ordem de leitura.
+  - **Não publicamos `Col`** nem as variantes `.container-sm/-md/-lg/-xl`.
+
+  **Divergência deliberada em relação ao `.container` do core.css.** O core.css
+  trava a largura em degraus — `calc(--grid-breakpoint-{sm,md,lg,xl} −
+  --grid-{...}-margin)` = 536 / 952 / 1240 / 1560px — o que faria o conteúdo
+  ocupar 536px numa viewport de 768px. **O UIKIT não desenha isso**: desenha
+  sempre "viewport menos as margens", com o conteúdo limitado a 1200px
+  (desktop) e 1520px (tv). O próprio DS é incoerente aqui — seu token
+  `--grid-breakpoint-lg-max-width` vale **1200px**, e não os 1240px que o
+  `.container` calcula. Seguimos o UIKIT e os tokens `--grid-*-maxwidth`: como a
+  caixa é `border-box`, a trava é
+  `max-width: calc(var(--grid-maxwidth) + 2 * var(--grid-margin))`, o que deixa
+  o **conteúdo** exatamente na medida desenhada.
+
+  Estilo 100% lastreado em token, sem `dark:`, sem ícone (nada de Font Awesome).
+  Nasce com teste (comportamento + a11y por `vitest-axe`) e com amostra na
+  vitrine, na categoria **Fundação**.
+
 - **`slider` (geração 1):** controle deslizante do gov.br. **Estende o `Slider`
   do shadcn/ui** (Radix Slider) — mesma anatomia e os mesmos `data-slot`
   (`slider`/`slider-track`/`slider-range`/`slider-thumb`) — trocando o tema do
@@ -225,6 +292,34 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     (`NEXT_PUBLIC_BASE_PATH`); o workflow do Pages agora roda `pnpm build` e
     envia `out/` — que inclui `public/`, então a vitrine fica na raiz e o
     registry segue em `/r/*.json`, na mesma origem.
+
+### Corrigido
+
+- **`wizard` (geração 1): o breakpoint responsivo era 576px e passa a ser
+  991px.** Levantado durante a revisão do `grid`: o `@govbr-ds/core` escreve
+  **toda** a transformação responsiva do `.br-wizard` em
+  `@media (max-width: 991px)` — trilha de progresso vira faixa de 100px
+  (`core.css:31845`), a mesma faixa colapsada vira 64px (`31976`), o rótulo do
+  passo encolhe (`31969`), o painel e a barra de botões reempilham (`32090`) e a
+  trilha vertical passa a 110px/60px (`32204`). O componente aplicava essas
+  mudanças em `max-[576px]:`, ou seja, entre 577px e 991px ele ficava com o
+  layout de desktop enquanto o DS já mostrava o de "mobile". Troca mecânica de
+  `max-[576px]:` por `max-[991px]:` nas 12 ocorrências; nenhum teste dependia do
+  valor.
+
+  **Os demais componentes foram auditados e estão certos** (`grep -rn 'min-\[|max-\['
+  registry/new-york/ui/*.tsx` cruzado com as media queries do `core.css`):
+  `header` (`min-[576px]`/`min-[1280px]`/`max-[1279px]` ↔ `core.css:26359`,
+  `26516`, `26441`), `step` (`min-[576px]` ↔ `29972`/`29985`), `cookiebar`
+  (`min-[576px]` ↔ `25589`), `pagination` e `tabs` (derivados do
+  `flex-column flex-sm-row` do `examples.html`, que é `min-width: 576px`),
+  `notification` (`max-[576px]` ↔ `28915`, que o DS escreve mesmo com `576`, e
+  não `575`) e `empty` (sem componente no DS). **Vale a nota geral**: a
+  *densidade* do grid só muda em **576px** e **1280px** — o breakpoint de
+  **992px** (`--grid-breakpoint-md`) não altera colunas, calha nem margem; no
+  core.css ele só mexe no degrau de largura máxima do `.container`. O que
+  aparece em 991/992px são regras **de componente** (breadcrumb, carousel,
+  footer, modal, wizard), não do grid.
 
 ### Alterado
 

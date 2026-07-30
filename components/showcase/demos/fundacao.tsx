@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { DemoRow } from "@/components/showcase/demo-section"
 import type { Categoria } from "@/components/showcase/tipos"
+import { Container, Row } from "@/registry/new-york/ui/grid"
 
 /** Amostra de um token de cor: quadro colorido + nome da variável. */
 function Cor({ token, nome }: { token: string; nome: string }) {
@@ -70,6 +71,64 @@ function TemaDemo() {
   )
 }
 
+function GridDemo() {
+  // Uma "coluna" pintada: o número delas muda com a faixa (4 / 8 / 12), então
+  // renderizamos 12 e escondemos as que não existem na faixa atual.
+  const colunas = Array.from({ length: 12 }, (_, i) => i)
+
+  return (
+    <>
+      <DemoRow
+        titulo="Container + Row (redimensione a janela: 4 colunas < 576px, 8 até 1279px, 12 daí em diante)"
+        className="w-full"
+      >
+        <Container className="bg-[var(--background-alternative)] py-[var(--spacing-scale-2x)]">
+          <Row>
+            {colunas.map((i) => (
+              <div
+                key={i}
+                aria-hidden="true"
+                className={[
+                  "h-[var(--spacing-scale-7x)] bg-[var(--interactive-light)]",
+                  // 5ª a 8ª colunas só existem a partir de 576px; 9ª a 12ª, de 1280px.
+                  i >= 8
+                    ? "hidden min-[1280px]:block"
+                    : i >= 4
+                      ? "hidden min-[576px]:block"
+                      : "",
+                ].join(" ")}
+              />
+            ))}
+          </Row>
+        </Container>
+      </DemoRow>
+      <DemoRow titulo="Vão responsivo com o utilitário nativo (col-span-*)" className="w-full">
+        <Container className="bg-[var(--background-alternative)] py-[var(--spacing-scale-2x)]">
+          <Row className="gap-y-[var(--grid-gutter)]">
+            <div className="col-span-4 bg-[var(--interactive-light)] p-[var(--spacing-scale-2x)] min-[1280px]:col-span-8">
+              conteúdo principal
+            </div>
+            <div className="col-span-4 bg-[var(--interactive-light)] p-[var(--spacing-scale-2x)]">
+              apoio
+            </div>
+          </Row>
+        </Container>
+      </DemoRow>
+      <DemoRow titulo="Container fluid (mantém a margem, tira a trava de largura)" className="w-full">
+        <Container
+          fluid
+          className="bg-[var(--background-alternative)] py-[var(--spacing-scale-2x)]"
+        >
+          <p className="m-0 [font-size:var(--font-size-scale-down-01)]">
+            Acompanha a viewport; o Container padrão trava o conteúdo em
+            1200px (desktop) e 1520px (tv).
+          </p>
+        </Container>
+      </DemoRow>
+    </>
+  )
+}
+
 export const FUNDACAO: Categoria = {
   id: "fundacao",
   titulo: "Fundação",
@@ -79,6 +138,12 @@ export const FUNDACAO: Categoria = {
       nome: "Theme (tokens gov.br)",
       doc: "https://www.gov.br/ds/fundamentos-visuais",
       demo: <TemaDemo />,
+    },
+    {
+      id: "grid",
+      nome: "Grid (container, linha e colunas)",
+      doc: "https://www.gov.br/ds/fundamentos-visuais/grid",
+      demo: <GridDemo />,
     },
   ],
 }

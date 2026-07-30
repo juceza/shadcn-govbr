@@ -115,10 +115,10 @@ function Wizard({
           "[--wizard-progress-mobile-width:110px]",
           "[--wizard-progress-collapsed-width:60px]",
           "[--wizard-rail:var(--wizard-progress-width)]",
-          "max-[576px]:[--wizard-rail:var(--wizard-progress-mobile-width)]",
+          "max-[991px]:[--wizard-rail:var(--wizard-progress-mobile-width)]",
           collapsed && "[--wizard-rail:var(--wizard-progress-collapsed-width)]",
           collapsed &&
-            "max-[576px]:[--wizard-rail:var(--wizard-progress-collapsed-width)]",
+            "max-[991px]:[--wizard-rail:var(--wizard-progress-collapsed-width)]",
           "min-h-[var(--wizard-min-height)] max-h-[var(--wizard-max-height)]",
           "mb-[var(--spacing-scale-4x)] bg-[var(--background)]",
           vertical
@@ -156,11 +156,11 @@ function WizardProgress({ className, label = "Progresso", ...props }: WizardProg
     "[&_[data-slot=step-info]]:p-0",
   ]
   const clipLabelOnMobile = [
-    "max-[576px]:[&_[data-slot=step-info]]:absolute",
-    "max-[576px]:[&_[data-slot=step-info]]:h-0",
-    "max-[576px]:[&_[data-slot=step-info]]:w-0",
-    "max-[576px]:[&_[data-slot=step-info]]:overflow-hidden",
-    "max-[576px]:[&_[data-slot=step-info]]:p-0",
+    "max-[991px]:[&_[data-slot=step-info]]:absolute",
+    "max-[991px]:[&_[data-slot=step-info]]:h-0",
+    "max-[991px]:[&_[data-slot=step-info]]:w-0",
+    "max-[991px]:[&_[data-slot=step-info]]:overflow-hidden",
+    "max-[991px]:[&_[data-slot=step-info]]:p-0",
   ]
 
   return (
@@ -299,10 +299,11 @@ function WizardActions({
   const isLast = current === steps.length - 1
   const advanceLabel = isLast ? finishLabel : nextLabel
 
-  // Abaixo de 576px o UIKIT troca "Voltar"/"Avançar" por botões circulares com
-  // as setas — o rótulo some da tela, mas continua como nome acessível.
+  // Abaixo de 992px o UIKIT troca "Voltar"/"Avançar" por botões circulares com
+  // as setas — o rótulo some da tela, mas continua como nome acessível. O corte
+  // é o `@media (max-width: 991px)` que o core.css usa em todo o .br-wizard.
   const responsiveCircle =
-    "max-[576px]:aspect-square max-[576px]:px-0 max-[576px]:rounded-full"
+    "max-[991px]:aspect-square max-[991px]:px-0 max-[991px]:rounded-full"
 
   return (
     <div
@@ -335,10 +336,10 @@ function WizardActions({
         onClick={() => setCurrent(current - 1)}
         className={responsiveCircle}
       >
-        <span aria-hidden="true" className="hidden max-[576px]:inline-flex">
+        <span aria-hidden="true" className="hidden max-[991px]:inline-flex">
           <FontAwesomeIcon icon={faAngleLeft} />
         </span>
-        <span className="max-[576px]:hidden">{backLabel}</span>
+        <span className="max-[991px]:hidden">{backLabel}</span>
       </Button>
       <Button
         data-slot="wizard-next"
@@ -347,10 +348,10 @@ function WizardActions({
         onClick={() => (isLast ? onFinish?.() : setCurrent(current + 1))}
         className={responsiveCircle}
       >
-        <span aria-hidden="true" className="hidden max-[576px]:inline-flex">
+        <span aria-hidden="true" className="hidden max-[991px]:inline-flex">
           <FontAwesomeIcon icon={faAngleRight} />
         </span>
-        <span className="max-[576px]:hidden">{advanceLabel}</span>
+        <span className="max-[991px]:hidden">{advanceLabel}</span>
       </Button>
       {children}
     </div>

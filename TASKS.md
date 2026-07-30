@@ -438,7 +438,24 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma:
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=348-2333&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=355-2301&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Grid**
+- [x] **Grid**
+    - Item **criado** (geração 1). O nó `542:2594` é **conclusivo**: quatro
+      variantes de grade (`4col`/`8col`/`tv12col`/`12col`) desenhadas em 320,
+      768, 1280 e 1600px, com `margin`/`column`/`gutter` medidos — 8/16/4col,
+      40/24/8col, 40/24/12col e 40/40/12col. Cada medida bate com um token
+      `--grid-*`, então a **auditoria do tema deu certo: nada a corrigir** no
+      `scripts/generate-theme.mjs` (os 22 tokens reproduzem literalmente o
+      `core-tokens.css`). Escopo escolhido: publicar só `Container` e `Row`, as
+      duas peças que dependem de trocar valor por faixa de viewport — o vão de
+      coluna continua sendo o `col-span-*` nativo do Tailwind, e `.col-1..12`
+      **não** foi reimplementado. Ver `CHANGELOG.md`, item "grid".
+    - **Auditoria de breakpoints** (rodada junto): a *densidade* do grid só muda
+      em **576px** e **1280px**; **992px** não altera colunas, calha nem margem
+      — no `core.css` ele só mexe no degrau de largura máxima do `.container`.
+      Os `min-[576px]`/`min-[1280px]` de header, step, cookiebar, pagination,
+      tabs, notification e empty conferem com o `core.css`. **Uma divergência
+      real: o `wizard`**, que o DS escreve inteiro em `@media (max-width: 991px)`
+      e estava em `max-[576px]:` — corrigido.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=542-2594&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Icon**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-473&t=gTlWkJ56nt7xpHYI-4
