@@ -15,7 +15,9 @@ import { RadioGroup, RadioGroupItem } from "@/registry/new-york/ui/radio-group"
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/registry/new-york/ui/select"
@@ -286,21 +288,139 @@ function SwitchDemo() {
   )
 }
 
+const UFS = [
+  { valor: "df", nome: "Distrito Federal" },
+  { valor: "sp", nome: "São Paulo" },
+  { valor: "rj", nome: "Rio de Janeiro" },
+  { valor: "mg", nome: "Minas Gerais" },
+]
+
 function SelectDemo() {
   return (
-    <div className="max-w-[320px]">
-      <Select defaultValue="df">
-        <SelectTrigger aria-label="Unidade da federação">
-          <SelectValue placeholder="Selecione" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="df">Distrito Federal</SelectItem>
-          <SelectItem value="sp">São Paulo</SelectItem>
-          <SelectItem value="rj">Rio de Janeiro</SelectItem>
-          <SelectItem value="mg">Minas Gerais</SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
+    <>
+      <DemoRow
+        titulo="Estados"
+        className="grid gap-[var(--spacing-scale-2x)] max-w-[420px]"
+      >
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="sel-padrao">Unidade da federação</Label>
+          <Select defaultValue="df">
+            <SelectTrigger id="sel-padrao">
+              <SelectValue placeholder="Selecione" />
+            </SelectTrigger>
+            <SelectContent>
+              {UFS.map((uf) => (
+                <SelectItem key={uf.valor} value={uf.valor}>
+                  {uf.nome}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="sel-placeholder">Com placeholder</Label>
+          <Select>
+            <SelectTrigger id="sel-placeholder">
+              <SelectValue placeholder="Selecione o item" />
+            </SelectTrigger>
+            <SelectContent>
+              {UFS.map((uf) => (
+                <SelectItem key={uf.valor} value={uf.valor}>
+                  {uf.nome}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="sel-disabled">Desabilitado</Label>
+          <Select disabled>
+            <SelectTrigger id="sel-disabled">
+              <SelectValue placeholder="Selecione o item" />
+            </SelectTrigger>
+            <SelectContent>
+              {UFS.map((uf) => (
+                <SelectItem key={uf.valor} value={uf.valor}>
+                  {uf.nome}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </DemoRow>
+      <DemoRow
+        titulo="Feedback"
+        className="grid gap-[var(--spacing-scale-2x)] max-w-[420px]"
+      >
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="sel-danger">Inválido</Label>
+          <Select>
+            <SelectTrigger
+              id="sel-danger"
+              status="danger"
+              aria-invalid
+              aria-describedby="sel-danger-erro"
+            >
+              <SelectValue placeholder="Selecione o item" />
+            </SelectTrigger>
+            <SelectContent>
+              {UFS.map((uf) => (
+                <SelectItem key={uf.valor} value={uf.valor}>
+                  {uf.nome}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <span
+            id="sel-danger-erro"
+            className="text-[var(--danger)] [font-size:var(--font-size-scale-down-01)]"
+          >
+            Escolha uma unidade da federação.
+          </span>
+        </div>
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="sel-success">Correto</Label>
+          <Select defaultValue="mg">
+            <SelectTrigger id="sel-success" status="success">
+              <SelectValue placeholder="Selecione o item" />
+            </SelectTrigger>
+            <SelectContent>
+              {UFS.map((uf) => (
+                <SelectItem key={uf.valor} value={uf.valor}>
+                  {uf.nome}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </DemoRow>
+      <DemoRow
+        titulo="Agrupado"
+        className="grid gap-[var(--spacing-scale-2x)] max-w-[420px]"
+      >
+        <div className="flex flex-col gap-[var(--spacing-scale-half)]">
+          <Label htmlFor="sel-grupo">Região</Label>
+          <Select>
+            <SelectTrigger id="sel-grupo">
+              <SelectValue placeholder="Selecione o item" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Centro-Oeste</SelectLabel>
+                <SelectItem value="df">Distrito Federal</SelectItem>
+                <SelectItem value="go">Goiás</SelectItem>
+              </SelectGroup>
+              <SelectGroup>
+                <SelectLabel>Sudeste</SelectLabel>
+                <SelectItem value="sp">São Paulo</SelectItem>
+                <SelectItem value="rj">Rio de Janeiro</SelectItem>
+                <SelectItem value="mg">Minas Gerais</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
+      </DemoRow>
+    </>
   )
 }
 

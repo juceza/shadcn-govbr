@@ -396,12 +396,16 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select gov.br",
-      "description": "Campo de seleção do Design System gov.br (geração 1): gatilho com aparência de input + seta, painel com sombra e opções que marcam a selecionada com check. Estende o Select do shadcn (Radix). Embute ícone — traz o Font Awesome.",
+      "description": "Campo de seleção do Design System gov.br (geração 1): gatilho que reusa o campo do item `input` (tamanhos, hover, foco dourado e feedback success/danger/warning/info) com a seta em slot de 32px, e painel `.br-list` na largura do campo — sombra --select-shadow, divisor --select-divider entre as linhas, rolagem nativa com a barra do DS, opção selecionada em --selected com tinta clara e rótulo de grupo no padrão `.br-item.highlighted`. Estende o Select do shadcn (Radix). Embute ícone — traz o Font Awesome.",
       "dependencies": [
         "@radix-ui/react-select",
+        "class-variance-authority",
         "@fortawesome/fontawesome-svg-core",
         "@fortawesome/free-solid-svg-icons",
         "@fortawesome/react-fontawesome"
+      ],
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/input.json"
       ],
       "files": [
         {

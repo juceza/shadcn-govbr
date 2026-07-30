@@ -280,18 +280,66 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     `registry/new-york/ui/sign-in.test.tsx`.
 
 - **`select` — Select gov.br (geração 1).** Estende o Select do shadcn/ui (Radix
-  Select) com a anatomia do `.br-select` (extraída do `core.css`).
+  Select) com a anatomia do `.br-select` (extraída do `core.css`). Geometria e
+  estados conferidos contra o UIKIT no Figma (nó `24:393` — default, focused/
+  aberto, danger, success, disabled e multiselect).
   - **Estrutura:** `Select`, `SelectTrigger`, `SelectValue`, `SelectContent`,
     `SelectItem`, `SelectGroup`, `SelectLabel`, `SelectSeparator` e botões de
     rolagem.
-  - **Anatomia gov.br:** gatilho com aparência de Input (borda, altura, foco com
-    anel dourado) e seta (Font Awesome) que gira ao abrir; painel com
-    `--surface-shadow-md`; opção selecionada em `--interactive`/semibold com check
-    (Font Awesome), destaque de teclado por sobreposição.
+  - **Gatilho = o campo do DS:** no `core.css` o `.br-select` é `.br-input` +
+    `.br-list`/`.br-item`, então o gatilho **reusa o `inputVariants`** do item
+    `input` (agora `registryDependencies`) — tamanhos `small/medium/large/
+    highlight`, hover por sobreposição, foco dourado em `:focus` e **feedback
+    pela prop `status`** (`success`/`danger`/`warning`/`info`, com `data-status`
+    no elemento), que é o que o UIKIT desenha ao lado das mensagens "Campo
+    inválido/correto". A seta (Font Awesome) mora num slot de 32px encostado na
+    borda (`pr: --spacing-scale-half`), como o `.br-button.circle.small` que o DS
+    coloca dentro do campo, e o valor corta com reticências. Aberto, o campo
+    **mantém a moldura dourada** (`data-[state=open]`), já que o Radix leva o
+    foco para o painel.
+  - **Painel = o `.br-list` do DS:** largura do campo
+    (`--radix-select-trigger-width`), **sem raio**, `--select-shadow`
+    (`--surface-shadow-md`) e encostado no campo cobrindo a borda (o
+    `margin-top: -2px`, aqui `calc(var(--surface-width-md) * -1)`). A rolagem é
+    **nativa** até `--select-max-height` (404px), com a barra do DS
+    (`::-webkit-scrollbar` em `--gray-10`/`--gray-30`/`--gray-40`) — os botões de
+    seta do shadcn deixaram de ser renderizados (o DS não os tem), mas seguem
+    exportados.
+  - **Tokens do DS:** como o Root do Radix não renderiza DOM, é o painel que
+    **serve** `--select-divider`
+    (`var(--border-width) var(--border-style) var(--color-secondary-04)`),
+    `--select-shadow`, `--select-max-height`, `--item-padding-x/y` (o
+    `.br-select` engrossa o vertical para `--spacing-scale-2x`) e
+    `--focus-offset` — as partes só consomem.
+  - **Opções = o `.br-item`:** divisor `--select-divider` entre as linhas (menos
+    na última), sobreposição de hover/navegação por **`--color-rgb`** (a tinta da
+    linha, não `--interactive-rgb`), foco tracejado com o `--focus-offset` do
+    select e **selecionada em `--selected` com o bloco de tinta `-dark`** — o
+    mesmo mecanismo do item `item`. `SelectLabel` virou o `.br-item.highlighted`
+    (fundo `--gray-2`, semibold), que é a linha "Selecionar todos" do UIKIT.
   - **Acessibilidade herdada do Radix:** `role="combobox"`/`listbox`/`option`,
-    teclado completo. Embute ícone → traz o FA. Testes de abertura/seleção +
-    axe em `registry/new-york/ui/select.test.tsx`. (Setup: stubs de
+    `aria-selected`, teclado completo. Embute ícone → traz o FA. Testes de
+    abertura/seleção/teclado/`status`/opção marcada + axe (fechado e aberto) em
+    `registry/new-york/ui/select.test.tsx`. (Setup: stubs de
     `hasPointerCapture`/`scrollIntoView` no jsdom.)
+  - **Divergências e recortes.** (1) A geração anterior marcava a opção
+    selecionada com um **check** em `--interactive`; nem o `core.css` nem o UIKIT
+    fazem isso — os dois usam fundo `--selected` com texto claro —, então o check
+    saiu. (2) O UIKIT desenha o padding vertical da linha em 12px, mas o
+    `.br-select` do core manda `--item-padding-y: --spacing-scale-2x` (16px):
+    ficamos no token, como já foi decidido no item `item` (quem quiser 12px
+    sobrescreve `--item-padding-y`). (3) A seta: o UIKIT usa `caret-down/up`, o
+    markup do core usa `angle-down/up` — seguimos o core, e a abertura gira o
+    ícone 180° em vez de trocar de glifo (o resultado visual é o mesmo).
+    (4) O `max-width: 400px`/`min-width: 100px` do `.br-select` **não** foi
+    aplicado: não há elemento de raiz onde servi-los (o Root do Radix não
+    renderiza DOM) e travá-los no gatilho quebraria composições legítimas — a do
+    `pagination`, por exemplo, pede 88px. (5) A **seleção múltipla** (checkboxes
+    nas linhas + "Selecionar todos") segue **fora desta geração**: o Radix Select
+    não tem modo múltiplo; o rótulo de grupo já traz o visual da linha
+    destacada. (6) O ícone à esquerda que o UIKIT desenha dentro do campo
+    (lupa) é composição do consumidor (children do gatilho), não anatomia do
+    select.
 
 - **`scrim` — Scrim gov.br (geração 1).** Utilitário de sobreposição
   (`.br-scrim`, extraído do `core.css`) em três modos via prop `variant`:
