@@ -209,15 +209,49 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   régua (`SliderScale`) é decorativa e sai da árvore de acessibilidade
   (`aria-hidden`) — quem anuncia o valor é o manípulo.
 
-  **Fora de escopo (e por quê):** a **caixa de valor** que o UIKIT desenha ao
-  lado do controle é uma instância do componente `input` (nó `20:1025`), que
-  este registry já publica — então ela é **composta**, não embutida, como já
-  acontece com o rótulo do `checkbox`, do `radio` e do `switch`. A vitrine
-  mostra as três composições do UIKIT (valor à direita, um valor de cada lado na
-  faixa dupla, valor embaixo na vertical).
+  **A caixa de valor (`SliderInput`) e o `SliderField`, da variante
+  `type=composto`.** O UIKIT desenha ao lado do controle uma instância do
+  componente `input` (nó `20:1025`), que este registry já publica — então o
+  `SliderInput` **compõe** o `Input` do DS em vez de redesenhar o campo, e o
+  item passa a declarar `input` como dependência de registry (mesmo arranjo do
+  `select` e do `datetimepicker`). Decisões:
+  - **o campo é de mão dupla, não um visor.** O UIKIT mostra um campo de
+    entrada, não um rótulo: digitar é a alternativa por teclado ao arraste e o
+    único jeito prático de chegar a um valor exato numa faixa longa;
+  - **fica fora da raiz do slider.** O `role="slider"` mora no manípulo e a raiz
+    do Radix é a trilha — um `<input>` ali dentro seria semanticamente errado.
+    Como componente irmão, o campo pode ir antes, depois ou embaixo da trilha,
+    que é o que o UIKIT desenha nas três composições;
+  - **o `SliderField` é o dono do valor e da faixa.** Sem ele, `value`,
+    `min`, `max` e `step` teriam de ser repetidos em cada parte — e repetir é o
+    caminho curto para o campo aceitar um número que o slider recusa. O wrapper
+    não impõe layout (uma `div` sem estilo próprio, o `className` decide a
+    composição);
+  - **a dependência é de mão única, de propósito.** O `Slider` lê o contexto
+    quando existe e funciona igual quando não existe — sozinho ele continua
+    sendo o mesmo componente controlado por `value`/`defaultValue`, e props
+    explícitas vencem o que o campo serve. Já o `SliderInput` **lança** fora do
+    `SliderField`: um campo numérico solto não é um controle deslizante, e quem
+    anuncia mínimo, máximo e valor é o manípulo. Em desenvolvimento, um
+    `SliderField` com campo e nenhum slider também avisa no console (a
+    verificação mora no efeito do pai, que roda depois do de todos os filhos —
+    é o único ponto onde a contagem já é final);
+  - **`index` amarra o campo ao manípulo** (`0` na faixa única, `0` e `1` na
+    dupla), e o valor digitado é limitado pelo manípulo vizinho, para que os
+    dois não se cruzem;
+  - **a digitação vive num rascunho local até ser confirmada.** Propagar cada
+    tecla faria o slider passar por `""` (`NaN`) e por `6` a caminho de `60`. O
+    rascunho é confirmado no `blur` e no Enter — só aí o número é limitado à
+    faixa e arredondado para o `step` — e descartado no Escape. Sem o
+    arredondamento, digitar `47` num slider de passo 20 deixaria o manípulo numa
+    posição que o próprio Radix corrigiria no primeiro arraste.
+
+  A vitrine mostra as três composições do UIKIT (valor à direita, um valor de
+  cada lado na faixa dupla, valor embaixo na vertical).
 
   Arquivo: `registry/new-york/ui/slider.tsx` (+ teste). Depende de
-  `@radix-ui/react-slider` e `class-variance-authority`. **Sem Font Awesome.**
+  `@radix-ui/react-slider` e `class-variance-authority`, e do item `input`
+  deste registry. **Sem Font Awesome.**
 
 - **`empty` (geração 1):** estado vazio ("não encontramos o que você está
   procurando") com os tokens do gov.br. **Estende o `Empty` do shadcn/ui** —

@@ -105,10 +105,10 @@ function GridDemo() {
       <DemoRow titulo="Vão responsivo com o utilitário nativo (col-span-*)" className="w-full">
         <Container className="bg-[var(--background-alternative)] py-[var(--spacing-scale-2x)]">
           <Row className="gap-y-[var(--grid-gutter)]">
-            <div className="col-span-4 bg-[var(--interactive-light)] p-[var(--spacing-scale-2x)] min-[1280px]:col-span-8">
+            <div className="col-span-4 bg-[var(--interactive-light)] p-[var(--spacing-scale-2x)] text-[var(--color-dark)] min-[1280px]:col-span-8">
               conteúdo principal
             </div>
-            <div className="col-span-4 bg-[var(--interactive-light)] p-[var(--spacing-scale-2x)]">
+            <div className="col-span-4 bg-[var(--interactive-light)] p-[var(--spacing-scale-2x)] text-[var(--color-dark)]">
               apoio
             </div>
           </Row>

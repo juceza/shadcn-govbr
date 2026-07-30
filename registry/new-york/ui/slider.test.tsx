@@ -3,7 +3,13 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { axe } from "vitest-axe"
 
-import { Slider, SliderLabel, SliderScale } from "./slider"
+import {
+  Slider,
+  SliderField,
+  SliderInput,
+  SliderLabel,
+  SliderScale,
+} from "./slider"
 
 describe("Slider (shadcn-govbr)", () => {
   it("renderiza um manípulo com role slider e nome acessível", () => {
@@ -209,6 +215,148 @@ describe("Slider (shadcn-govbr)", () => {
     )
   })
 
+  it("o campo de valor espelha o valor do campo (SliderField)", () => {
+    render(
+      <SliderField defaultValue={[40]}>
+        <Slider aria-label="Percentual" />
+        <SliderInput aria-label="Valor" />
+      </SliderField>
+    )
+    expect(screen.getByRole("textbox", { name: "Valor" })).toHaveValue("40")
+  })
+
+  it("o campo de valor só confirma a digitação no blur ou no Enter", async () => {
+    const onValueChange = vi.fn()
+    render(
+      <SliderField defaultValue={[40]} onValueChange={onValueChange}>
+        <Slider aria-label="Percentual" />
+        <SliderInput aria-label="Valor" />
+      </SliderField>
+    )
+    const campo = screen.getByRole("textbox", { name: "Valor" })
+    await userEvent.clear(campo)
+    await userEvent.type(campo, "60")
+    // Nada de propagar "" e "6" a caminho de "60".
+    expect(onValueChange).not.toHaveBeenCalled()
+    await userEvent.keyboard("{Enter}")
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith([60])
+    expect(screen.getByRole("slider", { name: "Percentual" })).toHaveAttribute(
+      "aria-valuenow",
+      "60"
+    )
+  })
+
+  it("o campo de valor limita à faixa e arredonda ao passo do campo", async () => {
+    const onValueChange = vi.fn()
+    render(
+      <SliderField defaultValue={[40]} step={20} onValueChange={onValueChange}>
+        <Slider aria-label="Percentual" steps />
+        <SliderInput aria-label="Valor" />
+      </SliderField>
+    )
+    const campo = screen.getByRole("textbox", { name: "Valor" })
+    await userEvent.clear(campo)
+    await userEvent.type(campo, "999{Enter}")
+    expect(onValueChange).toHaveBeenLastCalledWith([100])
+    await userEvent.clear(campo)
+    await userEvent.type(campo, "47{Enter}")
+    expect(onValueChange).toHaveBeenLastCalledWith([40])
+  })
+
+  it("o campo de valor descarta o rascunho no Escape e ignora texto inválido", async () => {
+    const onValueChange = vi.fn()
+    render(
+      <SliderField defaultValue={[40]} onValueChange={onValueChange}>
+        <Slider aria-label="Percentual" />
+        <SliderInput aria-label="Valor" />
+      </SliderField>
+    )
+    const campo = screen.getByRole("textbox", { name: "Valor" })
+    await userEvent.clear(campo)
+    await userEvent.type(campo, "80{Escape}")
+    expect(campo).toHaveValue("40")
+    expect(onValueChange).not.toHaveBeenCalled()
+
+    await userEvent.clear(campo)
+    await userEvent.tab()
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(campo).toHaveValue("40")
+  })
+
+  it("na faixa dupla cada campo edita seu manípulo e não cruza o vizinho", async () => {
+    render(
+      <SliderField defaultValue={[40, 80]} step={20}>
+        <SliderInput aria-label="Início" />
+        <Slider thumbLabels={["Valor mínimo", "Valor máximo"]} steps />
+        <SliderInput aria-label="Fim" index={1} />
+      </SliderField>
+    )
+    const inicio = screen.getByRole("textbox", { name: "Início" })
+    expect(inicio).toHaveValue("40")
+    expect(screen.getByRole("textbox", { name: "Fim" })).toHaveValue("80")
+
+    // 100 passa do manípulo de cima: o valor para no vizinho, não o ultrapassa.
+    await userEvent.clear(inicio)
+    await userEvent.type(inicio, "100{Enter}")
+    expect(inicio).toHaveValue("80")
+    expect(
+      screen.getByRole("slider", { name: "Valor máximo" })
+    ).toHaveAttribute("aria-valuenow", "80")
+  })
+
+  it("o campo de valor arrastado pelo slider acompanha o manípulo", async () => {
+    render(
+      <SliderField defaultValue={[40]} step={20}>
+        <Slider aria-label="Percentual" steps />
+        <SliderInput aria-label="Valor" />
+      </SliderField>
+    )
+    screen.getByRole("slider", { name: "Percentual" }).focus()
+    await userEvent.keyboard("{ArrowRight}")
+    expect(screen.getByRole("textbox", { name: "Valor" })).toHaveValue("60")
+  })
+
+  it("o campo de valor recusa existir fora de um SliderField", () => {
+    const silencio = vi.spyOn(console, "error").mockImplementation(() => {})
+    expect(() => render(<SliderInput aria-label="Valor" />)).toThrow(
+      /SliderField/
+    )
+    silencio.mockRestore()
+  })
+
+  it("o Slider continua funcionando sem SliderField", async () => {
+    render(<Slider aria-label="Volume" defaultValue={[40]} step={10} />)
+    const thumb = screen.getByRole("slider", { name: "Volume" })
+    thumb.focus()
+    await userEvent.keyboard("{ArrowRight}")
+    expect(thumb).toHaveAttribute("aria-valuenow", "50")
+  })
+
+  it("props do Slider vencem a faixa servida pelo SliderField", () => {
+    render(
+      <SliderField defaultValue={[3]} min={0} max={100}>
+        <Slider aria-label="Nota" max={5} />
+      </SliderField>
+    )
+    expect(screen.getByRole("slider", { name: "Nota" })).toHaveAttribute(
+      "aria-valuemax",
+      "5"
+    )
+  })
+
+  it("avisa quando há campo de valor sem slider no mesmo SliderField", () => {
+    const erro = vi.spyOn(console, "error").mockImplementation(() => {})
+    render(
+      <SliderField defaultValue={[40]}>
+        <SliderInput aria-label="Valor" />
+      </SliderField>
+    )
+    expect(erro).toHaveBeenCalledWith(
+      expect.stringContaining("SliderInput sem nenhum Slider")
+    )
+    erro.mockRestore()
+  })
+
   it("não tem violações de acessibilidade (faixa única)", async () => {
     const { container } = render(
       <div>
@@ -219,6 +367,19 @@ describe("Slider (shadcn-govbr)", () => {
           <span>100</span>
         </SliderScale>
       </div>
+    )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it("não tem violações de acessibilidade (campo com slider e valor)", async () => {
+    const { container } = render(
+      <SliderField defaultValue={[40]} step={20} className="flex">
+        <div>
+          <SliderLabel id="lbl-pct">Percentual</SliderLabel>
+          <Slider aria-labelledby="lbl-pct" steps />
+        </div>
+        <SliderInput aria-label="Valor selecionado" />
+      </SliderField>
     )
     expect(await axe(container)).toHaveNoViolations()
   })

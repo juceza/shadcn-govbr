@@ -11,7 +11,9 @@
 // --slider-step-gap, --slider-fill-opacity, --slider-steps); trilha,
 // preenchimento e manípulo apenas **consomem**.
 // O arrastar, o teclado (setas/Home/End/PageUp/PageDown) e a faixa dupla vêm do
-// Radix — nada disso é reimplementado aqui.
+// Radix — nada disso é reimplementado aqui. `SliderInput` cobre a variante
+// `type=composto` do UIKIT (o campo numérico editável ao lado da trilha) e
+// reaproveita o `Input` do DS.
 // Ver CHANGELOG.md (item "slider").
 "use client"
 
@@ -20,6 +22,7 @@ import * as SliderPrimitive from "@radix-ui/react-slider"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { Input } from "@/registry/new-york/ui/input"
 
 const sliderVariants = cva(
   [
@@ -120,13 +123,123 @@ const sliderThumbVariants = cva(
   ].join(" ")
 )
 
+/**
+ * O contrato entre o `Slider` e o `SliderInput` quando os dois estão dentro de
+ * um `SliderField`: o campo é o dono do valor e da faixa, as duas partes apenas
+ * leem e escrevem. Sempre **opcional** para o `Slider` (ele funciona sozinho) e
+ * sempre **obrigatório** para o `SliderInput` (que não existe sem um slider).
+ */
+type SliderFieldContextValue = {
+  values: number[]
+  setValues: (values: number[]) => void
+  min: number
+  max: number
+  step: number
+  /** Só para o aviso de uso: conta os sliders montados dentro do campo. */
+  registerSlider: () => () => void
+  registerInput: () => () => void
+}
+
+const SliderFieldContext = React.createContext<SliderFieldContextValue | null>(
+  null
+)
+
+/**
+ * Agrupa um `Slider` e um ou mais `SliderInput` em torno de um valor só. É
+ * quem guarda `value`/`min`/`max`/`step`, para que a faixa não precise ser
+ * repetida em cada parte — repetir é o caminho curto para o campo aceitar um
+ * número que o slider recusa.
+ *
+ * Não impõe layout: renderiza uma `div` sem estilo próprio, e o `className`
+ * decide se o campo fica ao lado, antes ou embaixo da trilha (o UIKIT desenha
+ * as três composições).
+ *
+ * O `Slider` **não** depende deste wrapper — sozinho ele continua controlado
+ * por `value`/`defaultValue` como qualquer componente do Radix. O
+ * `SliderInput`, sim: ele só existe acompanhando um slider.
+ *
+ * ```tsx
+ * <SliderField defaultValue={[40]} step={20} className="flex items-center gap-4">
+ *   <Slider aria-label="Percentual" steps />
+ *   <SliderInput aria-label="Percentual" />
+ * </SliderField>
+ * ```
+ */
+function SliderField({
+  value,
+  defaultValue = [0],
+  min = 0,
+  max = 100,
+  step = 1,
+  onValueChange,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> & {
+  /** Valor controlado. Omita para o campo cuidar do estado. */
+  value?: number[]
+  defaultValue?: number[]
+  min?: number
+  max?: number
+  step?: number
+  onValueChange?: (values: number[]) => void
+}) {
+  const [uncontrolled, setUncontrolled] = React.useState(defaultValue)
+  const values = value ?? uncontrolled
+
+  const sliders = React.useRef(0)
+  const inputs = React.useRef(0)
+
+  const setValues = React.useCallback(
+    (next: number[]) => {
+      if (value === undefined) setUncontrolled(next)
+      onValueChange?.(next)
+    },
+    [value, onValueChange]
+  )
+
+  const registerSlider = React.useCallback(() => {
+    sliders.current += 1
+    return () => {
+      sliders.current -= 1
+    }
+  }, [])
+  const registerInput = React.useCallback(() => {
+    inputs.current += 1
+    return () => {
+      inputs.current -= 1
+    }
+  }, [])
+
+  // O efeito do pai roda depois do de todos os filhos, então aqui a contagem
+  // já é final — é o único ponto da árvore onde dá para afirmar que há um
+  // campo de valor sem trilha nenhuma para operar.
+  React.useEffect(() => {
+    if (process.env.NODE_ENV !== "production" && inputs.current > 0 && sliders.current === 0) {
+      console.error(
+        "SliderField: há um SliderInput sem nenhum Slider no mesmo campo. O campo numérico é a alternativa por teclado ao arraste, não um substituto do controle."
+      )
+    }
+  })
+
+  const contexto = React.useMemo(
+    () => ({ values, setValues, min, max, step, registerSlider, registerInput }),
+    [values, setValues, min, max, step, registerSlider, registerInput]
+  )
+
+  return (
+    <SliderFieldContext.Provider value={contexto}>
+      <div data-slot="slider-field" className={className} {...props} />
+    </SliderFieldContext.Provider>
+  )
+}
+
 function Slider({
   className,
   defaultValue,
   value,
-  min = 0,
-  max = 100,
-  step = 1,
+  min,
+  max,
+  step,
   orientation = "horizontal",
   // O UIKIT desenha a régua vertical com o mínimo em cima e o máximo embaixo —
   // o inverso do padrão do Radix. `inverted` já resolve a geometria e o
@@ -162,29 +275,49 @@ function Slider({
      */
     formatValue?: (value: number, index: number) => string
   }) {
+  // Dentro de um `SliderField`, o campo é a fonte do valor e da faixa; fora
+  // dele o componente se vira sozinho, como antes. Props explícitas sempre
+  // vencem o contexto — quem escreve `min={10}` na tag quis aquilo ali.
+  const field = React.useContext(SliderFieldContext)
+  const resolvedMin = min ?? field?.min ?? 0
+  const resolvedMax = max ?? field?.max ?? 100
+  const resolvedStep = step ?? field?.step ?? 1
+
+  React.useEffect(() => field?.registerSlider(), [field])
+
   const [uncontrolledValues, setUncontrolledValues] = React.useState<number[]>(
-    () => (Array.isArray(defaultValue) ? defaultValue : [min, max])
+    () =>
+      Array.isArray(defaultValue)
+        ? defaultValue
+        : [resolvedMin, resolvedMax]
   )
-  const currentValues = Array.isArray(value) ? value : uncontrolledValues
+  const controlledValues = value ?? field?.values
+  const currentValues = Array.isArray(controlledValues)
+    ? controlledValues
+    : uncontrolledValues
 
   function handleValueChange(next: number[]) {
-    if (!Array.isArray(value)) setUncontrolledValues(next)
+    if (!Array.isArray(controlledValues)) setUncontrolledValues(next)
+    field?.setValues(next)
     onValueChange?.(next)
   }
 
   // Quantidade de passos desenhados na trilha. Só conta quando `steps` está
   // ligado; é um número puro (não é medida) e por isso viaja como custom
   // property, único jeito de a máscara saber em quantos pedaços cortar.
-  const stepCount = Math.max(1, Math.round((max - min) / (step || 1)))
+  const stepCount = Math.max(
+    1,
+    Math.round((resolvedMax - resolvedMin) / (resolvedStep || 1))
+  )
 
   return (
     <SliderPrimitive.Root
       data-slot="slider"
       defaultValue={defaultValue}
-      value={value}
-      min={min}
-      max={max}
-      step={step}
+      value={controlledValues}
+      min={resolvedMin}
+      max={resolvedMax}
+      step={resolvedStep}
       orientation={orientation}
       inverted={inverted}
       onValueChange={handleValueChange}
@@ -278,4 +411,111 @@ function SliderScale({
   )
 }
 
-export { Slider, SliderLabel, SliderScale, sliderVariants }
+/**
+ * O campo numérico da variante `type=composto` do UIKIT (nó `348:2333`): fica ao
+ * lado da trilha, mostra o valor do manípulo e **também aceita digitação** — é
+ * a alternativa por teclado ao arraste, e o único jeito de chegar a um valor
+ * exato numa faixa longa. Reaproveita o `Input` do DS (item `input`), então
+ * herda borda, foco e tamanhos do campo padrão.
+ *
+ * **Exige um `SliderField` em volta** (e um `Slider` dentro dele): sozinho, um
+ * campo numérico não é um controle deslizante — é só um input, e o `role` que
+ * anuncia mínimo, máximo e valor mora no manípulo. Fora do `SliderField` o
+ * componente lança, em vez de renderizar um campo mudo.
+ *
+ * `index` diz qual manípulo este campo edita — `0` na faixa única, `0` e `1`
+ * nos dois extremos da faixa dupla. Na faixa dupla o valor digitado também é
+ * limitado pelo manípulo vizinho, para que os dois não se cruzem.
+ *
+ * Enquanto o campo está sendo editado o texto vive num rascunho local, senão os
+ * estados intermediários da digitação ("", "1" a caminho de "12") virariam
+ * valor do slider a cada tecla. O rascunho é confirmado no `blur` e no Enter —
+ * aí o número é encaixado na faixa e arredondado para o `step` do campo — e
+ * descartado no Escape.
+ *
+ * ```tsx
+ * <SliderField defaultValue={[40, 80]} step={20} className="flex gap-4">
+ *   <SliderInput aria-label="Início da faixa" />
+ *   <Slider thumbLabels={["Valor mínimo", "Valor máximo"]} steps />
+ *   <SliderInput aria-label="Fim da faixa" index={1} />
+ * </SliderField>
+ * ```
+ */
+function SliderInput({
+  index = 0,
+  inputSize = "small",
+  className,
+  onBlur,
+  onKeyDown,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof Input>,
+  "value" | "defaultValue" | "onChange" | "min" | "max" | "step"
+> & {
+  /** Qual manípulo este campo edita (`0` na faixa única). */
+  index?: number
+}) {
+  const field = React.useContext(SliderFieldContext)
+  if (!field) {
+    throw new Error(
+      "SliderInput precisa estar dentro de um SliderField, junto de um Slider — o campo numérico acompanha o controle deslizante, não o substitui."
+    )
+  }
+
+  const { values, setValues, min, max, step } = field
+  const value = values[index] ?? min
+  // Na faixa dupla um extremo é o limite do outro: sem isso, digitar 90 no
+  // início da faixa cruzaria os manípulos.
+  const lowerBound = index > 0 ? (values[index - 1] ?? min) : min
+  const upperBound = index < values.length - 1 ? (values[index + 1] ?? max) : max
+
+  React.useEffect(() => field.registerInput(), [field])
+
+  // `null` = não está sendo editado, o campo segue o slider.
+  const [draft, setDraft] = React.useState<string | null>(null)
+
+  function commit() {
+    const parsed = Number(draft)
+    if (draft !== null && draft.trim() !== "" && !Number.isNaN(parsed)) {
+      const clamped = Math.min(upperBound, Math.max(lowerBound, parsed))
+      const snapped = min + Math.round((clamped - min) / (step || 1)) * (step || 1)
+      const next = [...values]
+      next[index] = snapped
+      setValues(next)
+    }
+    setDraft(null)
+  }
+
+  return (
+    <Input
+      data-slot="slider-input"
+      inputSize={inputSize}
+      inputMode="numeric"
+      value={draft ?? String(value)}
+      onChange={(event) => setDraft(event.target.value)}
+      onBlur={(event) => {
+        commit()
+        onBlur?.(event)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault()
+          commit()
+        }
+        if (event.key === "Escape") setDraft(null)
+        onKeyDown?.(event)
+      }}
+      className={cn("w-[var(--spacing-scale-9x)] text-center", className)}
+      {...props}
+    />
+  )
+}
+
+export {
+  Slider,
+  SliderField,
+  SliderInput,
+  SliderLabel,
+  SliderScale,
+  sliderVariants,
+}

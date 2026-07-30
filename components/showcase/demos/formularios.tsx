@@ -24,6 +24,8 @@ import {
 import { SignIn } from "@/registry/new-york/ui/sign-in"
 import {
   Slider,
+  SliderField,
+  SliderInput,
   SliderLabel,
   SliderScale,
 } from "@/registry/new-york/ui/slider"
@@ -175,7 +177,13 @@ function CheckboxDemo() {
           <Checkbox
             id="cb-3"
             checked={indeterminado}
-            onCheckedChange={setIndeterminado}
+            // O Radix só alterna marcado/desmarcado; aqui o clique cicla
+            // pelos três estados para a vitrine demonstrar o indeterminado.
+            onCheckedChange={() =>
+              setIndeterminado((atual) =>
+                atual === "indeterminate" ? true : atual ? false : "indeterminate"
+              )
+            }
           />
           <Label htmlFor="cb-3">Indeterminado</Label>
         </div>
@@ -310,24 +318,21 @@ function SwitchDemo() {
 const REGUA = [0, 20, 40, 60, 80, 100]
 
 function SliderDemo() {
-  const [simples, setSimples] = React.useState([40])
-  const [faixa, setFaixa] = React.useState([40, 80])
-  const [vertical, setVertical] = React.useState([40])
-
   return (
     <>
       <DemoRow
         titulo="Faixa única, com passos (steps)"
         className="w-full max-w-[420px] items-start"
       >
-        <div className="flex w-full items-center gap-[var(--spacing-scale-2x)]">
+        <SliderField
+          defaultValue={[40]}
+          step={20}
+          className="flex w-full items-center gap-[var(--spacing-scale-2x)]"
+        >
           <div className="flex-1">
             <SliderLabel id="sl-simples">Percentual</SliderLabel>
             <Slider
               aria-labelledby="sl-simples"
-              value={simples}
-              onValueChange={setSimples}
-              step={20}
               steps
               formatValue={(valor) => `${valor} por cento`}
             />
@@ -337,18 +342,12 @@ function SliderDemo() {
               ))}
             </SliderScale>
           </div>
-          <Input
-            aria-label="Valor selecionado"
-            inputSize="small"
-            className="w-[var(--spacing-scale-9x)] text-center"
-            readOnly
-            value={simples[0]}
-          />
-        </div>
+          <SliderInput aria-label="Valor selecionado" />
+        </SliderField>
       </DemoRow>
 
       <DemoRow
-        titulo="Faixa única, contínua"
+        titulo="Faixa única, contínua (slider sozinho, sem campo)"
         className="w-full max-w-[420px] items-start"
       >
         <div className="flex w-full items-center gap-[var(--spacing-scale-2x)]">
@@ -367,21 +366,16 @@ function SliderDemo() {
         titulo="Faixa dupla (dois manípulos)"
         className="w-full max-w-[520px] items-start"
       >
-        <div className="flex w-full items-center gap-[var(--spacing-scale-2x)]">
-          <Input
-            aria-label="Início da faixa"
-            inputSize="small"
-            className="w-[var(--spacing-scale-9x)] text-center"
-            readOnly
-            value={faixa[0]}
-          />
+        <SliderField
+          defaultValue={[40, 80]}
+          step={20}
+          className="flex w-full items-center gap-[var(--spacing-scale-2x)]"
+        >
+          <SliderInput aria-label="Início da faixa" />
           <div className="flex-1">
             <SliderLabel id="sl-faixa">Faixa de preço</SliderLabel>
             <Slider
               aria-labelledby="sl-faixa"
-              value={faixa}
-              onValueChange={setFaixa}
-              step={20}
               steps
               thumbLabels={["Valor mínimo", "Valor máximo"]}
               formatValue={(valor) => `R$ ${valor}`}
@@ -392,14 +386,8 @@ function SliderDemo() {
               ))}
             </SliderScale>
           </div>
-          <Input
-            aria-label="Fim da faixa"
-            inputSize="small"
-            className="w-[var(--spacing-scale-9x)] text-center"
-            readOnly
-            value={faixa[1]}
-          />
-        </div>
+          <SliderInput aria-label="Fim da faixa" index={1} />
+        </SliderField>
       </DemoRow>
 
       <DemoRow
@@ -425,31 +413,22 @@ function SliderDemo() {
       </DemoRow>
 
       <DemoRow titulo="Vertical (mínimo em cima, como o UIKIT desenha)">
-        <div className="flex flex-col items-center gap-[var(--spacing-scale-base)]">
+        <SliderField
+          defaultValue={[40]}
+          step={20}
+          className="flex flex-col items-center gap-[var(--spacing-scale-base)]"
+        >
           <SliderLabel id="sl-vertical">Nível</SliderLabel>
           <div className="flex h-[240px] items-stretch gap-[var(--spacing-scale-base)]">
-            <Slider
-              aria-labelledby="sl-vertical"
-              orientation="vertical"
-              value={vertical}
-              onValueChange={setVertical}
-              step={20}
-              steps
-            />
+            <Slider aria-labelledby="sl-vertical" orientation="vertical" steps />
             <SliderScale orientation="vertical">
               {REGUA.map((n) => (
                 <span key={n}>{n}</span>
               ))}
             </SliderScale>
           </div>
-          <Input
-            aria-label="Nível selecionado"
-            inputSize="small"
-            className="w-[var(--spacing-scale-9x)] text-center"
-            readOnly
-            value={vertical[0]}
-          />
-        </div>
+          <SliderInput aria-label="Nível selecionado" />
+        </SliderField>
       </DemoRow>
     </>
   )
