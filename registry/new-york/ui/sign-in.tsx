@@ -1,4 +1,4 @@
-// Sign In — shadcn-govbr · geração 1
+// Sign In — shadcn-govbr · geração 2
 // Botão de login do Design System gov.br (.br-sign-in / .br-button.sign-in).
 // No DS o sign-in é literalmente um `.br-button` com a classe `sign-in`, então
 // aqui ele **compõe o Button do registry** e só sobrescreve o que o

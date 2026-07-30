@@ -10,6 +10,31 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`readme:build` — a tabela de itens do README passou a ser gerada.** As
+  descrições dos itens já vivem no `registry.json` (é de lá que a vitrine as
+  lê); a tabela do `README.md` era uma **segunda cópia, mantida à mão**, e
+  defasou ao longo da revisão contra o Figma: faltavam `slider`, `grid` e
+  `empty`, e várias descrições afirmavam o contrário do código — `step` com
+  etapa "concluída" (estado removido por ser invenção nossa), `select` com
+  "opção selecionada com check" (o check saiu), `sign-in` "transparente" (ganhou
+  superfície), `radio-group` com "foco tracejado" (virou borda + anel) e
+  `breadcrumb` com separador "chevron" (é `angle-right`).
+  - `scripts/generate-readme.mjs` reescreve a tabela entre os marcadores
+    `<!-- itens:início -->` / `<!-- itens:fim -->`, movendo a geração para
+    coluna própria. `--check` só verifica e sai com 1 se estiver defasado.
+  - `scripts/generate-readme.test.ts` falha se o README sair de sincronia — o
+    `vitest.config.ts` passou a incluir `scripts/**/*.test.{ts,tsx}`. Como o
+    workflow de deploy roda `test`, a defasagem não passa mais para a `main`.
+  - O roadmap obsoleto ("1ª leva: Input e Checkbox") saiu do README.
+
+### Corrigido
+
+- **`sign-in`: marcador de geração corrigido para 2.** A revisão contra o UIKIT
+  (que fez o item compor o `button` e ganhar superfície) bumpou o CHANGELOG mas
+  deixou o cabeçalho do componente e a descrição no `registry.json` em "geração
+  1" — justamente o dado que responde "qual geração deste item eu tenho?".
+  Achado pela auditoria feita ao gerar o README.
+
 - **`grid` (geração 1):** fundação de layout do gov.br. **Não há componente
   correspondente no shadcn/ui** — não existe o que estender.
 
