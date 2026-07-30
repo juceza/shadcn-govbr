@@ -284,9 +284,11 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       quatro posições, hover/foco/Escape); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/tooltip
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tooltip?ref_type=heads
-- [x] **Upload** — geração 1. `.br-upload` (área tracejada com clique + drag-drop,
-      input oculto, lista de arquivos com remover, multiple/disabled, ícones FA);
-      tokens; teste + a11y.
+- [x] **Upload** — geração 2. `.br-upload` (rótulo visível, input alcançável por
+      teclado, área tracejada com clique + drag-drop e hover/pressed/foco,
+      feedback success/danger/warning/info, texto de apoio, loading e lista de
+      arquivos com tamanho, erro por arquivo e remover — reaproveitando
+      list/item/divider/button/loading, ícones FA); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/upload
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/upload?ref_type=heads
 - [x] **Wizard** — geração 1. `.br-wizard` (progresso navegável, painéis role=tabpanel
@@ -400,7 +402,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=72-9&t=gTlWkJ56nt7xpHYI-4
 - [x] **Tooltip**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-673&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Upload**
+- [x] **Upload**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-736&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Wizard**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=84-2483&t=gTlWkJ56nt7xpHYI-4

@@ -24,6 +24,51 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- **`upload` (geração 2):** alinhado ao UIKIT (nó `75:736` — estados `default`,
+  `upload` (arrastando), `hover`, `pressed`, `loading`, `sucess`, `danger` e
+  `disabled`) e ao `upload.css`/`upload.js` do core. A raiz passou a **servir os
+  tokens** do `.br-upload` (`--upload-max-width`, `--upload-min-height`,
+  `--upload-border-color`), e as partes só consomem. Correções e ganhos:
+  - a anatomia estava incompleta: entraram o **rótulo visível**
+    (`.upload-label` — o "Envio de arquivos" do UIKIT, corpo base em semibold,
+    que esmaece junto com o campo quando desabilitado) e o **texto de apoio**
+    (`helperText`, o `.text-base` do DS entre o campo e a lista);
+  - o shorthand `[border:…]` — que o tailwind-merge não resolve — virou
+    **longhands** (`border-style`/`border-width`/`border-color`);
+  - a área de soltar não tinha **nenhum estado além do arrastar**: entraram
+    hover e pressed por sobreposição (`--interactive-rgb` em `--hover`/
+    `--pressed`) e o **foco de teclado**, que o DS desenha com `--focus` e
+    offset `--spacing-scale-half`. Como o input real continua alcançável por
+    teclado (`sr-only`, não `display:none`), o anel é espelhado do input para a
+    área com `peer-focus-visible`;
+  - entrou a prop **`status`** (`success`/`danger`/`warning`/`info`), que troca
+    a cor da borda tracejada como o `.br-upload[data-danger]` faz — a mensagem
+    segue composta à parte, com o item `message`, igual ao Input e ao Textarea;
+  - a **lista de arquivos** deixou de ser markup próprio e passou a reaproveitar
+    os itens **`list`**, **`item`**, **`divider`** e **`button`** do registry
+    (é o que o core monta: `.br-item` dentro do `.upload-list`, com um
+    `.br-button[circle]` de remover). Cada linha ganhou o **tamanho do arquivo**
+    (mesma formatação do `_calcSize` do core) e o **erro por arquivo** do UIKIT,
+    pela prop `fileError`;
+  - entrou o estado **`loading`** (o `state=loading` do UIKIT / o
+    `uploadLoading()` do core), com o item `loading` do registry;
+  - o **texto da área** passa a seguir o `multiple`, como o core faz
+    ("Selecione o arquivo" × "Selecione o(s) arquivo(s)"), e o fundo virou
+    `--background-light` (branco), como o UIKIT desenha — o core deixa
+    transparente;
+  - a11y: além do foco espelhado, entrou uma **região viva** (`aria-live`) que
+    anuncia o arrastar ("Solte os arquivos para enviar") e as mudanças da lista
+    — o equivalente não-visual que o core não tem (o `_alertAddItemA11y` do
+    `upload.js` está comentado). O `aria-label="enviar arquivo"` que o core põe
+    no input **não** foi copiado: ele sobrescreveria o rótulo visível.
+
+  **Quebra de API:** a prop `label` passou a ser o **rótulo visível** do campo
+  (era o texto da área tracejada). O texto da área agora é `placeholder` — e,
+  se omitido, vem do DS conforme o `multiple`.
+
+  Divergências entre as fontes e o que ficou fora desta geração estão na entrada
+  do item, abaixo.
+
 - **`tooltip` (geração 2):** alinhado ao UIKIT (nó `75:673`) e ao `tooltip.css`
   — o balão passou a **servir o bloco de tokens** do `.br-tooltip` no próprio
   conteúdo (ele sai num portal, fora da cascata do gatilho): `--tooltip-background`,
@@ -219,16 +264,50 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     Testes de navegação/conclusão/pular etapa + axe em
     `registry/new-york/ui/wizard.test.tsx`.
 
-- **`upload` — Upload gov.br (geração 1).** Campo de envio de arquivos
-  (`.br-upload`, extraído do `core.css`).
-  - **Área tracejada** (borda `dashed --interactive`, itálico) clicável e com
-    **arrastar-e-soltar** que aciona um `<input type="file">` oculto; realce no
-    drag-over por sobreposição.
-  - **Lista de arquivos** com nome truncado e botão de **remover** por item
-    (nome acessível). Suporta `multiple` (acumula) e `disabled`; callback
-    `onFilesChange`.
+- **`upload` — Upload gov.br (geração 2).** Campo de envio de arquivos
+  (`.br-upload`). Anatomia, geometria e estados conferidos contra o UIKIT no
+  Figma (nó `75:736`) e contra o `upload.css`/`upload.js` do `@govbr-ds/core`.
+  - **Estrutura:** rótulo visível (`upload-label`) → `input[type=file]`
+    alcançável por teclado → área tracejada de clicar/soltar (`upload-area`) →
+    texto de apoio (`helperText`) → carregamento (`loading`) → lista de arquivos
+    (`upload-list`).
+  - **Tokens servidos pela raiz:** `--upload-max-width` (550px, do core, sem
+    token próprio — mesmo caso do `--tooltip-max-width`), `--upload-min-height`
+    (`--spacing-scale-5x`, o `--button-medium` do core) e
+    `--upload-border-color`, que o `status` troca.
+  - **Estados:** hover, pressed, arrastando (`data-drag-over`) e foco de teclado
+    na área; `success`/`danger`/`warning`/`info` na borda; `disabled` esmaecendo
+    rótulo e área; `loading`.
+  - **Lista:** compõe `list` + `item` + `divider` + `button` do registry, com
+    nome (truncado, `--interactive`), tamanho formatado como no core e remover
+    com nome acessível por arquivo. `fileError` pinta o arquivo inválido em
+    `--danger` e mostra a mensagem no lugar do tamanho.
+  - **Divergências UIKIT × core (e a escolha):**
+    - a linha da lista do UIKIT traz um botão `angle-right` e o texto
+      "Paragraph" à direita — é a instância genérica do componente `item` da
+      biblioteca, não o conteúdo real. **Seguimos o core**, que monta a linha
+      com o tamanho do arquivo e um botão de **lixeira** para remover;
+    - o UIKIT pinta borda, texto da área e nome do arquivo com
+      `blue-warm-vivid-60` (#155BCB); o token do DS para isso é `--interactive`
+      = `blue-warm-vivid-70` (#1351B4). **Seguimos o token**, pela regra do
+      projeto (nenhum literal de cor);
+    - o UIKIT desenha o raio da área em 6px; o core usa
+      `--surface-rounder-sm` (4px). **Seguimos o token do core**;
+    - o core esconde o `input` com `display:none` e põe um `<button
+      aria-hidden>` no lugar, o que tira o campo do teclado. **Seguimos a regra
+      de acessibilidade do projeto:** o input fica `sr-only` (focável) e a área
+      é um `<label>` que espelha o foco dele;
+    - o core esconde o texto de apoio quando há arquivos; o UIKIT o mostra junto
+      com a lista. **Seguimos o UIKIT** — esconder texto de ajuda não ajuda
+      ninguém.
+  - **Fora desta geração:** o chip `.feedback` ("Campo inválido"/"Campo
+    correto"/"Campo desabilitado" do UIKIT) segue composto pelo consumidor com o
+    item `message`, como no Input/Textarea/Select; o **envio de fato** (progresso
+    por arquivo, retry, tooltip do nome longo) segue a cargo do consumidor — o
+    componente é controlado por `onFilesChange`, `loading` e `fileError`.
   - **Font Awesome:** ícones de upload (`faUpload`) e remover (`faTrash`) → traz o
-    FA (SVG) como dependência. Testes de seleção/remoção/multiple + axe em
+    FA (SVG) como dependência. Testes de rótulo/seleção/remoção/multiple/
+    feedback/loading/erro por arquivo/anúncio + axe em
     `registry/new-york/ui/upload.test.tsx`.
 
 - **`tooltip` — Tooltip gov.br (geração 2).** Estende o Tooltip do shadcn/ui

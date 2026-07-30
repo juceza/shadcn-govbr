@@ -557,7 +557,7 @@
       "name": "upload",
       "type": "registry:ui",
       "title": "Upload gov.br",
-      "description": "Campo de envio de arquivos do Design System gov.br (geração 1): área tracejada clicável e com arrastar-e-soltar aciona um input de arquivo oculto; lista os arquivos com botão de remover. Embute ícone (Font Awesome). Suporta multiple e disabled.",
+      "description": "Campo de envio de arquivos do Design System gov.br (geração 2): rótulo visível, input de arquivo alcançável por teclado, área tracejada de clicar/soltar com hover, pressed, arrastando e foco de teclado espelhado, feedback success/danger/warning/info na borda, texto de apoio, estado de carregamento e lista de arquivos com tamanho, erro por arquivo e remover. Reaproveita os itens list, item, divider, button e loading. Embute ícone (Font Awesome).",
       "dependencies": [
         "@fortawesome/fontawesome-svg-core",
         "@fortawesome/free-solid-svg-icons",
@@ -568,6 +568,13 @@
           "path": "registry/new-york/ui/upload.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "https://juceza.github.io/shadcn-govbr/r/button.json",
+        "https://juceza.github.io/shadcn-govbr/r/divider.json",
+        "https://juceza.github.io/shadcn-govbr/r/item.json",
+        "https://juceza.github.io/shadcn-govbr/r/list.json",
+        "https://juceza.github.io/shadcn-govbr/r/loading.json"
       ]
     },
     {

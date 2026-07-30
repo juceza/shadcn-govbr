@@ -458,7 +458,27 @@ function DateTimePickerDemo() {
 }
 
 function UploadDemo() {
-  return <Upload label="Envie seus documentos" multiple />
+  return (
+    <>
+      <DemoRow titulo="Padrão" className="flex w-full max-w-[550px] flex-col gap-[var(--spacing-scale-2x)]">
+        <Upload
+          label="Envio de arquivos"
+          helperText="Função de prevenir erros."
+          multiple
+        />
+      </DemoRow>
+      <DemoRow titulo="Feedback (borda de estado)" className="flex w-full max-w-[550px] flex-col gap-[var(--spacing-scale-2x)]">
+        <Upload label="Envio de arquivos" status="danger" />
+        <Upload label="Envio de arquivos" status="success" />
+      </DemoRow>
+      <DemoRow titulo="Carregando" className="flex w-full max-w-[550px] flex-col gap-[var(--spacing-scale-2x)]">
+        <Upload label="Envio de arquivos" loading />
+      </DemoRow>
+      <DemoRow titulo="Desabilitado" className="flex w-full max-w-[550px] flex-col gap-[var(--spacing-scale-2x)]">
+        <Upload label="Envio de arquivos" disabled />
+      </DemoRow>
+    </>
+  )
 }
 
 function SignInDemo() {
