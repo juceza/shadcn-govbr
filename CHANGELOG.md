@@ -444,11 +444,25 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Estrutura:** `Card`, `CardHeader`, `CardTitle`, `CardDescription`,
     `CardAction`, `CardContent`, `CardFooter`.
   - **Anatomia gov.br:** superfície `--background`/`--color` com **sombra**
-    `--surface-shadow-sm` (sem borda nem cantos arredondados, fiel ao DS); padding
-    `--spacing-scale-2x`; cabeçalho sem padding inferior e rodapé sem padding
-    superior (como no `.br-card`); descrição em `--muted-foreground`.
+    `--surface-shadow-sm` (sem borda nem cantos arredondados, fiel ao DS); a raiz
+    serve os tokens `--card-padding` (`--spacing-scale-2x`) e
+    `--card-height-fixed` (250px), e as áreas apenas os **consomem** — como no
+    `.br-card`, então sobrescrever o token retuna o card inteiro; cabeçalho sem
+    padding inferior e rodapé sem padding superior; o último descendente do
+    conteúdo tem a margem inferior zerada.
+  - **Tipografia (UIKIT):** título em `--font-size-scale-up-02` (20,16px) e
+    `--font-weight-bold`; subtítulo em `--font-size-scale-down-01` e
+    `--font-weight-regular`, herdando a tinta do card — a hierarquia vem do
+    tamanho e do peso, não de uma cor esmaecida.
+  - **`hFixed`** (`.br-card.h-fixed` do DS): o conteúdo para em
+    `--card-height-fixed` e rola, com a barra de rolagem em `--gray-10/30/40`, e o
+    rodapé recupera o padding de cima.
   - Sem ícone → **não** declara Font Awesome. Testes de composição/estrutura +
     axe em `registry/new-york/ui/card.test.tsx`.
+  - Tipografia, padding e sombra conferidos contra o UIKIT no Figma (nós
+    `191:6752` e `191:6454`). A composição do `card-area` do UIKIT (avatar +
+    título/subtítulo + botão de ação; rodapé com rótulo à esquerda e ícones à
+    direita) é obtida por composição, não por variante própria.
 
 - **`breadcrumb` — Breadcrumb gov.br (geração 1).** Estende o Breadcrumb do
   shadcn/ui (componentes semânticos `nav`/`ol`/`li` + `Slot`) com a anatomia do

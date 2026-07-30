@@ -55,6 +55,67 @@ describe("Card (shadcn-govbr)", () => {
     expect(el.className).not.toContain("border")
   })
 
+  it("serve --card-padding na raiz e o consome nas áreas", () => {
+    render(
+      <Card data-testid="card">
+        <CardHeader data-testid="header">
+          <CardTitle>Título</CardTitle>
+        </CardHeader>
+        <CardContent data-testid="content">Conteúdo</CardContent>
+        <CardFooter data-testid="footer">Rodapé</CardFooter>
+      </Card>
+    )
+    expect(screen.getByTestId("card").className).toContain(
+      "[--card-padding:var(--spacing-scale-2x)]"
+    )
+    expect(screen.getByTestId("header").className).toContain(
+      "pt-[var(--card-padding)]"
+    )
+    expect(screen.getByTestId("content").className).toContain(
+      "p-[var(--card-padding)]"
+    )
+    expect(screen.getByTestId("footer").className).toContain(
+      "pb-[var(--card-padding)]"
+    )
+  })
+
+  it("hFixed marca a raiz para o conteúdo rolar em --card-height-fixed", () => {
+    render(
+      <Card hFixed data-testid="card">
+        <CardContent data-testid="content">Conteúdo longo</CardContent>
+      </Card>
+    )
+    expect(screen.getByTestId("card")).toHaveAttribute("data-h-fixed")
+    expect(screen.getByTestId("content").className).toContain(
+      "[[data-h-fixed]_&]:max-h-[var(--card-height-fixed)]"
+    )
+  })
+
+  it("sem hFixed a raiz não recebe o marcador", () => {
+    render(<Card data-testid="card">x</Card>)
+    expect(screen.getByTestId("card")).not.toHaveAttribute("data-h-fixed")
+  })
+
+  it("título e subtítulo seguem a escala do UIKIT", () => {
+    render(
+      <Card>
+        <CardHeader>
+          <CardTitle data-testid="title">Título</CardTitle>
+          <CardDescription data-testid="desc">Subtítulo</CardDescription>
+        </CardHeader>
+      </Card>
+    )
+    const title = screen.getByTestId("title")
+    expect(title.className).toContain("[font-size:var(--font-size-scale-up-02)]")
+    expect(title.className).toContain("[font-weight:var(--font-weight-bold)]")
+    const desc = screen.getByTestId("desc")
+    expect(desc.className).toContain(
+      "[font-size:var(--font-size-scale-down-01)]"
+    )
+    // Herda a tinta do card em vez de usar uma cor esmaecida.
+    expect(desc.className).not.toContain("--muted-foreground")
+  })
+
   it("posiciona o CardAction no canto do cabeçalho", () => {
     render(
       <Card>

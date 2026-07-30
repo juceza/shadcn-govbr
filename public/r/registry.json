@@ -87,7 +87,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card gov.br",
-      "description": "Cartão do Design System gov.br (geração 1): superfície com sombra (--surface-shadow-sm), sem borda nem cantos arredondados, padding --spacing-scale-2x. Subcomponentes Header/Title/Description/Action/Content/Footer. Estende o Card do shadcn (mesma API).",
+      "description": "Cartão do Design System gov.br (geração 1): superfície com sombra (--surface-shadow-sm), sem borda nem cantos arredondados, padding servido pelo token --card-padding. Título em --font-size-scale-up-02/bold e subtítulo em --font-size-scale-down-01, como o UIKIT. Prop hFixed para o card de altura fixa (conteúdo rolável em --card-height-fixed). Subcomponentes Header/Title/Description/Action/Content/Footer. Estende o Card do shadcn (mesma API).",
       "files": [
         {
           "path": "registry/new-york/ui/card.tsx",

@@ -146,6 +146,28 @@ function CardDemo() {
           </Button>
         </CardFooter>
       </Card>
+      <Card hFixed>
+        <CardHeader>
+          <CardTitle>Altura fixa</CardTitle>
+          <CardDescription>
+            O conteúdo rola em 250px (--card-height-fixed)
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          {Array.from({ length: 6 }, (_, i) => (
+            <p key={i} className="mb-[var(--spacing-scale-2x)]">
+              Parágrafo {i + 1}: o card de altura fixa do DS mantém o cabeçalho e
+              o rodapé no lugar e rola apenas o conteúdo, com a barra de rolagem
+              nos tons de cinza do design system.
+            </p>
+          ))}
+        </CardContent>
+        <CardFooter>
+          <Button size="small" variant="secondary">
+            Fechar
+          </Button>
+        </CardFooter>
+      </Card>
     </div>
   )
 }
