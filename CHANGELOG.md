@@ -474,12 +474,24 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Tamanhos:** `small` (40px, padrão via `--spacing-scale-5x`), `medium`
     (100px) e `large` (160px). Os diâmetros medium/large são literais do próprio
     DS — não há token semântico de tamanho de avatar no `@govbr-ds/core`.
-  - **Cores/tipografia:** fundo `--blue-10`, texto `--blue-warm-20`, iniciais em
-    caixa-alta e `--font-weight-bold`; escala tipográfica por tamanho.
+  - **Tipos (prop `type`, espelhando o UIKIT):** `icon` (padrão) com fundo
+    `--blue-10` e conteúdo `--blue-warm-20`, como o `.br-avatar .content`;
+    `letter` com fundo `--violet-warm-vivid-70` e texto `--pure-0`, como o UIKIT
+    desenha as iniciais — o `core.css` pinta as duas de azul, o que deixaria
+    iniciais em ~1.2:1 de contraste. O tipo `photo` do UIKIT não precisa de par
+    próprio, porque a imagem cobre o círculo.
+  - **Tipografia:** iniciais em caixa-alta e `--font-weight-bold`; escala
+    tipográfica por tamanho (`--font-size-scale-up-03/07/11`).
+  - **Ícone do fallback:** dimensionado pelos `--avatar-icon-*` do DS
+    (`--icon-size-2x/5x/8x` = 32/80/128px), servidos por tamanho em
+    `--avatar-icon-size`, com o deslocamento de `0.25em` do DS — o mesmo recorte
+    do UIKIT.
   - **Icon-agnóstico:** o fallback aceita iniciais (padrão) **ou** um ícone
     passado pelo consumidor — por isso o item **não** declara o Font Awesome como
-    dependência. Testes de comportamento (fallback, tamanhos) + axe em
-    `registry/new-york/ui/avatar.test.tsx`.
+    dependência. Testes de comportamento (fallback, tamanhos, tipos, tamanho do
+    ícone) + axe em `registry/new-york/ui/avatar.test.tsx`.
+  - Cores, geometria e recorte do ícone conferidos contra o UIKIT no Figma
+    (nó `75:1452`).
 
 - **`accordion` — Accordion gov.br (geração 1).** Estende o Accordion do shadcn/ui
   (Radix + `data-slot`) com a anatomia e o comportamento do `.br-accordion`

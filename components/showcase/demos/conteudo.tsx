@@ -86,13 +86,13 @@ function AvatarDemo() {
   return (
     <>
       <DemoRow titulo="Tamanhos (iniciais)">
-        <Avatar size="small">
+        <Avatar type="letter" size="small">
           <AvatarFallback>MS</AvatarFallback>
         </Avatar>
-        <Avatar size="medium">
+        <Avatar type="letter" size="medium">
           <AvatarFallback>MS</AvatarFallback>
         </Avatar>
-        <Avatar size="large">
+        <Avatar type="letter" size="large">
           <AvatarFallback>MS</AvatarFallback>
         </Avatar>
       </DemoRow>
@@ -103,6 +103,11 @@ function AvatarDemo() {
           </AvatarFallback>
         </Avatar>
         <Avatar size="medium">
+          <AvatarFallback>
+            <FontAwesomeIcon icon={faUser} aria-hidden="true" />
+          </AvatarFallback>
+        </Avatar>
+        <Avatar size="large">
           <AvatarFallback>
             <FontAwesomeIcon icon={faUser} aria-hidden="true" />
           </AvatarFallback>

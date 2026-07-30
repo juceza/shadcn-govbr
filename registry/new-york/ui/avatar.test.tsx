@@ -52,6 +52,49 @@ describe("Avatar (shadcn-govbr)", () => {
     expect(el.className).toContain("size-[var(--spacing-scale-5x)]")
   })
 
+  it("usa o par azul do DS no tipo icon (padrão)", () => {
+    render(
+      <Avatar data-testid="av">
+        <AvatarFallback>
+          <svg className="svg-inline--fa" aria-hidden="true" focusable="false" />
+        </AvatarFallback>
+      </Avatar>
+    )
+    const el = screen.getByTestId("av")
+    expect(el.className).toContain("bg-[var(--blue-10)]")
+    expect(el.className).toContain("text-[var(--blue-warm-20)]")
+  })
+
+  it("usa o violeta do UIKIT com texto claro no tipo letter", () => {
+    render(
+      <Avatar type="letter" data-testid="av">
+        <AvatarFallback>MS</AvatarFallback>
+      </Avatar>
+    )
+    const el = screen.getByTestId("av")
+    expect(el.className).toContain("bg-[var(--violet-warm-vivid-70)]")
+    expect(el.className).toContain("text-[var(--pure-0)]")
+  })
+
+  it.each(
+    [
+      ["small", "--icon-size-2x"],
+      ["medium", "--icon-size-5x"],
+      ["large", "--icon-size-8x"],
+    ] as const
+  )("dimensiona o ícone pelo --avatar-icon-* do tamanho %s", (size, token) => {
+    render(
+      <Avatar size={size} data-testid="av">
+        <AvatarFallback>
+          <svg className="svg-inline--fa" aria-hidden="true" focusable="false" />
+        </AvatarFallback>
+      </Avatar>
+    )
+    expect(screen.getByTestId("av").className).toContain(
+      `[--avatar-icon-size:var(${token})]`
+    )
+  })
+
   it("aceita um ícone decorativo no fallback com aria-hidden", () => {
     render(
       <Avatar aria-label="Usuário anônimo">
