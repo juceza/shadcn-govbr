@@ -41,6 +41,31 @@ describe("Divider (shadcn-govbr)", () => {
     ).toBe("dashed")
   })
 
+  it("inverted troca o token --border-color para --pure-0", () => {
+    render(<Divider data-testid="d" inverted />)
+    expect(
+      screen.getByTestId("d").style.getPropertyValue("--border-color")
+    ).toBe("var(--pure-0)")
+  })
+
+  it("sem inverted a linha segue em --border-color do tema", () => {
+    render(<Divider data-testid="d" />)
+    expect(
+      screen.getByTestId("d").style.getPropertyValue("--border-color")
+    ).toBe("")
+  })
+
+  it("a variante com rótulo também expõe data-slot e aceita inverted", () => {
+    render(
+      <Divider inverted data-testid="d">
+        ou
+      </Divider>
+    )
+    const sep = screen.getByTestId("d")
+    expect(sep).toHaveAttribute("data-slot", "divider")
+    expect(sep.style.getPropertyValue("--border-color")).toBe("var(--pure-0)")
+  })
+
   it("variante com rótulo expõe role='separator' e mostra o conteúdo", () => {
     render(<Divider>ou</Divider>)
     const sep = screen.getByRole("separator")

@@ -297,6 +297,12 @@ function DividerDemo() {
           <span>Direita</span>
         </div>
       </DemoRow>
+      <DemoRow titulo="Sobre fundo escuro (inverted)">
+        <div className="grid w-full max-w-[420px] gap-[var(--spacing-scale-2x)] bg-[var(--blue-warm-vivid-90)] p-[var(--spacing-scale-2x)]">
+          <Divider inverted />
+          <Divider inverted dashed size="md" />
+        </div>
+      </DemoRow>
     </>
   )
 }

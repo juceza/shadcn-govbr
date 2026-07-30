@@ -325,7 +325,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma:
       - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-1048&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=80-1032&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Divider**
+- [x] **Divider**
     - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=13-164&t=gTlWkJ56nt7xpHYI-4
 - [x] **Footer**
     - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=120-410&t=gTlWkJ56nt7xpHYI-4

@@ -416,9 +416,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Espessura:** `sm`/`md`/`lg` → `--surface-width-sm/md/lg`; cor
     `--border-color`; traço `solid` ou `dashed` (prop `dashed`).
   - **Variante com rótulo:** passando `children`, vira uma linha com conteúdo
-    central (`.br-divider.content`), com as linhas em `::before`/`::after`.
+    central (`.br-divider.content`), com as linhas em `::before`/`::after` — na
+    vertical elas usam a **borda direita** e **sem margem**, como o
+    `.vertical.content` do DS.
+  - **`inverted`** (`.br-divider.inverted`, o "fundo-escuro" do UIKIT): troca o
+    **token** `--border-color` para `--pure-0`, para a linha aparecer sobre fundo
+    escuro. É o estado padrão do componente no Figma.
   - Sem ícone → **não** declara Font Awesome. Testes de orientação/espessura/
-    rótulo + axe em `registry/new-york/ui/divider.test.tsx`.
+    rótulo/inverted + axe em `registry/new-york/ui/divider.test.tsx`.
+  - Espessuras e estados conferidos contra o UIKIT no Figma (nó `13:164`): as
+    larguras 1/2/4px do UIKIT são exatamente `--surface-width-sm/md/lg`.
 
 - **`checkbox` — Checkbox gov.br (geração 1).** Estende o Checkbox do shadcn/ui
   (Radix + `data-slot`) com a anatomia do `.br-checkbox` (extraída do `core.css`).

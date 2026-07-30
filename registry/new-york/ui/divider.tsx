@@ -23,6 +23,11 @@ type DividerProps = {
   orientation?: "horizontal" | "vertical"
   size?: DividerSize
   dashed?: boolean
+  /**
+   * `.br-divider.inverted` do DS (o "fundo-escuro" do UIKIT): troca o token
+   * --border-color para --pure-0, para a linha aparecer sobre fundo escuro.
+   */
+  inverted?: boolean
 }
 
 function Divider({
@@ -30,6 +35,7 @@ function Divider({
   orientation = "horizontal",
   size = "sm",
   dashed = false,
+  inverted = false,
   style,
   children,
   ...props
@@ -37,6 +43,8 @@ function Divider({
   const cssVars = {
     "--divider-size": sizeToken[size],
     "--divider-border-style": dashed ? "dashed" : "solid",
+    // O DS inverte a linha trocando o token, não a propriedade.
+    ...(inverted ? { "--border-color": "var(--pure-0)" } : null),
     ...style,
   } as React.CSSProperties
   const isVertical = orientation === "vertical"
@@ -48,6 +56,7 @@ function Divider({
       <div
         role="separator"
         aria-orientation={orientation}
+        data-slot="divider"
         className={cn(
           "flex items-center justify-center text-[var(--color)]",
           isVertical ? "flex-col self-stretch" : "w-full",
@@ -55,9 +64,11 @@ function Divider({
           "before:[border-color:var(--border-color)] after:[border-color:var(--border-color)]",
           isVertical
             ? [
-                "before:[border-left-width:var(--divider-size)] after:[border-left-width:var(--divider-size)]",
-                "before:[border-left-style:var(--divider-border-style)] after:[border-left-style:var(--divider-border-style)]",
-                "before:mb-[var(--spacing-scale-base)] after:mt-[var(--spacing-scale-base)]",
+                // No DS a linha vertical usa a borda direita e as pseudo não têm
+                // margem (`margin: 0` em `.vertical.content`).
+                "before:[border-right-width:var(--divider-size)] after:[border-right-width:var(--divider-size)]",
+                "before:[border-right-style:var(--divider-border-style)] after:[border-right-style:var(--divider-border-style)]",
+                "before:m-0 after:m-0",
               ]
             : [
                 "before:[border-top-width:var(--divider-size)] after:[border-top-width:var(--divider-size)]",
