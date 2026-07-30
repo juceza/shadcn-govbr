@@ -22,7 +22,7 @@ import {
   SelectValue,
 } from "@/registry/new-york/ui/select"
 import { SignIn } from "@/registry/new-york/ui/sign-in"
-import { Switch } from "@/registry/new-york/ui/switch"
+import { Switch, SwitchStatus } from "@/registry/new-york/ui/switch"
 import { Textarea } from "@/registry/new-york/ui/textarea"
 import { Upload } from "@/registry/new-york/ui/upload"
 
@@ -267,24 +267,38 @@ function RadioDemo() {
 
 function SwitchDemo() {
   return (
-    <DemoRow titulo="Tamanhos">
-      <div className="flex items-center gap-[var(--spacing-scale-base)]">
-        <Switch id="sw-sm" size="small" defaultChecked />
-        <Label htmlFor="sw-sm">Small</Label>
-      </div>
-      <div className="flex items-center gap-[var(--spacing-scale-base)]">
-        <Switch id="sw-md" defaultChecked />
-        <Label htmlFor="sw-md">Medium</Label>
-      </div>
-      <div className="flex items-center gap-[var(--spacing-scale-base)]">
-        <Switch id="sw-lg" size="large" />
-        <Label htmlFor="sw-lg">Large</Label>
-      </div>
-      <div className="flex items-center gap-[var(--spacing-scale-base)]">
-        <Switch id="sw-off" disabled />
-        <Label htmlFor="sw-off">Desabilitado</Label>
-      </div>
-    </DemoRow>
+    <>
+      <DemoRow titulo="Tamanhos">
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Switch id="sw-sm" size="small" defaultChecked />
+          <Label htmlFor="sw-sm">Small</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Switch id="sw-md" defaultChecked />
+          <Label htmlFor="sw-md">Medium</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Switch id="sw-lg" size="large" />
+          <Label htmlFor="sw-lg">Large</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Switch id="sw-off" disabled />
+          <Label htmlFor="sw-off">Desabilitado</Label>
+        </div>
+      </DemoRow>
+      <DemoRow titulo="Com marca (✓/✗) e texto de estado">
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Label htmlFor="sw-icon">Notificações</Label>
+          <Switch id="sw-icon" icon defaultChecked />
+          <SwitchStatus className="ml-0" />
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Label htmlFor="sw-status">Newsletter</Label>
+          <Switch id="sw-status" icon />
+          <SwitchStatus className="ml-0" enabled="Sim" disabled="Não" />
+        </div>
+      </DemoRow>
+    </>
   )
 }
 

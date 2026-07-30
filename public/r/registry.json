@@ -466,7 +466,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch gov.br",
-      "description": "Interruptor (on/off) do Design System gov.br (geração 1): trilha clara com borda e thumb que desliza mudando de cor (--off cinza → --on azul); tamanhos small/medium/large, foco tracejado, teclado. Estende o Switch do shadcn (Radix). Sem Font Awesome.",
+      "description": "Interruptor (on/off) do Design System gov.br (geração 2, conferido contra o UIKIT no Figma): trilha clara com borda e thumb que desliza mudando de cor (--off cinza → --on azul); tamanhos small/medium/large, hover/pressed por gradiente na cor do estado, foco com borda --focus e anel, marca ✓/✗ opcional (`icon`) e texto de estado (`SwitchStatus`). Estende o Switch do shadcn (Radix). Sem Font Awesome.",
       "dependencies": [
         "@radix-ui/react-switch",
         "class-variance-authority"

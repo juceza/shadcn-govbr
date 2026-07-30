@@ -27,6 +27,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - **`step`:** `StepProps` passa a omitir o `onSelect` do DOM, que conflitava com
   o `onSelect(index)` do componente. Só tipagem — sem mudança de comportamento.
 
+- **`switch` (geração 2):** alinhado ao UIKIT e ao `switch.css` — a raiz passou a
+  servir os tokens de medida do DS, entraram hover/pressed por gradiente na cor
+  do estado, o foco virou borda `--focus` + anel (não mais outline tracejado), e
+  o item ganhou a prop `icon` e o componente `SwitchStatus`. Sem quebra de API:
+  o que existia (`size`, `checked`, `disabled`) continua igual. Detalhes na
+  entrada do item, abaixo.
+
 - **`step` (geração 2, ⚠ quebra):** ao alinhar ao UIKIT, `Steps` deixou de ser um
   `<ol>` e passou a ser `nav > div[role=listbox]`, e `Step` deixou de ser um
   `<li>` para ser o `button[role=option]` do DS. Some o estado `completed`
@@ -241,17 +248,58 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     Awesome. Testes de troca/teclado/disabled + axe em
     `registry/new-york/ui/tabs.test.tsx`.
 
-- **`switch` — Switch gov.br (geração 1).** Estende o Switch do shadcn/ui (Radix)
-  com a anatomia do `.br-switch` (extraída do `core.css`).
+- **`switch` — Switch gov.br (geração 2).** Interruptor (`.br-switch`), conferido
+  contra o UIKIT no Figma (nó `78:1250` — as oito combinações de
+  ligado/desligado × default/hover/pressed/disabled) e contra o
+  `components/switch/switch.css` do `@govbr-ds/core`. Estende o Switch do
+  shadcn/ui (Radix).
   - **Anatomia gov.br:** trilha clara (`--background-light`) com borda
     `--border-color`; o **thumb** desliza e muda de cor (`--off` cinza →
-    `--on` azul) — a trilha **não** é preenchida (fiel ao DS). Tamanhos
-    `small`/`medium`/`large`.
-  - **Acessibilidade:** `role="switch"` com `aria-checked`, teclado e foco
-    tracejado dourado. Bolinha/trilha em CSS → **não** declara Font Awesome;
-    rótulo composto à parte (item `label`). Testes de comportamento (toggle,
-    teclado, controlado, disabled, tamanho) + axe em
+    `--on` azul) — a trilha **não** é preenchida (fiel às duas fontes). A raiz
+    passou a **servir** os tokens do DS (`--switch-height`, `--switch-width`,
+    `--switch-toggle-size`, `--switch-icon-size`, com os pares
+    `-small`/`-medium`/`-large` que o `.br-switch` declara) e as partes só
+    consomem — sumiram os literais `h-[30px]`/`w-[52px]`/`translate-x-[22px]`
+    que estavam repetidos por tamanho. O curso do thumb virou
+    `calc(largura − thumb − 2 × --spacing-scale-half)` e o recuo lateral
+    desconta a espessura da borda, porque o DS mede a folga de 4px pela borda
+    externa da trilha.
+  - **Estados novos:** **hover** e **pressed** por sobreposição de gradiente na
+    cor do estado (`--off-rgb` desligado, `--on-rgb` ligado, nas opacidades
+    `--hover`/`--pressed`) — é o que o core faz e o que o UIKIT desenha
+    (rgba 0.16 e 0.45 sobre branco). **Foco** deixou de ser o outline tracejado
+    e virou borda `--focus` + anel por `box-shadow` de `--surface-width-md`,
+    que é o que o `switch.css` publica (mesma estratégia do `radio-group`; o
+    `checkbox` segue tracejado porque o CSS dele é tracejado).
+  - **API nova:** `icon` (a marca ✓/✗ dentro do thumb, o `.br-switch.icon`) e
+    `SwitchStatus` (o `.switch-data`: o texto "Ligado"/"Desligado" ao lado,
+    com `enabled`/`disabled` customizáveis e `inverted` para fundo escuro). O
+    `SwitchStatus` não tem estado próprio — lê o estado do irmão anterior pelo
+    `peer` do Radix, então continua servindo em formulário controlado ou não.
+  - **Divergências resolvidas (UIKIT × core):**
+    - o **UIKIT desenha a marca ✓/✗ sempre**; o core só a desenha com a classe
+      `.icon`. Ficou o **core**: `icon` é opcional e vem `false`, porque é o CSS
+      que o DS de fato publica e a documentação do componente mostra o
+      interruptor liso. Quem quer o desenho do UIKIT passa `icon`;
+    - o core desenha a marca com **Font Awesome** (`\f00d`/`\f00c`); aqui ela é
+      **SVG inline**, como já se fez no `checkbox` — assim o item continua
+      **sem** declarar Font Awesome em `dependencies`;
+    - o UIKIT usa `#5992ED`/`#CCCCCC` literais para thumb ligado/desligado;
+      ficaram os tokens `--on`/`--off`, que resolvem exatamente para
+      `blue-warm-vivid-40` e `gray-20`;
+    - o UIKIT não mostra o estado de **foco**; seguimos o core.
+  - **Acessibilidade:** `role="switch"` com `aria-checked`, teclado, foco
+    visível e marca decorativa com `aria-hidden`. Rótulo composto à parte (item
+    `label`). Testes de comportamento (toggle, teclado, controlado, `disabled`,
+    tokens de tamanho, marca opcional, `SwitchStatus`) + axe em
     `registry/new-york/ui/switch.test.tsx`.
+  - **Fora desta geração:** as variantes de **posição do rótulo** do core
+    (`.right` e `.top`, que só mudam de que lado do texto a trilha fica) não
+    viraram prop — o rótulo é composto pelo consumidor, que já decide a ordem no
+    próprio layout; e a `.dark-mode`, que no `switch.css` apenas repinta o texto
+    do rótulo, está coberta pelo `inverted` do `SwitchStatus`. O switch do DS
+    **não** tem estado inválido/válido — por isso, ao contrário de `checkbox` e
+    `radio-group`, não há `aria-invalid` nem prop `valid` aqui.
 
 - **`step` — Step gov.br (geração 2).** Indicador de etapas (stepper, `.br-step`),
   conferido contra o UIKIT no Figma (nós `190:2872` — os três tipos do stepper — e
