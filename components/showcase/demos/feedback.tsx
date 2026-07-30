@@ -41,6 +41,8 @@ import { Tag, TagSelect } from "@/registry/new-york/ui/tag"
 import {
   Tooltip,
   TooltipContent,
+  TooltipSubtext,
+  TooltipText,
   TooltipTrigger,
 } from "@/registry/new-york/ui/tooltip"
 
@@ -124,18 +126,57 @@ function ModalDemo() {
 
 function TooltipDemo() {
   return (
-    <DemoRow titulo="Variantes (passe o mouse ou dê foco)">
-      {(["info", "success", "warning", "danger"] as const).map((variante) => (
-        <Tooltip key={variante}>
+    <>
+      <DemoRow titulo="Ênfases (passe o mouse ou dê foco)">
+        {(["info", "success", "warning", "danger"] as const).map((variante) => (
+          <Tooltip key={variante}>
+            <TooltipTrigger asChild>
+              <Button variant="secondary">{variante}</Button>
+            </TooltipTrigger>
+            <TooltipContent variant={variante}>
+              Dica na variante {variante}.
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </DemoRow>
+      <DemoRow titulo="Texto principal + texto auxiliar">
+        <Tooltip>
           <TooltipTrigger asChild>
-            <Button variant="secondary">{variante}</Button>
+            <Button variant="secondary">Perfil</Button>
           </TooltipTrigger>
-          <TooltipContent variant={variante}>
-            Dica na variante {variante}.
+          <TooltipContent>
+            <TooltipText>Fulano de Tal da Silva</TooltipText>
+            <TooltipSubtext>Diretor Presidente</TooltipSubtext>
           </TooltipContent>
         </Tooltip>
-      ))}
-    </DemoRow>
+      </DemoRow>
+      <DemoRow titulo="Posições">
+        {(["top", "right", "bottom", "left"] as const).map((lado) => (
+          <Tooltip key={lado}>
+            <TooltipTrigger asChild>
+              <Button variant="secondary">{lado}</Button>
+            </TooltipTrigger>
+            <TooltipContent side={lado}>
+              <TooltipText>Seta em {lado}</TooltipText>
+              <TooltipSubtext>O Radix reposiciona se faltar espaço</TooltipSubtext>
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </DemoRow>
+      <DemoRow titulo="Densidades (small / medium / large)">
+        {(["small", "medium", "large"] as const).map((densidade) => (
+          <Tooltip key={densidade}>
+            <TooltipTrigger asChild>
+              <Button variant="secondary">{densidade}</Button>
+            </TooltipTrigger>
+            <TooltipContent size={densidade}>
+              <TooltipText>Densidade {densidade}</TooltipText>
+              <TooltipSubtext>Muda o respiro interno do balão</TooltipSubtext>
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </DemoRow>
+    </>
   )
 }
 

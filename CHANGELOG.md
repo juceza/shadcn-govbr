@@ -24,6 +24,31 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- **`tooltip` (geração 2):** alinhado ao UIKIT (nó `75:673`) e ao `tooltip.css`
+  — o balão passou a **servir o bloco de tokens** do `.br-tooltip` no próprio
+  conteúdo (ele sai num portal, fora da cascata do gatilho): `--tooltip-background`,
+  `--tooltip-padding`, `--tooltip-radius`, `--tooltip-max-width`, `--tooltip-gap`
+  e `--tooltip-shadow`, mais o bloco de tinta. Correções e ganhos:
+  - o **`warning`** pintava texto claro sobre o amarelo; agora troca o bloco de
+    tinta para as versões `-light` (`--color-light`, o `--color-secondary-08` do
+    core), como o DS faz — sem repintar texto na mão e sem classe `dark:`;
+  - entrou a prop **`size`** (`small`/`medium`/`large` = as densidades
+    high/medium/low do UIKIT, 8/12/16px). O padrão passou de 16px para **12px**,
+    que é a variante padrão do UIKIT — muda a aparência, não a API;
+  - entraram as partes **`TooltipText`** (o "Texto principal": corpo base,
+    semibold) e **`TooltipSubtext`** (o "Texto auxiliar"), que são o `.text` e o
+    `.subtext` do core; o conteúdo virou coluna centralizada com `--spacing-scale-half`
+    de respiro, como o UIKIT desenha;
+  - a **seta** foi de 12×6 para a geometria do UIKIT (13.856×6) e o `sideOffset`
+    passou a ser a altura dela, para a ponta encostar no gatilho;
+  - a camada saiu do `z-[999]` literal para **`--z-index-layer-1`**, a mesma do
+    painel da paginação;
+  - o `cva` interno saiu, e com ele a dependência `class-variance-authority`.
+
+  Sem quebra de API: `Tooltip`/`TooltipTrigger`/`TooltipContent`/`TooltipProvider`
+  e a prop `variant` continuam iguais. Divergências resolvidas e o que ficou fora
+  desta geração estão na entrada do item, abaixo.
+
 - **`tag` (geração 2):** alinhada ao UIKIT e ao `tag.css` — a raiz passou a
   servir os tokens do DS (`--tag-size`, `--tag-background`, `--tag-radius`,
   `--tag-padding-x`, `--tag-border-*`, `--tag-font-size`), cada tipo ganhou a
@@ -206,17 +231,62 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
     FA (SVG) como dependência. Testes de seleção/remoção/multiple + axe em
     `registry/new-york/ui/upload.test.tsx`.
 
-- **`tooltip` — Tooltip gov.br (geração 1).** Estende o Tooltip do shadcn/ui
-  (Radix Tooltip) com a anatomia do `.br-tooltip` (extraída do `core.css`).
+- **`tooltip` — Tooltip gov.br (geração 2).** Estende o Tooltip do shadcn/ui
+  (Radix Tooltip) com a anatomia do `.br-tooltip`. Geometria, ênfases e
+  densidades conferidas contra o UIKIT no Figma (nó `75:673` — props `state`
+  info/danger/sucess/warning × `density` high/medium/low × os quatro `showArrow*`
+  × `showLabel`) e contra o `tooltip.css` do `@govbr-ds/core`.
   - **Estrutura:** `TooltipProvider`, `Tooltip`, `TooltipTrigger`,
-    `TooltipContent` (com seta).
-  - **Variantes:** `info` (padrão, `--info`), `success`, `warning`, `danger` —
-    balão colorido com texto claro (`--color-dark`), sombra, `max-width` 240px e
-    seta na cor do balão.
-  - **Acessibilidade herdada do Radix:** abre por hover/foco, associa
-    `aria-describedby`, fecha por Escape. Sem ícone → **não** declara Font Awesome.
-    Testes de abertura/associação/Escape + axe em
-    `registry/new-york/ui/tooltip.test.tsx`.
+    `TooltipContent` (com seta) e as partes `TooltipText` (o `.text` do DS, o
+    "Texto principal" do UIKIT: `--font-size-scale-base` em semibold) e
+    `TooltipSubtext` (o `.subtext`, "Texto auxiliar").
+  - **Tokens no portal:** como o conteúdo é portalado, é ele quem serve o bloco
+    — `--tooltip-background`, `--tooltip-padding`, `--tooltip-radius`
+    (`--surface-rounder-sm`), `--tooltip-max-width` (240px, do core),
+    `--tooltip-gap` (`--spacing-scale-half`) e `--tooltip-shadow`
+    (`--surface-shadow-sm`). Camada em `--z-index-layer-1`.
+  - **Ênfases:** `info` (padrão, `--info`), `success`, `warning`, `danger` — o
+    `danger` é o atributo `error` do core. As três primeiras são superfícies
+    escuras (bloco de tinta `-dark`); o `warning` é superfície clara, e troca o
+    bloco para `-light` (`--color-light` = o `--color-secondary-08` do core).
+  - **Densidades (`size`):** `small`/`medium`/`large` = 8/12/16px, as
+    high/medium/low do UIKIT. Padrão `medium`, que é a variante padrão do UIKIT.
+  - **Posições:** as quatro do UIKIT (`side` do Radix), com a seta apontando
+    para o gatilho na cor do balão. **Não** há posicionamento próprio aqui: o
+    Radix/Floating UI faz o que o DS faz com Popper.js.
+  - **Acessibilidade herdada do Radix:** abre por hover **e** por foco de
+    teclado, associa `aria-describedby`, fecha por Escape. Sem ícone → **não**
+    declara Font Awesome. Testes de hover/foco/associação/Escape, dos tokens
+    servidos e das partes + axe em `registry/new-york/ui/tooltip.test.tsx`.
+  - **Divergências UIKIT × core, e a escolha:**
+    - **Alinhamento do texto:** o `core.css` alinha à esquerda
+      (`justify-content: flex-start`); o UIKIT centraliza. Ficou **centralizado**
+      — o UIKIT é a fonte de verdade visual e é o que o balão do DS mostra
+      publicado.
+    - **Densidade:** o `core.css` tem um único padding (`--spacing-scale-2x`,
+      16px); o UIKIT tem três. Ficou com a **escala do UIKIT**, e o valor do core
+      continua acessível como `size="large"`.
+    - **Seta:** o core desenha 16×8 (bordas de 8px); o UIKIT, 13.856×6. Ficou a
+      do **UIKIT**, por ser a medida desenhada.
+    - **Peso do texto auxiliar:** o UIKIT mostra Rawline Regular (400); o
+      `.subtext` do core é `--font-weight-medium` (500). Ficou o **core**, que é
+      o CSS efetivamente publicado.
+  - **Fora desta geração:** o tipo **`popover`** do core
+    (`.br-tooltip[popover]`: `min-width` 240px / `max-width` 320px,
+    `popover-header`/`body`/`footer`, `popover-image`/`popover-icon`, botão
+    `.close` e `timer` de fechamento automático). Ele não existe no nó `75:673`
+    do UIKIT e, sobretudo, **não é um tooltip**: abre por clique, é persistente e
+    tem foco dentro — no Radix isso é `Popover`, não `Tooltip`, e construí-lo
+    aqui seria reimplementar o primitivo errado. Quando entrar, entra como item
+    próprio sobre `@radix-ui/react-popover` (com nome acessível no botão de
+    fechar, que o core não dá). Junto dele fica de fora o `.link` do rodapé do
+    popover.
+  - **Pendência do `step`:** o `data-tooltip-text` que o core usa nas etapas sem
+    rótulo visível continua fora do `step`. O nome acessível dessas etapas já
+    está resolvido lá (rótulo `clipped`, para leitor de tela); o que falta é só a
+    dica **visual** no hover, e ela agora é composição do consumidor —
+    `TooltipTrigger asChild` em volta do `Step`. Embutir isso no `step` criaria
+    uma `registryDependency` cruzada e é decisão da próxima geração dele.
 
 - **`textarea` — Textarea gov.br (geração 1).** Substitui o textarea-template
   padrão do shadcn pela versão do `.br-textarea` (extraída do `core.css`),
@@ -524,7 +594,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
       presente na árvore de a11y.
   - **Fora desta geração:** a estilização da barra de rolagem
     (`::-webkit-scrollbar`) da versão rolável e o `data-tooltip-text` que o core
-    usa nos tipos sem rótulo visível (depende do item `tooltip`).
+    usa nos tipos sem rótulo visível. Este último foi reavaliado na geração 2 do
+    `tooltip` e **continua fora**: o nome acessível dessas etapas já está
+    resolvido aqui (rótulo `clipped`), e a dica visual no hover é composição do
+    consumidor (`TooltipTrigger asChild` em volta do `Step`) — embuti-la criaria
+    uma `registryDependency` cruzada `step` → `tooltip`.
 
 - **`skip-link` — Skip Link gov.br (geração 1).** Barra de atalhos de navegação
   (`.br-skiplink`): fica fora da tela até receber foco e desliza do topo,

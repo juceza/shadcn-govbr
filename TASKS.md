@@ -277,9 +277,11 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/textarea
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/textarea?ref_type=heads
-- [x] **Tooltip** — geração 1. Estende o Tooltip do shadcn (Radix); `.br-tooltip`
-      (balão colorido com seta, variantes info/success/warning/danger, hover/foco/
-      Escape); tokens; teste + a11y.
+- [x] **Tooltip** — geração 2. Estende o Tooltip do shadcn (Radix); `.br-tooltip`
+      (balão que serve os tokens no próprio conteúdo por sair em portal, ênfases
+      info/success/warning/danger com tinta clara/escura por bloco, densidades
+      small/medium/large, partes TooltipText/TooltipSubtext, seta do UIKIT nas
+      quatro posições, hover/foco/Escape); tokens; teste + a11y.
     - Documentação: https://www.gov.br/ds/components/tooltip
     - Código fonte: https://gitlab.com/govbr-ds/bibliotecas/javascript/govbr-ds-core/-/tree/main/src/components/tooltip?ref_type=heads
 - [x] **Upload** — geração 1. `.br-upload` (área tracejada com clique + drag-drop,
@@ -396,7 +398,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-1228&t=gTlWkJ56nt7xpHYI-4
 - [x] **Textarea**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=72-9&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Tooltip**
+- [x] **Tooltip**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-673&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Upload**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=75-736&t=gTlWkJ56nt7xpHYI-4

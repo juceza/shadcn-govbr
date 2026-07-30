@@ -542,10 +542,9 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip gov.br",
-      "description": "Dica (tooltip) do Design System gov.br (geração 1): balão colorido com seta e variantes info/success/warning/danger; abre por hover/foco, fecha por Escape. Estende o Tooltip do shadcn (Radix). Sem Font Awesome.",
+      "description": "Dica (tooltip) do Design System gov.br (geração 2): balão que serve o bloco de tokens do .br-tooltip no próprio conteúdo (ele sai num portal) — ênfases info/success/warning/danger pelo gancho --tooltip-background, com o amarelo do warning trocando a tinta para o bloco -light como o core faz, densidades small/medium/large (8/12/16px, as do UIKIT), raio --surface-rounder-sm, sombra --surface-shadow-sm, camada --z-index-layer-1 e seta na cor do balão nas quatro posições. Traz as partes TooltipText (texto principal) e TooltipSubtext (texto auxiliar). Abre por hover e por foco de teclado, associa por aria-describedby e fecha por Escape. Estende o Tooltip do shadcn (Radix). Sem Font Awesome.",
       "dependencies": [
-        "@radix-ui/react-tooltip",
-        "class-variance-authority"
+        "@radix-ui/react-tooltip"
       ],
       "files": [
         {
