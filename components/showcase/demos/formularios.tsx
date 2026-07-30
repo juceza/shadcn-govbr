@@ -177,6 +177,10 @@ function CheckboxDemo() {
           <Label htmlFor="cb-4">Inválido</Label>
         </div>
         <div className="flex items-center gap-[var(--spacing-scale-base)]">
+          <Checkbox id="cb-valido" valid defaultChecked />
+          <Label htmlFor="cb-valido">Válido</Label>
+        </div>
+        <div className="flex items-center gap-[var(--spacing-scale-base)]">
           <Checkbox id="cb-5" disabled />
           <Label htmlFor="cb-5">Desabilitado</Label>
         </div>

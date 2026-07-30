@@ -121,7 +121,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox gov.br",
-      "description": "Caixa de seleção do Design System gov.br (geração 1): caixa 24px (ou small 20px), estados marcado/indeterminado/inválido, marca desenhada em SVG (sem Font Awesome), foco tracejado. Estende o Checkbox do shadcn (Radix). Componha o rótulo com o item `label`.",
+      "description": "Caixa de seleção do Design System gov.br (geração 1): caixa 24px (ou small 20px) clara em qualquer estado, marca em --selected quando marcada e caixa preenchida só no indeterminado, hover por sobreposição, estados válido/inválido pela troca do token --border-color, marca desenhada em SVG (sem Font Awesome), foco tracejado. Estende o Checkbox do shadcn (Radix). Componha o rótulo com o item `label`.",
       "dependencies": [
         "@radix-ui/react-checkbox",
         "class-variance-authority"

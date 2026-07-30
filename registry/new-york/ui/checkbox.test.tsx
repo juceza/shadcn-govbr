@@ -60,12 +60,38 @@ describe("Checkbox (shadcn-govbr)", () => {
     expect(onCheckedChange).not.toHaveBeenCalled()
   })
 
+  it("marcado mantém a caixa clara e pinta apenas a marca", () => {
+    render(<Checkbox aria-label="Opção" checked />)
+    const cb = screen.getByRole("checkbox", { name: "Opção" })
+    // A marca herda --selected do controle…
+    expect(cb.className).toContain("text-[var(--selected)]")
+    // …e o fundo azul é exclusividade do estado indeterminado.
+    expect(cb.className).not.toContain("data-[state=checked]:bg-[var(--selected)]")
+    expect(cb.className).toContain("bg-[var(--background-light)]")
+  })
+
+  it("indeterminado preenche a caixa e inverte a marca", () => {
+    render(<Checkbox aria-label="Selecionar tudo" checked="indeterminate" />)
+    const cb = screen.getByRole("checkbox", { name: "Selecionar tudo" })
+    expect(cb.className).toContain("data-[state=indeterminate]:bg-[var(--selected)]")
+    expect(cb.className).toContain(
+      "data-[state=indeterminate]:text-[var(--background-light)]"
+    )
+  })
+
   it("marca aria-invalid quando inválido", () => {
     render(<Checkbox aria-label="Opção" aria-invalid />)
     expect(screen.getByRole("checkbox", { name: "Opção" })).toHaveAttribute(
       "aria-invalid",
       "true"
     )
+  })
+
+  it("o estado válido leva a borda para --success", () => {
+    render(<Checkbox aria-label="Opção" valid />)
+    const cb = screen.getByRole("checkbox", { name: "Opção" })
+    expect(cb).toHaveAttribute("data-valid")
+    expect(cb.className).toContain("data-[valid]:[--border-color:var(--success)]")
   })
 
   it("não tem violações de acessibilidade", async () => {

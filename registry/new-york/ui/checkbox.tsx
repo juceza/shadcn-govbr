@@ -17,13 +17,23 @@ const checkboxVariants = cva(
     "group peer inline-flex shrink-0 items-center justify-center",
     "rounded-[var(--surface-rounder-sm)]",
     "border [border-width:var(--surface-width-sm)] [border-color:var(--border-color)]",
-    "bg-[var(--background-light)] text-[var(--background-light)] cursor-pointer",
+    "bg-[var(--background-light)] cursor-pointer",
     "transition-colors [transition-duration:var(--duration-fast)]",
-    // Selecionado/indeterminado: caixa preenchida com --selected
-    "data-[state=checked]:bg-[var(--selected)] data-[state=checked]:[border-color:var(--selected)]",
-    "data-[state=indeterminate]:bg-[var(--selected)] data-[state=indeterminate]:[border-color:var(--selected)]",
-    // Inválido (aria-invalid) → borda de perigo
-    "aria-invalid:[border-color:var(--danger)]",
+    // Marcado: a caixa continua clara e é a marca que fica azul (--selected),
+    // como o ::after do .br-checkbox e como o UIKIT desenha.
+    "text-[var(--selected)]",
+    // Indeterminado: aí sim a caixa é preenchida com --selected e a marca
+    // (o traço) inverte para --background-light.
+    "data-[state=indeterminate]:bg-[var(--selected)]",
+    "data-[state=indeterminate]:[border-color:var(--selected)]",
+    "data-[state=indeterminate]:text-[var(--background-light)]",
+    // Hover: sobreposição sutil sobre a caixa, como no DS.
+    "[&:not(:disabled):hover]:[--interactive-rgb:var(--interactive-light-rgb)]",
+    "[&:not(:disabled):hover]:[background-image:linear-gradient(rgba(var(--interactive-rgb),var(--hover)),rgba(var(--interactive-rgb),var(--hover)))]",
+    // Inválido (aria-invalid) e válido (`valid`): o DS troca o token
+    // --border-color, então a borda segue na cor do estado também quando marcado.
+    "aria-invalid:[--border-color:var(--danger)]",
+    "data-[valid]:[--border-color:var(--success)]",
     // Foco visível: outline tracejado dourado
     "outline-none",
     "focus-visible:outline focus-visible:[outline-style:var(--focus-style)]",
@@ -48,12 +58,17 @@ const checkboxVariants = cva(
 function Checkbox({
   className,
   size,
+  valid,
   ...props
 }: React.ComponentProps<typeof CheckboxPrimitive.Root> &
-  VariantProps<typeof checkboxVariants>) {
+  VariantProps<typeof checkboxVariants> & {
+    /** `.br-checkbox.is-valid` do DS: borda em --success. */
+    valid?: boolean
+  }) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
+      data-valid={valid ? "" : undefined}
       className={cn(checkboxVariants({ size, className }))}
       {...props}
     >
