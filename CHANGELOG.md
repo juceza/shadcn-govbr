@@ -344,14 +344,20 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - **Estrutura:** `Modal`, `ModalTrigger`, `ModalClose`, `ModalOverlay`,
     `ModalContent`, `ModalHeader`, `ModalTitle`, `ModalDescription`, `ModalBody`,
     `ModalFooter`.
-  - **Anatomia gov.br:** overlay com o token `--surface-overlay-scrim`; conteúdo
-    `--background`/`--surface-shadow-sm`; tamanhos `xsmall`/`small`/`medium`/
-    `large`/`auto`; cabeçalho com botão de fechar (Font Awesome `faXmark`), corpo
-    rolável e rodapé.
+  - **Anatomia gov.br:** overlay com o token `--surface-overlay-scrim`, na camada
+    `--z-index-layer-4` do DS; conteúdo `--background`/`--surface-shadow-sm` com
+    **cantos retos** — o `.br-modal` não arredonda, e o UIKIT desenha a caixa reta;
+    tamanhos `xsmall`/`small`/`medium`/`large`/`auto` servidos pelos tokens
+    `--modal-*` e consumidos por `--modal-size`; cabeçalho com a escala/peso do DS
+    e botão de fechar (Font Awesome `faXmark`), com o título reservando os 40px do
+    fechar e truncando em três linhas; corpo rolável com a margem do DS (3x em
+    cima, 2x embaixo), último filho sem margem e barra de rolagem em
+    `--gray-10/30/40`; rodapé com as ações **à direita**, como o UIKIT.
   - **Acessibilidade herdada do Radix:** `role="dialog"` rotulado pelo título,
     foco preso, Escape e clique no overlay fecham. Desbloqueia o `cookiebar`.
-    Testes de abertura/fechamento (Escape, close, overlay) + axe em
-    `registry/new-york/ui/modal.test.tsx`.
+    Testes de abertura/fechamento (Escape, close, overlay), largura e rodapé +
+    axe em `registry/new-york/ui/modal.test.tsx`.
+  - Conferido contra o UIKIT no Figma (nó `78:1355`).
 
 - **`message` — Message gov.br (geração 1).** Mensagem de feedback (alerta) do
   `.br-message` (extraída do `core.css`); estende a ideia do Alert do shadcn.

@@ -52,6 +52,38 @@ describe("Modal (shadcn-govbr)", () => {
     expect(screen.getByRole("button", { name: "Fechar" })).toBeInTheDocument()
   })
 
+  it("a caixa é reta e usa a largura em token, na camada do DS", () => {
+    render(<Sample defaultOpen />)
+    const dialog = screen.getByRole("dialog")
+    expect(dialog.className).toContain("[--modal-medium:500px]")
+    expect(dialog.className).toContain("[--modal-size:var(--modal-small)]")
+    expect(dialog.className).toContain("max-w-[var(--modal-size)]")
+    expect(dialog.className).toContain("z-[var(--z-index-layer-4)]")
+    // O .br-modal não arredonda os cantos.
+    expect(dialog.className).not.toContain("rounded-")
+  })
+
+  it("aceita as outras larguras do DS", () => {
+    render(
+      <Modal defaultOpen>
+        <ModalContent size="large">
+          <ModalHeader>
+            <ModalTitle>Grande</ModalTitle>
+          </ModalHeader>
+        </ModalContent>
+      </Modal>
+    )
+    expect(screen.getByRole("dialog").className).toContain(
+      "[--modal-size:var(--modal-large)]"
+    )
+  })
+
+  it("as ações do rodapé ficam à direita", () => {
+    render(<Sample defaultOpen />)
+    const footer = document.querySelector('[data-slot="modal-footer"]')!
+    expect(footer.className).toContain("justify-end")
+  })
+
   it("fecha ao acionar o ModalClose", async () => {
     render(<Sample defaultOpen />)
     expect(screen.getByRole("dialog")).toBeInTheDocument()

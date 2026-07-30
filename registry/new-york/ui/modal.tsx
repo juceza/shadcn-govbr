@@ -37,7 +37,8 @@ function ModalOverlay({
     <DialogPrimitive.Overlay
       data-slot="modal-overlay"
       className={cn(
-        "fixed inset-0 z-50 grid place-items-center overflow-y-auto p-[var(--spacing-scale-2x)]",
+        "fixed inset-0 z-[var(--z-index-layer-4)] grid place-items-center",
+        "overflow-y-auto p-[var(--spacing-scale-2x)]",
         "bg-[var(--surface-overlay-scrim)]",
         "data-[state=open]:animate-in data-[state=closed]:animate-out",
         "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
@@ -48,13 +49,22 @@ function ModalOverlay({
   )
 }
 
-// Larguras do DS (component-local, sem token semântico).
+// Bloco de tokens do .br-modal: o componente serve as larguras e o conteúdo só
+// consome --modal-size.
+const modalTokens = [
+  "[--modal-xsmall:220px]",
+  "[--modal-small:300px]",
+  "[--modal-medium:500px]",
+  "[--modal-large:640px]",
+  "[--modal-auto:auto]",
+].join(" ")
+
 const modalSize = {
-  xsmall: "max-w-[220px]",
-  small: "max-w-[300px]",
-  medium: "max-w-[500px]",
-  large: "max-w-[640px]",
-  auto: "max-w-fit",
+  xsmall: "[--modal-size:var(--modal-xsmall)]",
+  small: "[--modal-size:var(--modal-small)]",
+  medium: "[--modal-size:var(--modal-medium)]",
+  large: "[--modal-size:var(--modal-large)]",
+  auto: "[--modal-size:var(--modal-auto)]",
 } as const
 
 type ModalContentProps = React.ComponentProps<
@@ -79,12 +89,15 @@ function ModalContent({
       <ModalOverlay>
         <DialogPrimitive.Content
           data-slot="modal-content"
+          // O .br-modal não arredonda os cantos — e o UIKIT desenha a caixa
+          // reta —, então nada de border-radius aqui.
           className={cn(
-            "relative z-50 flex w-full flex-col",
+            modalTokens,
             modalSize[size],
+            "relative z-[var(--z-index-layer-4)] flex w-full flex-col",
+            "max-w-[var(--modal-size)]",
             "max-h-[calc(100vh-var(--spacing-scale-4x))]",
             "bg-[var(--background)] [box-shadow:var(--surface-shadow-sm)]",
-            "rounded-[var(--surface-rounder-sm)]",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
             className
@@ -122,6 +135,7 @@ function ModalHeader({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="modal-header"
       className={cn(
         "relative px-[var(--spacing-scale-2x)] pt-[var(--spacing-scale-2x)]",
+        "[font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-bold)]",
         className
       )}
       {...props}
@@ -137,7 +151,9 @@ function ModalTitle({
     <DialogPrimitive.Title
       data-slot="modal-title"
       className={cn(
-        "mr-[var(--spacing-scale-6x)] [font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-bold)]",
+        // O DS reserva 40px para o fechar e trunca o título em três linhas.
+        "mr-[40px] [font-size:var(--font-size-scale-up-01)] [font-weight:var(--font-weight-bold)]",
+        "max-h-[calc(var(--font-size-scale-up-01)*3)] overflow-hidden text-ellipsis",
         className
       )}
       {...props}
@@ -164,7 +180,13 @@ function ModalBody({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="modal-body"
       className={cn(
         "flex-1 overflow-auto px-[var(--spacing-scale-2x)]",
-        "my-[var(--spacing-scale-3x)]",
+        "mt-[var(--spacing-scale-3x)] mb-[var(--spacing-scale-2x)]",
+        "[&>*:last-child]:mb-0",
+        // Barra de rolagem nos tons do DS.
+        "[&::-webkit-scrollbar]:size-[var(--spacing-scale-base)]",
+        "[&::-webkit-scrollbar-track]:bg-[var(--gray-10)]",
+        "[&::-webkit-scrollbar-thumb]:bg-[var(--gray-30)]",
+        "hover:[&::-webkit-scrollbar-thumb]:bg-[var(--gray-40)]",
         className
       )}
       {...props}
@@ -177,7 +199,9 @@ function ModalFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="modal-footer"
       className={cn(
-        "flex flex-wrap items-center gap-[var(--spacing-scale-2x)] p-[var(--spacing-scale-2x)]",
+        // No UIKIT as ações do rodapé ficam à direita.
+        "flex flex-wrap items-center justify-end",
+        "gap-[var(--spacing-scale-2x)] p-[var(--spacing-scale-2x)]",
         className
       )}
       {...props}
