@@ -457,7 +457,30 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       real: o `wizard`**, que o DS escreve inteiro em `@media (max-width: 991px)`
       e estava em `max-[576px]:` — corrigido.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=542-2594&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Icon**
+- [x] **Icon**
+    - **Nenhum item novo no registry** (decisão de escopo justificada abaixo). O
+      nó `24:473` é **conclusivo**: é um *component set* com uma só propriedade
+      (`size`), e cada uma das nove variantes é **o mesmo glifo** (`fa-city`,
+      Font Awesome Solid) desenhado como **texto**, mudando apenas o `font-size`
+      — `padrão`/`base` 16, `xs` 8, `sm` 12, `lg` 20, `2x` 32, `3x` 48, `4x` 64,
+      `5x` 80. Sem moldura, fundo, padding, alvo de toque, estado ou cor própria
+      (o preto é amostra: o ícone herda a tinta do contexto). O nó **não** define
+      alvo de toque mínimo nem decorativo × informativo.
+    - **Auditoria de token: o tema está correto, nada a corrigir no gerador.** Os
+      treze `--icon-size-*` reproduzem literalmente o `core-tokens.css`
+      (1057–1069); o UIKIT para em `5x` e o tema vai até `10x` (o Figma só
+      desenhou a faixa em uso).
+    - **Auditoria dos componentes: nenhuma divergência.** Todo tamanho de ícone
+      vem de `--icon-size-*` (nenhum pixel literal); `font-size` para SVG do FA
+      (`height: 1em`) e `size-[…]` para SVG próprio; todo ícone é decorativo e
+      coberto por `aria-hidden` próprio ou herdado do contêiner, e nenhum é a
+      única indicação de estado. Nada usa `fa-lg`/`fa-2x`/prop `size` do FA
+      (que só cairiam na escala do DS via `core.css`, não distribuído aqui).
+    - **Escopo: auditar e documentar.** Um `<Icon>` seria um `<span>` trocando
+      `size` por `font-size: var(--icon-size-*)`, empurraria `@fortawesome/*`
+      para a fundação (contra a agnosticidade de avatar/tabs/switch/tag) e não
+      poderia decidir a regra de a11y, que é do contexto. Conferência, convenções
+      e receita em `docs/decisoes/icones-font-awesome.md`; ver `CHANGELOG.md`.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=24-473&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Font Type**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=20-824&t=gTlWkJ56nt7xpHYI-4

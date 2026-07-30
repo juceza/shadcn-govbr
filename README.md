@@ -29,7 +29,10 @@ Todo o valor de design vem do trabalho do **SERPRO** e da comunidade gov.br:
 - **[Font Awesome Free](https://fontawesome.com/)** — ícones sob **CC BY 4.0**,
   código sob **MIT**. Distribuído no modo SVG via npm (`@fortawesome/react-fontawesome`)
   como dependência dos itens que embutem ícone (ex.: `accordion`). Ver
-  [`docs/decisoes/icones-font-awesome.md`](./docs/decisoes/icones-font-awesome.md).
+  [`docs/decisoes/icones-font-awesome.md`](./docs/decisoes/icones-font-awesome.md)
+  — que também documenta a **fundação Icon**: a escala `--icon-size-*` servida
+  pelo tema (não há item `icon` no registry, e o porquê) e as convenções de
+  tamanho, cor e acessibilidade de ícone.
 - O código deste registry (componentes, gerador de tema, scripts) é
   disponibilizado sob a licença deste repositório.
 

@@ -323,6 +323,47 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Alterado
 
+- **Fundação `icon`: conferida contra o UIKIT e documentada — sem novo item no
+  registry.** O nó `24:473` é **conclusivo**, mas mostra que não há componente a
+  publicar: é um *component set* cuja única propriedade é `size`, e cada uma das
+  nove variantes é **o mesmo glifo** (`fa-city`, Font Awesome Solid) desenhado
+  como **texto**, só mudando o `font-size` — `padrão`/`base` 16px, `xs` 8,
+  `sm` 12, `lg` 20, `2x` 32, `3x` 48, `4x` 64, `5x` 80. Sem moldura, fundo,
+  `padding`, alvo de toque, estado ou variante de cor; a cor é o preto de
+  amostra (`Pure/pure-100`), ou seja, o ícone herda a tinta do contexto. A
+  largura desenhada é sempre 1,25 × o `font-size` — a proporção do glifo
+  (`fa-w-20`), não respiro.
+
+  **Auditoria de token: o tema está correto, nada a corrigir no gerador.** Os
+  treze `--icon-size-*` do `registry/new-york/theme/theme.css` reproduzem
+  literalmente o `@govbr-ds/core/dist/core-tokens.css` (linhas 1057–1069), e
+  todos os valores que o Figma desenha batem. O UIKIT para em `5x` e o tema vai
+  até `10x` — não é divergência, o Figma só desenhou a faixa em uso.
+
+  **Auditoria dos componentes: nenhuma divergência.** Onde o registry fixa
+  tamanho de ícone, o valor vem sempre de `--icon-size-*` (`breadcrumb` `sm`,
+  `message` `lg`, `magic-button` `lg`, `avatar` `2x`/`5x`/`8x`, `switch`
+  `xs`/`sm`/`base`, `tag` `sm`, `empty` `base`/`2x`) — não há medida de ícone em
+  pixel literal. As duas formas de aplicar convivem por natureza do SVG, não por
+  descuido: SVG do Font Awesome tem `height: 1em` e escala por `font-size`;
+  SVG desenhado à mão (`checkbox`, `switch`, `tag`, `loading`) escala por
+  `size-[…]`. Em acessibilidade, **todo** ícone é decorativo e está coberto —
+  com `aria-hidden` no próprio `<FontAwesomeIcon>` ou dentro de um contêiner que
+  já tem `aria-hidden`/`role="presentation"` — e nenhum é a única indicação de
+  estado (`sr-only`, `aria-label` no controle, `srLabel`, `SwitchStatus`).
+  Confirmado também que **nada** usa as classes de tamanho do próprio FA
+  (`fa-lg`, `fa-2x`, a prop `size`): elas só cairiam na escala do gov.br porque
+  o `core.css` as reescreve, e o `core.css` não é distribuído por este registry.
+
+  **Por que não publicar um item `icon`.** Seria um `<span>` trocando
+  `size="lg"` por `font-size: var(--icon-size-lg)` — o que o consumidor já
+  escreve e o que os componentes já fazem; empurraria os três pacotes
+  `@fortawesome/*` para a fundação, contrariando a agnosticidade de `avatar`,
+  `tabs`, `switch` e `tag`; e não poderia decidir a regra de a11y, que é do
+  contexto (quem sabe se o ícone carrega informação é o componente ao redor).
+  A conferência, as convenções e a receita de uso ficaram em
+  `docs/decisoes/icones-font-awesome.md`, com ponteiro no `README.md`.
+
 - **`jsdom` subiu de 30.0.0 para 30.0.1 (só ambiente de teste).** A 30.0.0 quebra
   `getComputedStyle()` em qualquer elemento com um comprimento em `calc()` no
   `style` inline (`TypeError: object null is not iterable`, em
