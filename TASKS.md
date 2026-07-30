@@ -319,7 +319,7 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
       - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1171&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=66-48&t=gTlWkJ56nt7xpHYI-4
       - https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=78-1104&t=gTlWkJ56nt7xpHYI-4
-- [ ] **Cookiebar**
+- [x] **Cookiebar**
     - Figma: https://www.figma.com/design/bpwUZRYcfhtgVWFSCaXbS9/UIKIT-GOVBR-V3---WEB--Community-?node-id=174-230&t=gTlWkJ56nt7xpHYI-4
 - [x] **DateTimePicker**
     - Figma:

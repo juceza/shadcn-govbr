@@ -571,7 +571,7 @@
       "name": "cookiebar",
       "type": "registry:ui",
       "title": "Cookiebar gov.br",
-      "description": "Aviso de cookies do Design System gov.br (geração 1): barra fixa no rodapé (role=region) com título, corpo e ações (aceitar/configurar). O gerenciador completo de grupos é composto com modal/switch/list. Sem Font Awesome.",
+      "description": "Aviso de cookies do Design System gov.br (geração 1): barra fixa no rodapé (role=region) com título, corpo e ações (aceitar/configurar) alinhadas à direita, sombra e camada servidas pelos tokens --cookiebar-shadow/--cookiebar-layer e escala tipográfica que sobe a partir de 576px. O gerenciador completo de grupos é composto com modal/switch/list. Sem Font Awesome.",
       "files": [
         {
           "path": "registry/new-york/ui/cookiebar.tsx",

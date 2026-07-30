@@ -111,8 +111,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   extraído do `core.css`) na forma de **barra fixa** (`.default`): banner ancorado
   no rodapé (`role="region"`) com `CookiebarTitle`, `CookiebarBody` (links em
   negrito) e `CookiebarActions` (aceitar/configurar). Controlável por `open`.
+  - **Tokens do DS:** a raiz serve `--cookiebar-shadow` (`--surface-shadow-lg-up`)
+    e `--cookiebar-layer` (`--z-index-layer-4`) e apenas os consome, como o
+    `.br-cookiebar`.
+  - **Responsivo:** a escala tipográfica é `--font-size-scale-down-01` e sobe para
+    `--font-size-scale-up-01` a partir de **576px**, o breakpoint do DS. O corpo
+    usa a entrelinha `--font-line-height-medium` do `.info-text`.
+  - **Ações:** alinhadas à **direita**, como o UIKIT desenha, com o afastamento do
+    DS — `--spacing-scale-5x` a partir de 576px e `--spacing-scale-2xh` no mobile,
+    onde os botões empilham.
   - O **gerenciador completo de grupos** (com Switch/List num Modal) é composto
-    pelo consumidor com os itens `modal`, `switch` e `list` (agora disponíveis).
+    pelo consumidor com os itens `modal`, `switch` e `list` (agora disponíveis) —
+    é a metade de baixo do nó `174:230` do UIKIT, e segue fora deste item.
     Sem ícone → **não** declara Font Awesome. Testes de composição/visibilidade +
     axe em `registry/new-york/ui/cookiebar.test.tsx`.
 

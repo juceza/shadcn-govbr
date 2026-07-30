@@ -58,6 +58,34 @@ describe("Cookiebar (shadcn-govbr)", () => {
     expect(onAccept).toHaveBeenCalledTimes(1)
   })
 
+  it("serve os tokens do .br-cookiebar na raiz", () => {
+    render(<Sample />)
+    const bar = screen.getByRole("region", { name: "Aviso de cookies" })
+    expect(bar.className).toContain(
+      "[--cookiebar-shadow:var(--surface-shadow-lg-up)]"
+    )
+    expect(bar.className).toContain("[box-shadow:var(--cookiebar-shadow)]")
+    expect(bar.className).toContain("z-[var(--cookiebar-layer)]")
+  })
+
+  it("a escala tipográfica sobe só a partir de 576px, como no DS", () => {
+    render(<Sample />)
+    const bar = screen.getByRole("region", { name: "Aviso de cookies" })
+    expect(bar.className).toContain("[font-size:var(--font-size-scale-down-01)]")
+    expect(bar.className).toContain(
+      "min-[576px]:[font-size:var(--font-size-scale-up-01)]"
+    )
+  })
+
+  it("as ações ficam à direita, com o afastamento do DS", () => {
+    render(<Sample />)
+    const actions = document.querySelector('[data-slot="cookiebar-actions"]')!
+    expect(actions.className).toContain("justify-end")
+    expect(actions.className).toContain(
+      "min-[576px]:gap-[var(--spacing-scale-5x)]"
+    )
+  })
+
   it("aceita rótulo customizado", () => {
     render(
       <Cookiebar label="Preferências de cookies">
