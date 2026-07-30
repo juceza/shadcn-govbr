@@ -10,8 +10,95 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
+- **`empty` (geração 1):** estado vazio ("não encontramos o que você está
+  procurando") com os tokens do gov.br. **Estende o `Empty` do shadcn/ui** —
+  mesma anatomia e os mesmos `data-slot`
+  (`Empty`/`EmptyHeader`/`EmptyMedia`/`EmptyTitle`/`EmptyDescription`/
+  `EmptyContent`) — trocando o tema do shadcn pelos tokens do `@govbr-ds/core`.
+  A raiz **serve** `--empty-padding`, `--empty-padding-lg`, `--empty-gap` e
+  `--empty-media-size`; as partes só consomem.
+
+  **O que veio de cada fonte — e a ressalva importante:**
+  - **UIKIT (nó `136:923`, o indicado para este item): não é um bloco de estado
+    vazio.** É um *symbol* de **32×32** chamado `empty` com um único filho
+    `surface` (retângulo arredondado) pintado em `Gray/gray-01` com
+    **opacidade 0** — ou seja, o **espaço reservado da mídia**, o "sem ícone".
+    Não há variantes: nem com/sem ilustração, nem com/sem ação, nem título +
+    descrição, nem densidades, nem uso dentro de card/tabela/lista. Uma busca
+    no design system (`search_design_system`) por "empty"/"sem resultado" não
+    devolveu **nenhum** componente de estado vazio na biblioteca UIKIT GOVBR V3
+    — os `empty` encontrados são glifos de ícone de *outras* bibliotecas. O
+    único dado aproveitável do nó foi a **medida**: 32px = `--icon-size-2x`, que
+    virou o valor inicial de `--empty-media-size`.
+  - **`@govbr-ds/core`: não existe componente `empty`.** `dist/components/` não
+    tem nada equivalente e o `core.css` não declara nenhuma classe de estado
+    vazio. O único precedente é o **`.br-item.not-found`** que o `select` injeta
+    por JavaScript (`core-init.js`): uma ilustração PNG em base64 à esquerda e a
+    frase "Não encontramos o que você está procurando!" à direita. É markup
+    interno daquele componente, **sem CSS próprio** e sem documentação — foi
+    usado apenas como precedente de **copy** e de intenção, não de desenho.
+  - **shadcn/ui: tem o componente.** Como a regra do projeto é estender e não
+    reimplementar, a anatomia e a API públicas são as do shadcn.
+
+  **Decisões e correções em cima da base do shadcn:**
+  - todo o tema do shadcn saiu: `text-muted-foreground`, `bg-muted`,
+    `rounded-lg`, `text-lg`, `text-sm`, `gap-6`, `p-6`, `md:p-12` e `max-w-sm`
+    viraram token do DS. **Nenhum literal de cor ou medida** ficou no código;
+  - **sem cantos arredondados e sem borda**, seguindo a mesma regra já aplicada
+    ao `card` (o gov.br não arredonda superfície). O `border-dashed` órfão do
+    shadcn — que não pintava nada, porque não vinha com `border-width` — saiu;
+  - **breakpoint:** o `md:p-12` do shadcn (768px, que não é breakpoint do DS)
+    virou **`min-[576px]:p-[var(--empty-padding-lg)]`**, com a classe **literal**
+    no código (template literal não é enxergado pelo scanner do Tailwind);
+  - **a descrição não é esmaecida.** O gov.br não expõe token de texto "muted"
+    (`--color-light` é `gray-80`, a tinta padrão, não uma tinta fraca), então a
+    hierarquia vem do **tamanho e do peso** — a mesma escolha já feita no
+    `card`;
+  - **`EmptyDescription` passou a renderizar `<p>`.** No shadcn ela é tipada
+    como `React.ComponentProps<"p">` mas renderiza uma `<div>`; aqui o elemento
+    passou a bater com o tipo;
+  - **`EmptyTitle` ganhou `asChild`** (Radix Slot, como `item`/`list`), para o
+    título entrar na hierarquia de cabeçalhos da página (`<h2>`/`<h3>`) em vez
+    de ficar preso a uma `<div>` sem semântica;
+  - **`EmptyMedia`** manteve as variantes `default` e `icon` do shadcn — e só
+    elas, nada inventado. A `icon` é o quadrado de `--empty-media-size`
+    (o 32×32 do nó do UIKIT) tingido com `--background-alternative`;
+  - a11y: a mídia é **decorativa por padrão** (`aria-hidden="true"`,
+    reversível), e a raiz é anunciada por **`role="status"` + `aria-live="polite"`**
+    através da prop **`announce`** (padrão `true`). Ela existe porque os dois
+    casos são diferentes: quando o bloco aparece **depois** de uma busca/filtro
+    a troca precisa ser falada; quando ele já **nasce** na tela junto com a
+    página, a região viva é ruído — aí usa-se `announce={false}`.
+
+  **Fora desta geração, e por quê:**
+  - **a ilustração não vem embutida** — é conteúdo do consumidor, via
+    `EmptyMedia`/`children`. Três motivos: (1) o nó do UIKIT não tem ilustração
+    nenhuma, só o espaço reservado transparente; (2) a única ilustração do DS é
+    o PNG em base64 escondido no `core-init.js` do `select`, que é markup
+    interno e não um asset publicado; (3) a URL de asset do MCP do Figma expira
+    em ~7 dias e este é um registry **público** — um item que apontasse para ela
+    quebraria para quem instalasse depois. Desenhar o SVG à mão está fora de
+    questão pela regra do design-to-code;
+  - **nenhum `variant` de estado** (`danger`/`success`/…): o UIKIT não desenha
+    estado vazio nenhum, e inventar variantes contraria a regra do projeto. Para
+    erro de carregamento, componha com o item `message`;
+  - **largura máxima do texto** não foi travada (o `max-w-sm` do shadcn saiu):
+    não há token de medida de leitura no DS, e qualquer valor seria literal
+    inventado. Quem consome decide pelo container;
+  - **integração automática com o `select`** (substituir o `.br-item.not-found`
+    que o core injeta) ficou de fora — mexeria no item `select`, que já foi
+    revisado nesta série, e o `not-found` de lá é comportamento daquele
+    componente, não deste.
+
+  > **Conferência visual no Figma: feita, mas inconclusiva por falta de
+  > desenho.** O nó existe e foi inspecionado (`get_design_context`,
+  > `get_metadata`, `get_screenshot`, `get_variable_defs`); o que ele contém é
+  > um quadrado transparente. Por isso o item **não** foi marcado como concluído
+  > no `TASKS.md`: falta o designer desenhar o componente no UIKIT (ou apontar
+  > outro nó) para que a geração 1 possa ser validada contra a fonte de verdade.
+
 - **Vitrine de componentes (site do registry).** Página única em `app/page.tsx` +
-  `components/showcase/` com os 37 itens (tema + 36 componentes) agrupados em
+  `components/showcase/` com os 38 itens (tema + 37 componentes) agrupados em
   cinco categorias; cada seção mostra nome, a descrição lida do `registry.json`
   (fonte única) e o link para a documentação do DS. Todas as amostras usam o
   componente publicado no registry — a página é documentação **e** teste visual.

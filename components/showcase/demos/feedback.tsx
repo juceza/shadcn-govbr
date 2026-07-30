@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { faCar, faUser } from "@fortawesome/free-solid-svg-icons"
+import {
+  faCar,
+  faFolderOpen,
+  faMagnifyingGlass,
+  faUser,
+} from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 import { DemoRow } from "@/components/showcase/demo-section"
@@ -13,7 +18,17 @@ import {
   CookiebarBody,
   CookiebarTitle,
 } from "@/registry/new-york/ui/cookiebar"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/registry/new-york/ui/empty"
+import { Input } from "@/registry/new-york/ui/input"
 import { Item } from "@/registry/new-york/ui/item"
+import { List } from "@/registry/new-york/ui/list"
 import { Loading } from "@/registry/new-york/ui/loading"
 import {
   Message,
@@ -304,6 +319,105 @@ function TagDemo() {
   )
 }
 
+const SERVICOS = [
+  "Consultar CPF",
+  "Emitir certidão negativa",
+  "Agendar atendimento",
+  "Solicitar auxílio",
+]
+
+function EmptyDemo() {
+  const [busca, setBusca] = React.useState("aposentadoria")
+  const encontrados = SERVICOS.filter((s) =>
+    s.toLowerCase().includes(busca.trim().toLowerCase())
+  )
+
+  return (
+    <>
+      <DemoRow
+        titulo="Depois de uma busca (anunciado como status)"
+        className="flex flex-col gap-[var(--spacing-scale-2x)]"
+      >
+        <label
+          htmlFor="empty-busca"
+          className="[font-weight:var(--font-weight-semi-bold)]"
+        >
+          Buscar serviço
+        </label>
+        <Input
+          id="empty-busca"
+          type="search"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+        />
+        {encontrados.length > 0 ? (
+          <List>
+            {encontrados.map((servico) => (
+              <Item key={servico} asChild>
+                <li>{servico}</li>
+              </Item>
+            ))}
+          </List>
+        ) : (
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant="icon">
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+              </EmptyMedia>
+              <EmptyTitle asChild>
+                <h3>Nenhum serviço encontrado</h3>
+              </EmptyTitle>
+              <EmptyDescription>
+                Não encontramos o que você está procurando. Revise os termos da
+                busca.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Button variant="secondary" onClick={() => setBusca("")}>
+                Limpar a busca
+              </Button>
+            </EmptyContent>
+          </Empty>
+        )}
+      </DemoRow>
+      <DemoRow
+        titulo="Já vazio na carga (announce={false}, sem live region)"
+        className="flex flex-col"
+      >
+        <Empty announce={false}>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <FontAwesomeIcon icon={faFolderOpen} />
+            </EmptyMedia>
+            <EmptyTitle asChild>
+              <h3>Você ainda não tem solicitações</h3>
+            </EmptyTitle>
+            <EmptyDescription>
+              Quando você abrir uma solicitação, ela aparece aqui.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button>Abrir solicitação</Button>
+          </EmptyContent>
+        </Empty>
+      </DemoRow>
+      <DemoRow titulo="Sem mídia, só o texto" className="flex flex-col">
+        <Empty announce={false}>
+          <EmptyHeader>
+            <EmptyTitle asChild>
+              <h3>Nada por aqui</h3>
+            </EmptyTitle>
+            <EmptyDescription>
+              A mídia é conteúdo do consumidor — o componente não embute
+              ilustração.
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      </DemoRow>
+    </>
+  )
+}
+
 export const FEEDBACK: Categoria = {
   id: "feedback",
   titulo: "Feedback e sobreposições",
@@ -343,6 +457,11 @@ export const FEEDBACK: Categoria = {
       nome: "Cookiebar",
       doc: "https://www.gov.br/ds/components/cookiebar",
       demo: <CookiebarDemo />,
+    },
+    {
+      id: "empty",
+      nome: "Empty",
+      demo: <EmptyDemo />,
     },
     {
       id: "tag",

@@ -408,6 +408,13 @@ conforme avança. Detalhes de cada geração ficam no `CHANGELOG.md`.
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=84-2483&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Empty**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=136-923&t=gTlWkJ56nt7xpHYI-4
+    - Item **criado** (geração 1, estende o `Empty` do shadcn com os tokens do
+      gov.br) — mas **fica desmarcado**: o nó `136:923` **não desenha** um estado
+      vazio; é um quadrado de 32×32 (`--icon-size-2x`) com uma `surface`
+      transparente, ou seja, o espaço reservado da mídia. Não há variantes para
+      conferir, e o `@govbr-ds/core` também não tem componente equivalente.
+      Marcar só depois que o UIKIT desenhar o componente (ou que apontem outro
+      nó). Ver `CHANGELOG.md`, item "empty".
 - [ ] **UI Cursor**
     - Figma: https://www.figma.com/design/MJvR0VglcBeuENGDMkvmTj/UIKIT-GOVBR-V3---WEB--Community-?node-id=143-758&t=gTlWkJ56nt7xpHYI-4
 - [ ] **Slider**

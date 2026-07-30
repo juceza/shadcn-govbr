@@ -506,6 +506,22 @@
       ]
     },
     {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty gov.br",
+      "description": "Estado vazio (\"não encontramos o que você está procurando\") com os tokens do Design System gov.br (geração 1): mídia, título, descrição e ação centralizados, respiro --empty-padding que abre no breakpoint de 576px, sem borda nem cantos arredondados, e a descrição na mesma tinta do título (o DS não expõe texto esmaecido). Anunciado por role=status/aria-live quando aparece depois de uma busca (prop announce). A ilustração é conteúdo do consumidor (EmptyMedia) — não vem embutida. Estende o Empty do shadcn (mesma anatomia e mesmos data-slot), com EmptyTitle composável por asChild para o título entrar na hierarquia de cabeçalhos.",
+      "dependencies": [
+        "class-variance-authority",
+        "@radix-ui/react-slot"
+      ],
+      "files": [
+        {
+          "path": "registry/new-york/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tag",
       "type": "registry:ui",
       "title": "Tag gov.br",
