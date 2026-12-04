@@ -1,4 +1,6 @@
 // Tooltip — shadcn-govbr · geração 2
+// DESENCORAJADO pelo gov.br (dez/2026): mantido só para compatibilidade; o DS
+// vai removê-lo numa versão futura e ainda não publicou o substituto.
 // Estende o Tooltip do shadcn/ui (Radix Tooltip) com a anatomia do Design
 // System gov.br (`.br-tooltip`). Geometria, densidades e ênfases conferidas
 // contra o UIKIT no Figma (nó 75:673 — props `state` info/danger/sucess/warning

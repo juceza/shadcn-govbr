@@ -8,6 +8,21 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Não lançado]
 
+### Alterado
+
+- **`accordion` e `tooltip` marcados como desencorajados.** As diretrizes novas
+  do DS gov.br (conteúdo da versão 4) desencorajam os dois componentes. O
+  `accordion` cede lugar ao padrão Collapse (utilitário JS Accordion); o
+  `tooltip` fica só por compatibilidade e será removido numa versão futura, sem
+  substituto publicado. O aviso abre a descrição dos itens no `registry.json`
+  (e, com isso, na vitrine e no README) e o cabeçalho dos componentes. O código
+  não mudou — a geração continua a mesma.
+- **Tokens continuam no `@govbr-ds/core` 3.7.0.** A versão 4
+  (`4.0.0-next.11`) só publica os fundamentos, sem as classes dos componentes,
+  e renomeou todas as variáveis para o prefixo `--br-` sem tabela de migração.
+  A 3.7.0 segue sendo a versão `latest` e a que está em produção no governo,
+  então o tema não foi regerado.
+
 ### Adicionado
 
 - **`readme:build` — a tabela de itens do README passou a ser gerada.** As

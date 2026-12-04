@@ -1,4 +1,6 @@
 // Accordion — shadcn-govbr · geração 1
+// DESENCORAJADO pelo gov.br (dez/2026): para conteúdo novo, use o padrão
+// Collapse (utilitário JS Accordion). Mantido para compatibilidade.
 // Estende o Accordion do shadcn/ui (Radix + data-slot) com a anatomia e o
 // comportamento do Design System gov.br (.br-accordion). Geometria, cores e
 // estados foram extraídos do core.css (.br-accordion), não da documentação; todo

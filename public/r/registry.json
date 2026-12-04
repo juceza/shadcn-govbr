@@ -51,7 +51,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion gov.br",
-      "description": "Sanfona do Design System gov.br (geração 1): lista de itens expansíveis com seta (Font Awesome) que gira ao abrir, título em semibold quando ativo, foco tracejado e mostra/esconde sem animação (fiel ao .br-accordion). Estende o Accordion do shadcn (Radix). Primeiro componente a embutir ícone — traz o Font Awesome como dependência.",
+      "description": "Desencorajado pelo gov.br: para conteúdo novo, o DS recomenda o padrão Collapse (utilitário JS Accordion); mantido para compatibilidade. Sanfona do Design System gov.br (geração 1): lista de itens expansíveis com seta (Font Awesome) que gira ao abrir, título em semibold quando ativo, foco tracejado e mostra/esconde sem animação (fiel ao .br-accordion). Estende o Accordion do shadcn (Radix). Primeiro componente a embutir ícone — traz o Font Awesome como dependência.",
       "dependencies": [
         "@radix-ui/react-accordion",
         "@fortawesome/fontawesome-svg-core",
@@ -592,7 +592,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip gov.br",
-      "description": "Dica (tooltip) do Design System gov.br (geração 2): balão que serve o bloco de tokens do .br-tooltip no próprio conteúdo (ele sai num portal) — ênfases info/success/warning/danger pelo gancho --tooltip-background, com o amarelo do warning trocando a tinta para o bloco -light como o core faz, densidades small/medium/large (8/12/16px, as do UIKIT), raio --surface-rounder-sm, sombra --surface-shadow-sm, camada --z-index-layer-1 e seta na cor do balão nas quatro posições. Traz as partes TooltipText (texto principal) e TooltipSubtext (texto auxiliar). Abre por hover e por foco de teclado, associa por aria-describedby e fecha por Escape. Estende o Tooltip do shadcn (Radix). Sem Font Awesome.",
+      "description": "Desencorajado pelo gov.br: mantido só para compatibilidade e será removido numa versão futura do DS, sem substituto publicado ainda. Dica (tooltip) do Design System gov.br (geração 2): balão que serve o bloco de tokens do .br-tooltip no próprio conteúdo (ele sai num portal) — ênfases info/success/warning/danger pelo gancho --tooltip-background, com o amarelo do warning trocando a tinta para o bloco -light como o core faz, densidades small/medium/large (8/12/16px, as do UIKIT), raio --surface-rounder-sm, sombra --surface-shadow-sm, camada --z-index-layer-1 e seta na cor do balão nas quatro posições. Traz as partes TooltipText (texto principal) e TooltipSubtext (texto auxiliar). Abre por hover e por foco de teclado, associa por aria-describedby e fecha por Escape. Estende o Tooltip do shadcn (Radix). Sem Font Awesome.",
       "dependencies": [
         "@radix-ui/react-tooltip"
       ],
